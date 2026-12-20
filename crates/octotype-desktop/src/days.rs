@@ -1,14 +1,47 @@
 use super::*;
 use streak::{Credit, Streak};
 type Badge = (glib::WeakRef<gtk::Label>, glib::WeakRef<gtk::Label>);
-#[derive(Default)]
 pub(super) struct Days {
     pub state: Cell<Streak>,
+    zone: RefCell<glib::TimeZone>,
     pub dirty: Cell<bool>,
     badges: RefCell<Vec<Badge>>,
 }
-fn local_time() -> (i32, i64) {
-    let d = glib::DateTime::now_local().unwrap();
+impl Days {
+    pub fn new(state: Streak) -> Self {
+        Self {
+            state: Cell::new(state),
+            zone: RefCell::new(glib::TimeZone::local()),
+            dirty: Cell::new(false),
+            badges: RefCell::default(),
+        }
+    }
+
+    fn record(&self, day: i32, noon_passed: bool, event: Credit) -> bool {
+        let mut state = self.state.get();
+        let before = state.days;
+        state.update(day, noon_passed, event);
+        if self.state.replace(state) != state {
+            self.dirty.set(true);
+        }
+        before != state.days
+    }
+
+    // The timer refreshes the cached zone and renders badges. Use the actual
+    // instant of the last character, including across midnight and DST changes.
+    pub fn practice_word(&self) -> bool {
+        let time = now();
+        let zone = self.zone.borrow();
+        let interval = zone.find_interval(glib::TimeType::Universal, time);
+        let local = time + i64::from(zone.offset(interval));
+        self.record(
+            local.div_euclid(86400) as i32,
+            local.rem_euclid(86400) >= 43200,
+            Credit::Word,
+        )
+    }
+}
+fn local_time(d: &glib::DateTime) -> (i32, i64) {
     let seconds = d.to_unix() + d.utc_offset().as_seconds();
     let day = seconds.div_euclid(86400) as i32;
     let remaining = if d.hour() >= 12 {
@@ -54,12 +87,11 @@ impl Practice {
         row
     }
     pub fn update_days(&self, event: Credit) {
-        let (day, left) = local_time();
-        let mut state = self.days.state.get();
-        state.update(day, left == 0, event);
-        if self.days.state.replace(state) != state {
-            self.days.dirty.set(true);
-        }
+        let time = glib::DateTime::now_local().unwrap();
+        self.days.zone.replace(time.timezone());
+        let (day, left) = local_time(&time);
+        self.days.record(day, left == 0, event);
+        let state = self.days.state.get();
         let frozen = state.frozen(day);
         let text = if frozen {
             format!(
