@@ -1,0 +1,4349 @@
+{
+  "schema_version": "1.0.0",
+  "id": "touch-typing-en",
+  "language": "en-US",
+  "title": "Touch typing from beginner to intermediate",
+  "summary": {
+    "levels": 12,
+    "lessons": 79,
+    "exercises": 507,
+    "characters": 23857,
+    "by_role": {
+      "intro": 33,
+      "guided": 78,
+      "practice": 234,
+      "check": 156,
+      "exam": 6
+    }
+  },
+  "keyboard": {
+    "layout": "US QWERTY",
+    "xkb_layout": "us",
+    "keyboard_type": "PC",
+    "home_left": "asdf",
+    "home_right": "jkl;",
+    "anchors": "fj",
+    "keys": {
+      "1": {
+        "code": "Digit1",
+        "finger": "left_little",
+        "shift": null
+      },
+      "!": {
+        "code": "Digit1",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "2": {
+        "code": "Digit2",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "@": {
+        "code": "Digit2",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "3": {
+        "code": "Digit3",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "#": {
+        "code": "Digit3",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "4": {
+        "code": "Digit4",
+        "finger": "left_index",
+        "shift": null
+      },
+      "$": {
+        "code": "Digit4",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "5": {
+        "code": "Digit5",
+        "finger": "left_index",
+        "shift": null
+      },
+      "%": {
+        "code": "Digit5",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "6": {
+        "code": "Digit6",
+        "finger": "right_index",
+        "shift": null
+      },
+      "7": {
+        "code": "Digit7",
+        "finger": "right_index",
+        "shift": null
+      },
+      "8": {
+        "code": "Digit8",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "9": {
+        "code": "Digit9",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "(": {
+        "code": "Digit9",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      "0": {
+        "code": "Digit0",
+        "finger": "right_little",
+        "shift": null
+      },
+      ")": {
+        "code": "Digit0",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "-": {
+        "code": "Minus",
+        "finger": "right_little",
+        "shift": null
+      },
+      "_": {
+        "code": "Minus",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "q": {
+        "code": "KeyQ",
+        "finger": "left_little",
+        "shift": null
+      },
+      "Q": {
+        "code": "KeyQ",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "w": {
+        "code": "KeyW",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "W": {
+        "code": "KeyW",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "e": {
+        "code": "KeyE",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "E": {
+        "code": "KeyE",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "r": {
+        "code": "KeyR",
+        "finger": "left_index",
+        "shift": null
+      },
+      "R": {
+        "code": "KeyR",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "t": {
+        "code": "KeyT",
+        "finger": "left_index",
+        "shift": null
+      },
+      "T": {
+        "code": "KeyT",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "y": {
+        "code": "KeyY",
+        "finger": "right_index",
+        "shift": null
+      },
+      "Y": {
+        "code": "KeyY",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "u": {
+        "code": "KeyU",
+        "finger": "right_index",
+        "shift": null
+      },
+      "U": {
+        "code": "KeyU",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "i": {
+        "code": "KeyI",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "I": {
+        "code": "KeyI",
+        "finger": "right_middle",
+        "shift": "ShiftLeft"
+      },
+      "o": {
+        "code": "KeyO",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "O": {
+        "code": "KeyO",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      "p": {
+        "code": "KeyP",
+        "finger": "right_little",
+        "shift": null
+      },
+      "P": {
+        "code": "KeyP",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "a": {
+        "code": "KeyA",
+        "finger": "left_little",
+        "shift": null
+      },
+      "A": {
+        "code": "KeyA",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "s": {
+        "code": "KeyS",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "S": {
+        "code": "KeyS",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "d": {
+        "code": "KeyD",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "D": {
+        "code": "KeyD",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "f": {
+        "code": "KeyF",
+        "finger": "left_index",
+        "shift": null
+      },
+      "F": {
+        "code": "KeyF",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "g": {
+        "code": "KeyG",
+        "finger": "left_index",
+        "shift": null
+      },
+      "G": {
+        "code": "KeyG",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "h": {
+        "code": "KeyH",
+        "finger": "right_index",
+        "shift": null
+      },
+      "H": {
+        "code": "KeyH",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "j": {
+        "code": "KeyJ",
+        "finger": "right_index",
+        "shift": null
+      },
+      "J": {
+        "code": "KeyJ",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "k": {
+        "code": "KeyK",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "K": {
+        "code": "KeyK",
+        "finger": "right_middle",
+        "shift": "ShiftLeft"
+      },
+      "l": {
+        "code": "KeyL",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "L": {
+        "code": "KeyL",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      ";": {
+        "code": "Semicolon",
+        "finger": "right_little",
+        "shift": null
+      },
+      ":": {
+        "code": "Semicolon",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "'": {
+        "code": "Quote",
+        "finger": "right_little",
+        "shift": null
+      },
+      "\"": {
+        "code": "Quote",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "z": {
+        "code": "KeyZ",
+        "finger": "left_little",
+        "shift": null
+      },
+      "Z": {
+        "code": "KeyZ",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "x": {
+        "code": "KeyX",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "X": {
+        "code": "KeyX",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "c": {
+        "code": "KeyC",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "C": {
+        "code": "KeyC",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "v": {
+        "code": "KeyV",
+        "finger": "left_index",
+        "shift": null
+      },
+      "V": {
+        "code": "KeyV",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "b": {
+        "code": "KeyB",
+        "finger": "left_index",
+        "shift": null
+      },
+      "B": {
+        "code": "KeyB",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "n": {
+        "code": "KeyN",
+        "finger": "right_index",
+        "shift": null
+      },
+      "N": {
+        "code": "KeyN",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "m": {
+        "code": "KeyM",
+        "finger": "right_index",
+        "shift": null
+      },
+      "M": {
+        "code": "KeyM",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      ",": {
+        "code": "Comma",
+        "finger": "right_middle",
+        "shift": null
+      },
+      ".": {
+        "code": "Period",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "?": {
+        "code": "Slash",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      " ": {
+        "code": "Space",
+        "finger": "either_thumb",
+        "shift": null
+      }
+    }
+  },
+  "training": {
+    "start": "Start with the first lesson. Center the keyboard and relax your shoulders. Copy only the text field. Build accuracy before speed. If you lose your place, feel for the bumps on F and J.",
+    "session": {
+      "minutes": 15,
+      "days_per_week": 5,
+      "blocks": [
+        {
+          "mode": "review",
+          "minutes": 2
+        },
+        {
+          "mode": "next_lesson",
+          "minutes": 9
+        },
+        {
+          "mode": "weak_patterns",
+          "minutes": 3
+        },
+        {
+          "mode": "cooldown",
+          "minutes": 1
+        }
+      ],
+      "instructions": "Start with a completed exercise, then resume where you stopped. Finish with a familiar line at a comfortable pace. If review is empty, continue the current lesson. Save progress between exercises. Set aside a separate session for an exam attempt."
+    },
+    "delivery": {
+      "order": "levels -> lessons -> exercises",
+      "copy_field": "text",
+      "normalization": "NFC",
+      "case_sensitive": true,
+      "exact_spaces": true,
+      "autocorrect": false,
+      "allow_paste": false,
+      "wrong_char": "count_error_and_keep_cursor",
+      "backspace": "ignore",
+      "hint_policy": {
+        "intro": "show_keys_and_fingers",
+        "guided": "show_next_key",
+        "practice": "on_request",
+        "check": "off",
+        "exam": "off"
+      },
+      "feedback": "On a mismatch, keep the cursor in place and wait for the correct character. Hide finger guides during checks. After each exercise show accuracy, speed and the two hardest pairs."
+    },
+    "metrics": {
+      "N": "accepted_characters_including_spaces",
+      "E": "wrong_printable_attempts_including_corrected_errors",
+      "T": "sum_of_seconds_from_first_printable_attempt_to_last_accepted_character_per_text",
+      "accuracy_pct": "100 * N / (N + E)",
+      "cpm": "60 * N / T",
+      "wpm": "cpm / 5",
+      "timing": "Include pauses within a text. Exclude time between exercises, Shift and control keys. Speed is undefined if T <= 0. If focus is lost, discard the attempt and restart that text.",
+      "rounding": "display_only"
+    },
+    "progression": {
+      "lesson_rule": "Finish the lesson in order. Pool the two check results and apply pass_condition. If you looked at the keys, repeat the checks without hints. Speed is a guide until the final assessment.",
+      "pass_condition": "both_checks_completed && no_keyboard_glance && (accuracy_pct >= min_accuracy_pct || (N < 50 && E <= 1))",
+      "on_failure": "Do one targeted exercise and retry both checks. After two failed pairs, return next session. Keep all earlier lessons unlocked.",
+      "level_rule": "all_lessons_passed",
+      "exam_overrides_lesson_rule": true,
+      "resume_by": "exercise.id",
+      "keyboard_glance": "self_report",
+      "final": {
+        "mode": "exam",
+        "min_wpm": 30,
+        "min_cpm": 150,
+        "min_accuracy_pct": 98,
+        "forms_required": 2,
+        "distinct_days": true,
+        "distinct_forms": true,
+        "consecutive_passes": true,
+        "instructions": "Draw one unused text per attempt. Count only the first attempt each day. Pass twice in succession on separate days. Each pass requires a complete text, at least 98% accuracy and 150 characters per minute without looking down. A failed attempt resets the streak. After all six forms, reshuffle, excluding the previous form from the next draw. Flag reused texts."
+      }
+    },
+    "review": {
+      "interval_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ],
+      "unit": "lesson",
+      "pool_roles": [
+        "guided",
+        "practice"
+      ],
+      "use_only_seen": true,
+      "schedule": "Schedule the first review one day after passing. Pick the most overdue lesson. After success, use the next interval from today. Retire after the last interval. Reset to one day if accuracy drops below the lesson threshold. Allow one error on lines shorter than 50 characters.",
+      "adaptive": {
+        "units": [
+          "character",
+          "adjacent_pair"
+        ],
+        "window_target_positions": 800,
+        "min_observations": 5,
+        "error_rate": "positions_with_at_least_one_wrong_attempt / observations",
+        "latency_ratio": "median_clean_interval_ms_for_unit / median_clean_interval_ms_for_window",
+        "weakness": "0.7 * error_rate + 0.3 * clamp(latency_ratio - 1, 0, 1)",
+        "score": "sum(weakness[u] * min(3, count(u, text)) for u in eligible_units) / sqrt(length(text))",
+        "rules": "Count case-sensitive pairs within a text, including spaces. Attribute a miss to the intended character and the pair ending there. Time adjacent correct positions with no misses at either position. Exclude intervals over 2 seconds. With fewer than 5 clean intervals or a zero median, use a ratio of 1. Select the highest-scoring completed training text. Break ties by least recent use, then lowest id. Skip the last two texts if possible. Without enough data, repeat the last difficult line. Never draw checks or exam forms for practice."
+      }
+    },
+    "calibration": "Session length, intervals, weights and thresholds are adjustable course settings. Compare results on comparable tasks within the same layout."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "key": "letters",
+      "title": "Letters and space",
+      "instruction": "Feel the bumps on F and J with your index fingers. Rest the other fingers on ASD and KL plus the semicolon key. Look at the text. Return to the home row after each reach. Tap space with a thumb.",
+      "min_accuracy_pct": 95,
+      "reference_wpm": null,
+      "lessons": [
+        {
+          "id": "en-01-01",
+          "title": "Index fingers and space · fj",
+          "new_chars": [
+            "f",
+            " ",
+            "j"
+          ],
+          "focus": [
+            "f",
+            "j"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-01-01",
+              "role": "intro",
+              "text": "f j f j ff jj fj jf"
+            },
+            {
+              "id": "en-01-01-02",
+              "role": "guided",
+              "text": "fj jf ff jj fj jf"
+            },
+            {
+              "id": "en-01-01-03",
+              "role": "practice",
+              "text": "jf fj fj jj ff jf ff jj"
+            },
+            {
+              "id": "en-01-01-04",
+              "role": "practice",
+              "text": "fjj jff fjf jfj ffj jjf"
+            },
+            {
+              "id": "en-01-01-05",
+              "role": "practice",
+              "text": "jfj fjf jjf ffj jff fjj jfj"
+            },
+            {
+              "id": "en-01-01-06",
+              "role": "check",
+              "text": "fj jf fjj jff fjf jfj jj ff fj jf"
+            },
+            {
+              "id": "en-01-01-07",
+              "role": "check",
+              "text": "jf ff jfj jjf fjj fjf ffj jff fj jj"
+            }
+          ]
+        },
+        {
+          "id": "en-01-02",
+          "title": "Middle fingers · dk",
+          "new_chars": [
+            "d",
+            "k"
+          ],
+          "focus": [
+            "d",
+            "k"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-02-01",
+              "role": "intro",
+              "text": "d k d k dd kk dk kd"
+            },
+            {
+              "id": "en-01-02-02",
+              "role": "guided",
+              "text": "jdj jkj jkj jdj jdj jkj jkj jdj"
+            },
+            {
+              "id": "en-01-02-03",
+              "role": "practice",
+              "text": "df fk kd jk dk jd df fk kd jk"
+            },
+            {
+              "id": "en-01-02-04",
+              "role": "practice",
+              "text": "dfk dkj dkf jkf djk fkd dfk dkj dkd"
+            },
+            {
+              "id": "en-01-02-05",
+              "role": "practice",
+              "text": "kd jdk dkjd fd kfk jkjf kd jdj dkfd"
+            },
+            {
+              "id": "en-01-02-06",
+              "role": "check",
+              "text": "kdk kdf dj jkdj kfk fdk kd kdkj djf jkd kf fdfd"
+            },
+            {
+              "id": "en-01-02-07",
+              "role": "check",
+              "text": "dkfk jkf kdf fk dfkf jdj dkd jk kdkj fkd dfk jd"
+            }
+          ]
+        },
+        {
+          "id": "en-01-03",
+          "title": "Ring fingers · sl",
+          "new_chars": [
+            "s",
+            "l"
+          ],
+          "focus": [
+            "s",
+            "l"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-03-01",
+              "role": "intro",
+              "text": "s l s l ss ll sl ls"
+            },
+            {
+              "id": "en-01-03-02",
+              "role": "guided",
+              "text": "ksk klk klk ksk ksk klk klk ksk"
+            },
+            {
+              "id": "en-01-03-03",
+              "role": "practice",
+              "text": "ld jl sd kl sk ls sj fl ls fs"
+            },
+            {
+              "id": "en-01-03-04",
+              "role": "practice",
+              "text": "ljs lsd sdk dld skf kls sjl fsj lsl"
+            },
+            {
+              "id": "en-01-03-05",
+              "role": "practice",
+              "text": "fl ls dl sl lls sd ld ds lf sk"
+            },
+            {
+              "id": "en-01-03-06",
+              "role": "check",
+              "text": "lls lk lds lf ss sl lks ll sk ld"
+            },
+            {
+              "id": "en-01-03-07",
+              "role": "check",
+              "text": "fl sd dl ds lls ls ll lks lf lds"
+            }
+          ]
+        },
+        {
+          "id": "en-01-04",
+          "title": "Left little finger · a",
+          "new_chars": [
+            "a"
+          ],
+          "focus": [
+            "a"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-04-01",
+              "role": "intro",
+              "text": "a a af aj fa ja"
+            },
+            {
+              "id": "en-01-04-02",
+              "role": "guided",
+              "text": "lal lal lal lal"
+            },
+            {
+              "id": "en-01-04-03",
+              "role": "practice",
+              "text": "aj la as ka af ja al sa ak fa"
+            },
+            {
+              "id": "en-01-04-04",
+              "role": "practice",
+              "text": "alj faf akf jak asa las afj kaf ajl"
+            },
+            {
+              "id": "en-01-04-05",
+              "role": "practice",
+              "text": "lak ad as llas add alk al ka fal all"
+            },
+            {
+              "id": "en-01-04-06",
+              "role": "check",
+              "text": "ja lla als lass af ask al ak add sda"
+            },
+            {
+              "id": "en-01-04-07",
+              "role": "check",
+              "text": "ka alk ak fa las la add llas ad sda"
+            }
+          ]
+        },
+        {
+          "id": "en-01-05",
+          "title": "Reach inward · gh",
+          "new_chars": [
+            "g",
+            "h"
+          ],
+          "focus": [
+            "g",
+            "h"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-05-01",
+              "role": "intro",
+              "text": "g h g h gg hh gh hg"
+            },
+            {
+              "id": "en-01-05-02",
+              "role": "guided",
+              "text": "fgf jhj jhj fgf fgf jhj jhj fgf"
+            },
+            {
+              "id": "en-01-05-03",
+              "role": "practice",
+              "text": "hk hg gk jh gs fg hf gh hl jg"
+            },
+            {
+              "id": "en-01-05-04",
+              "role": "practice",
+              "text": "hjg sgl hfj kgl hsl fgf gjk ghg hlh"
+            },
+            {
+              "id": "en-01-05-05",
+              "role": "practice",
+              "text": "sha gh hal glad had ssag shal ag ha aga"
+            },
+            {
+              "id": "en-01-05-06",
+              "role": "check",
+              "text": "sag ah llag aha ags sha glad shal gh ha"
+            },
+            {
+              "id": "en-01-05-07",
+              "role": "check",
+              "text": "had kag sha dg hs ags gh ssag has aga"
+            }
+          ]
+        },
+        {
+          "id": "en-01-06",
+          "title": "Review the rows so far",
+          "new_chars": [],
+          "focus": [
+            "a",
+            "d",
+            "f",
+            "g",
+            "h",
+            "j",
+            "k",
+            "l",
+            "s"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-06-01",
+              "role": "guided",
+              "text": "jld jkk kdf agl ssd hhf gas fla hgj"
+            },
+            {
+              "id": "en-01-06-02",
+              "role": "practice",
+              "text": "ddkl kfag hjlh gdsg gjfd kaks lajl shaf hsfj"
+            },
+            {
+              "id": "en-01-06-03",
+              "role": "practice",
+              "text": "sfkdd gjdad lsgsh lfskh gafak kjlha hjlfj g"
+            },
+            {
+              "id": "en-01-06-04",
+              "role": "practice",
+              "text": "fla hkd gsa sdf jsk aal jkh hhs jdh gfd flg glj kfg kld saj"
+            },
+            {
+              "id": "en-01-06-05",
+              "role": "check",
+              "text": "dgdf gjja shas ssfg aggl hsjl fhkh asdk dlla fakl kgdj fhdj hjlk fk"
+            },
+            {
+              "id": "en-01-06-06",
+              "role": "check",
+              "text": "klfaa gklgs agjjs djdgf hfklf skhhl fkjdd jhgla gshsk lshaj dfad"
+            }
+          ]
+        },
+        {
+          "id": "en-01-07",
+          "title": "Above F and J · ru",
+          "new_chars": [
+            "r",
+            "u"
+          ],
+          "focus": [
+            "r",
+            "u"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-07-01",
+              "role": "intro",
+              "text": "r u r u rr uu ru ur"
+            },
+            {
+              "id": "en-01-07-02",
+              "role": "guided",
+              "text": "frf juj juj frf frf juj juj frf"
+            },
+            {
+              "id": "en-01-07-03",
+              "role": "practice",
+              "text": "ru jr uf lr uj su rf ku rs lu"
+            },
+            {
+              "id": "en-01-07-04",
+              "role": "practice",
+              "text": "rku uru rfs sur rsl luf ufs ruk uks"
+            },
+            {
+              "id": "en-01-07-05",
+              "role": "practice",
+              "text": "ful ra ug fr lu ur ua rg uld ars"
+            },
+            {
+              "id": "en-01-07-06",
+              "role": "check",
+              "text": "rk ur rs ull ra su arr ju arl jus"
+            },
+            {
+              "id": "en-01-07-07",
+              "role": "check",
+              "text": "uld rk ful ar ju rl aug ara jus ark"
+            }
+          ]
+        },
+        {
+          "id": "en-01-08",
+          "title": "Top row toward the center · ty",
+          "new_chars": [
+            "t",
+            "y"
+          ],
+          "focus": [
+            "t",
+            "y"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-08-01",
+              "role": "intro",
+              "text": "t y t y tt yy ty yt"
+            },
+            {
+              "id": "en-01-08-02",
+              "role": "guided",
+              "text": "ftf jyj jyj ftf ftf jyj jyj ftf"
+            },
+            {
+              "id": "en-01-08-03",
+              "role": "practice",
+              "text": "tl sy yr ut yj jt ty rt ts ft"
+            },
+            {
+              "id": "en-01-08-04",
+              "role": "practice",
+              "text": "trs jtf tfy yty ysj fyr tul tyl yjl"
+            },
+            {
+              "id": "en-01-08-05",
+              "role": "practice",
+              "text": "ky th ry tu says art sky ht lay st"
+            },
+            {
+              "id": "en-01-08-06",
+              "role": "check",
+              "text": "hat dy ght ry ft ady ta ky art dly"
+            },
+            {
+              "id": "en-01-08-07",
+              "role": "check",
+              "text": "arly art ya tr ady hat rday tl rary rst"
+            }
+          ]
+        },
+        {
+          "id": "en-01-09",
+          "title": "Middle fingers up · ei",
+          "new_chars": [
+            "e",
+            "i"
+          ],
+          "focus": [
+            "e",
+            "i"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-09-01",
+              "role": "intro",
+              "text": "e i e i ee ii ei ie"
+            },
+            {
+              "id": "en-01-09-02",
+              "role": "guided",
+              "text": "ded kik kik ded ded kik kik ded"
+            },
+            {
+              "id": "en-01-09-03",
+              "role": "practice",
+              "text": "iu ji ef ie if je ey yi it si"
+            },
+            {
+              "id": "en-01-09-04",
+              "role": "practice",
+              "text": "ief yiu its sie eiy fiu eus uit eti"
+            },
+            {
+              "id": "en-01-09-05",
+              "role": "practice",
+              "text": "fi te ai here si ge rid et rai re"
+            },
+            {
+              "id": "en-01-09-06",
+              "role": "check",
+              "text": "te it ee ight ge rai ere ai ear rid"
+            },
+            {
+              "id": "en-01-09-07",
+              "role": "check",
+              "text": "ti ear irs ge is ate ir tes hi re"
+            }
+          ]
+        },
+        {
+          "id": "en-01-10",
+          "title": "Ring fingers up · wo",
+          "new_chars": [
+            "w",
+            "o"
+          ],
+          "focus": [
+            "w",
+            "o"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-10-01",
+              "role": "intro",
+              "text": "w o w o ww oo wo ow"
+            },
+            {
+              "id": "en-01-10-02",
+              "role": "guided",
+              "text": "sws lol lol sws sws lol lol sws"
+            },
+            {
+              "id": "en-01-10-03",
+              "role": "practice",
+              "text": "wj ow wt sw ot yo ou jo wy fw"
+            },
+            {
+              "id": "en-01-10-04",
+              "role": "practice",
+              "text": "oyj fos wsw uwy wju toj wfo owj ouw"
+            },
+            {
+              "id": "en-01-10-05",
+              "role": "practice",
+              "text": "lo row our wor do writ io ow or dow"
+            },
+            {
+              "id": "en-01-10-06",
+              "role": "check",
+              "text": "was ro ew our wa ok wal os wh ot"
+            },
+            {
+              "id": "en-01-10-07",
+              "role": "check",
+              "text": "ho wri you word ot whe ol with io row"
+            }
+          ]
+        },
+        {
+          "id": "en-01-11",
+          "title": "Little fingers up · qp",
+          "new_chars": [
+            "q",
+            "p"
+          ],
+          "focus": [
+            "q",
+            "p"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-11-01",
+              "role": "intro",
+              "text": "q p q p qq pp qp pq"
+            },
+            {
+              "id": "en-01-11-02",
+              "role": "guided",
+              "text": "aqa lpl lpl aqa aqa lpl lpl aqa"
+            },
+            {
+              "id": "en-01-11-03",
+              "role": "practice",
+              "text": "pt wq qp up pw jp qu yp qj fq"
+            },
+            {
+              "id": "en-01-11-04",
+              "role": "practice",
+              "text": "pwt tqt pft pqf pqp wqf qfj ypq pjq"
+            },
+            {
+              "id": "en-01-11-05",
+              "role": "practice",
+              "text": "ap squa ple eq port quot top qq pp qua"
+            },
+            {
+              "id": "en-01-11-06",
+              "role": "check",
+              "text": "req por eque pi squa top requ pa qu par"
+            },
+            {
+              "id": "en-01-11-07",
+              "role": "check",
+              "text": "pu quie par quo pr qui pa ques po freq"
+            }
+          ]
+        },
+        {
+          "id": "en-01-12",
+          "title": "Review the rows so far",
+          "new_chars": [],
+          "focus": [
+            "a",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "w",
+            "y"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-12-01",
+              "role": "guided",
+              "text": "aof seg trh irl yup jpl kwq oie syf uah dtk jqw dg"
+            },
+            {
+              "id": "en-01-12-02",
+              "role": "practice",
+              "text": "luad tdws yfrr seqg jwap eqgy otph hulj iokk fi"
+            },
+            {
+              "id": "en-01-12-03",
+              "role": "practice",
+              "text": "sjqah whtkd pdtog fiuqs fplre irgyk aywel ujo"
+            },
+            {
+              "id": "en-01-12-04",
+              "role": "practice",
+              "text": "yqe qso hak yfw ias glp kjd hdl tre jtf uui wop gr"
+            },
+            {
+              "id": "en-01-12-05",
+              "role": "check",
+              "text": "frpe htwk qfyf trwo pdds glip solu twel ugag ayjs jdry qkqe auoi hjhk i"
+            },
+            {
+              "id": "en-01-12-06",
+              "role": "check",
+              "text": "qkark syaug olfgo llysp dpjut hurjj diffi hrqhy etdsp wwioe taweq gk"
+            }
+          ]
+        },
+        {
+          "id": "en-01-13",
+          "title": "Below F and J · vm",
+          "new_chars": [
+            "v",
+            "m"
+          ],
+          "focus": [
+            "v",
+            "m"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-13-01",
+              "role": "intro",
+              "text": "v m v m vv mm vm mv"
+            },
+            {
+              "id": "en-01-13-02",
+              "role": "guided",
+              "text": "fvf jmj jmj fvf fvf jmj jmj fvf"
+            },
+            {
+              "id": "en-01-13-03",
+              "role": "practice",
+              "text": "vm vm vj um mt fm vf tv mj ym"
+            },
+            {
+              "id": "en-01-13-04",
+              "role": "practice",
+              "text": "vfj uvm mvu jmy vmy umv myt yvt mfw"
+            },
+            {
+              "id": "en-01-13-05",
+              "role": "practice",
+              "text": "mp ev time iver tim leav me iv my ive"
+            },
+            {
+              "id": "en-01-13-06",
+              "role": "check",
+              "text": "av home eve im leav um eave ome vers me"
+            },
+            {
+              "id": "en-01-13-07",
+              "role": "check",
+              "text": "me vie home rive hom rriv ime ev meet ive"
+            }
+          ]
+        },
+        {
+          "id": "en-01-14",
+          "title": "Bottom row toward the center · bn",
+          "new_chars": [
+            "b",
+            "n"
+          ],
+          "focus": [
+            "b",
+            "n"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-14-01",
+              "role": "intro",
+              "text": "b n b n bb nn bn nb"
+            },
+            {
+              "id": "en-01-14-02",
+              "role": "guided",
+              "text": "fbf jnj jnj fbf fbf jnj jnj fbf"
+            },
+            {
+              "id": "en-01-14-03",
+              "role": "practice",
+              "text": "bf vb nf yb bu vn nu nb ny jb"
+            },
+            {
+              "id": "en-01-14-04",
+              "role": "practice",
+              "text": "nvn ynw bnj wnb nuj fbu njn jbw nbn"
+            },
+            {
+              "id": "en-01-14-05",
+              "role": "practice",
+              "text": "ne br ni bi ain book nd boo on tab"
+            },
+            {
+              "id": "en-01-14-06",
+              "role": "check",
+              "text": "bu und ba nt book ni bi min bag and"
+            },
+            {
+              "id": "en-01-14-07",
+              "role": "check",
+              "text": "ion bus oun tab ent tabl ing be en brin"
+            }
+          ]
+        },
+        {
+          "id": "en-01-15",
+          "title": "Left middle finger down · c",
+          "new_chars": [
+            "c"
+          ],
+          "focus": [
+            "c"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-15-01",
+              "role": "intro",
+              "text": "c c cf cj fc jc"
+            },
+            {
+              "id": "en-01-15-02",
+              "role": "guided",
+              "text": "dcd dcd dcd dcd"
+            },
+            {
+              "id": "en-01-15-03",
+              "role": "practice",
+              "text": "cv fc cu jc cy wc cv fc cu jc"
+            },
+            {
+              "id": "en-01-15-04",
+              "role": "practice",
+              "text": "cjw vcj cfc ucf cwc ycy cjf vcu cfv"
+            },
+            {
+              "id": "en-01-15-05",
+              "role": "practice",
+              "text": "sch cl ct ec scho eac ach cal ck ac"
+            },
+            {
+              "id": "en-01-15-06",
+              "role": "check",
+              "text": "sc co ach tch scho atc cho atch ct eac"
+            },
+            {
+              "id": "en-01-15-07",
+              "role": "check",
+              "text": "sc eac tch tc choo cl ect ach cal com"
+            }
+          ]
+        },
+        {
+          "id": "en-01-16",
+          "title": "Left ring finger down · x",
+          "new_chars": [
+            "x"
+          ],
+          "focus": [
+            "x"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-16-01",
+              "role": "intro",
+              "text": "x x xf xj fx jx"
+            },
+            {
+              "id": "en-01-16-02",
+              "role": "guided",
+              "text": "sxs sxs sxs sxs"
+            },
+            {
+              "id": "en-01-16-03",
+              "role": "practice",
+              "text": "xy vx xf wx xu jx xy vx xf wx"
+            },
+            {
+              "id": "en-01-16-04",
+              "role": "practice",
+              "text": "xwx yxf xuy vxv xfx jxf xwx yxf xuy"
+            },
+            {
+              "id": "en-01-16-05",
+              "role": "practice",
+              "text": "lex exam ox xt exit nex xa xit ix ext"
+            },
+            {
+              "id": "en-01-16-06",
+              "role": "check",
+              "text": "xt exi exa ox exam exit next xit tx ix"
+            },
+            {
+              "id": "en-01-16-07",
+              "role": "check",
+              "text": "ex exam xa exp exa xit txt xpe xe tx"
+            }
+          ]
+        },
+        {
+          "id": "en-01-17",
+          "title": "Left little finger down · z",
+          "new_chars": [
+            "z"
+          ],
+          "focus": [
+            "z"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-17-01",
+              "role": "intro",
+              "text": "z z zf zj fz jz"
+            },
+            {
+              "id": "en-01-17-02",
+              "role": "guided",
+              "text": "aza aza aza aza"
+            },
+            {
+              "id": "en-01-17-03",
+              "role": "practice",
+              "text": "zy wz zx vz zf jz zy wz zx vz"
+            },
+            {
+              "id": "en-01-17-04",
+              "role": "practice",
+              "text": "zyz wzv zvj fzv zxj jzw zyz wzy zvx"
+            },
+            {
+              "id": "en-01-17-05",
+              "role": "practice",
+              "text": "zle zo uzzl ez iz puz zzl zeb zero uz"
+            },
+            {
+              "id": "en-01-17-06",
+              "role": "check",
+              "text": "uzzl zle liz puzz zoe zles eze zebr az uz"
+            },
+            {
+              "id": "en-01-17-07",
+              "role": "check",
+              "text": "puzz zoe puz reez ez liz uiz az zer uzz"
+            }
+          ]
+        },
+        {
+          "id": "en-01-18",
+          "title": "Whole keyboard review",
+          "new_chars": [],
+          "focus": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t",
+            "u",
+            "v",
+            "w",
+            "x",
+            "y",
+            "z"
+          ],
+          "exercises": [
+            {
+              "id": "en-01-18-01",
+              "role": "guided",
+              "text": "gqt ijx yhp cnk arv bdy lwd vns lbi mkm zos axw eqh erf jgc pzu tou f"
+            },
+            {
+              "id": "en-01-18-02",
+              "role": "practice",
+              "text": "oxbl juzv keqt teor dnqw smjy rinf xpcv yakf sgam whgh lpbz udci"
+            },
+            {
+              "id": "en-01-18-03",
+              "role": "practice",
+              "text": "oafrc wqlsk quiwy pcznl dejud kbrix amvso yxgnz betfg vhmhp jt"
+            },
+            {
+              "id": "en-01-18-04",
+              "role": "practice",
+              "text": "vuw qol cja rnq oyd pix ybe dsn pkr xht icj usl zfb gmf kgt mze awv h"
+            },
+            {
+              "id": "en-01-18-05",
+              "role": "check",
+              "text": "gyfx ddix wrvc kpjh aema bjgo uvyc okqi hsqr lfnw npue bltt szmz"
+            },
+            {
+              "id": "en-01-18-06",
+              "role": "check",
+              "text": "jspen tisuw koquw plzlx jfxvo bqryy hcgki vfhar ganed bczmd mt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "key": "syllables",
+      "title": "Syllables and word parts",
+      "instruction": "Read each group as a unit. Type it in one smooth motion and pause between groups. The last drills include familiar word parts.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 10,
+      "lessons": [
+        {
+          "id": "en-02-01",
+          "title": "Open syllables",
+          "new_chars": [],
+          "focus": [
+            "me",
+            "he",
+            "we",
+            "be"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-01-01",
+              "role": "guided",
+              "text": "me he we be she me he we be she"
+            },
+            {
+              "id": "en-02-01-02",
+              "role": "practice",
+              "text": "go no so hi by go no so hi by"
+            },
+            {
+              "id": "en-02-01-03",
+              "role": "practice",
+              "text": "my fly sky try shy my fly sky try shy"
+            },
+            {
+              "id": "en-02-01-04",
+              "role": "practice",
+              "text": "cry dry why fry spy cry dry why fry spy"
+            },
+            {
+              "id": "en-02-01-05",
+              "role": "check",
+              "text": "be shy my by try me be shy my by try me"
+            },
+            {
+              "id": "en-02-01-06",
+              "role": "check",
+              "text": "fly he why sky fry spy we fly he why sky fry spy we"
+            }
+          ]
+        },
+        {
+          "id": "en-02-02",
+          "title": "Short a and e",
+          "new_chars": [],
+          "focus": [
+            "am",
+            "at",
+            "as",
+            "can"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-02-01",
+              "role": "guided",
+              "text": "am an at as can am an at as can"
+            },
+            {
+              "id": "en-02-02-02",
+              "role": "practice",
+              "text": "ran hat sat map bag ran hat sat map bag"
+            },
+            {
+              "id": "en-02-02-03",
+              "role": "practice",
+              "text": "red bed wet hen pen red bed wet hen pen"
+            },
+            {
+              "id": "en-02-02-04",
+              "role": "practice",
+              "text": "get ten net let met get ten net let met"
+            },
+            {
+              "id": "en-02-02-05",
+              "role": "check",
+              "text": "met ran sat bag am can met ran sat bag am can"
+            },
+            {
+              "id": "en-02-02-06",
+              "role": "check",
+              "text": "as at red let wet map hen as at red let wet map hen"
+            }
+          ]
+        },
+        {
+          "id": "en-02-03",
+          "title": "Short i and o",
+          "new_chars": [],
+          "focus": [
+            "in",
+            "it",
+            "if",
+            "fit"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-03-01",
+              "role": "guided",
+              "text": "in it is if sit in it is if sit"
+            },
+            {
+              "id": "en-02-03-02",
+              "role": "practice",
+              "text": "fit big pin win tip fit big pin win tip"
+            },
+            {
+              "id": "en-02-03-03",
+              "role": "practice",
+              "text": "on hot pot top dog on hot pot top dog"
+            },
+            {
+              "id": "en-02-03-04",
+              "role": "practice",
+              "text": "hop log box job fox hop log box job fox"
+            },
+            {
+              "id": "en-02-03-05",
+              "role": "check",
+              "text": "if in log hop it fit if in log hop it fit"
+            },
+            {
+              "id": "en-02-03-06",
+              "role": "check",
+              "text": "dog sit big tip win pot fox"
+            }
+          ]
+        },
+        {
+          "id": "en-02-04",
+          "title": "Short u and final blends",
+          "new_chars": [],
+          "focus": [
+            "us",
+            "sun",
+            "cup",
+            "run"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-04-01",
+              "role": "guided",
+              "text": "up us sun cup bus up us sun cup bus"
+            },
+            {
+              "id": "en-02-04-02",
+              "role": "practice",
+              "text": "run mud fun bug drum run mud fun bug drum"
+            },
+            {
+              "id": "en-02-04-03",
+              "role": "practice",
+              "text": "jump must hand sand lamp jump must hand sand lamp"
+            },
+            {
+              "id": "en-02-04-04",
+              "role": "practice",
+              "text": "milk desk fast best left milk desk fast best left"
+            },
+            {
+              "id": "en-02-04-05",
+              "role": "check",
+              "text": "left mud milk fast cup hand"
+            },
+            {
+              "id": "en-02-04-06",
+              "role": "check",
+              "text": "us desk sand run jump best sun"
+            }
+          ]
+        },
+        {
+          "id": "en-02-05",
+          "title": "Long vowels",
+          "new_chars": [],
+          "focus": [
+            "cake",
+            "make",
+            "take",
+            "day"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-05-01",
+              "role": "guided",
+              "text": "cake make take rain day cake make take rain day"
+            },
+            {
+              "id": "en-02-05-02",
+              "role": "practice",
+              "text": "play seat feet green tree play seat feet green tree"
+            },
+            {
+              "id": "en-02-05-03",
+              "role": "practice",
+              "text": "bike time light night boat"
+            },
+            {
+              "id": "en-02-05-04",
+              "role": "practice",
+              "text": "home snow blue moon tune home snow blue moon tune"
+            },
+            {
+              "id": "en-02-05-05",
+              "role": "check",
+              "text": "cake bike day blue time home"
+            },
+            {
+              "id": "en-02-05-06",
+              "role": "check",
+              "text": "night tune green take moon make seat"
+            }
+          ]
+        },
+        {
+          "id": "en-02-06",
+          "title": "Two letters for one sound",
+          "new_chars": [],
+          "focus": [
+            "ship",
+            "shop",
+            "fish",
+            "wish"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-06-01",
+              "role": "guided",
+              "text": "shut ship shop fish dish shut ship shop fish dish"
+            },
+            {
+              "id": "en-02-06-02",
+              "role": "practice",
+              "text": "wish chat chin much such wish chat chin much such"
+            },
+            {
+              "id": "en-02-06-03",
+              "role": "practice",
+              "text": "thin this then that with thin this then that with"
+            },
+            {
+              "id": "en-02-06-04",
+              "role": "practice",
+              "text": "when wheel back pick rock when wheel back pick rock"
+            },
+            {
+              "id": "en-02-06-05",
+              "role": "check",
+              "text": "this ship pick with chin wish"
+            },
+            {
+              "id": "en-02-06-06",
+              "role": "check",
+              "text": "shop such when wheel fish rock that"
+            }
+          ]
+        },
+        {
+          "id": "en-02-07",
+          "title": "Initial blends",
+          "new_chars": [],
+          "focus": [
+            "stop",
+            "step",
+            "spin",
+            "swim"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-07-01",
+              "role": "guided",
+              "text": "stop step spin swim plan stop step spin swim plan"
+            },
+            {
+              "id": "en-02-07-02",
+              "role": "practice",
+              "text": "play plum glad grow drop play plum glad grow drop"
+            },
+            {
+              "id": "en-02-07-03",
+              "role": "practice",
+              "text": "draw free from train trip draw free from train trip"
+            },
+            {
+              "id": "en-02-07-04",
+              "role": "practice",
+              "text": "tree black bring clean street"
+            },
+            {
+              "id": "en-02-07-05",
+              "role": "check",
+              "text": "swim spin black free glad trip"
+            },
+            {
+              "id": "en-02-07-06",
+              "role": "check",
+              "text": "clean stop draw step play grow street"
+            }
+          ]
+        },
+        {
+          "id": "en-02-08",
+          "title": "Quick changes with q, v and z",
+          "new_chars": [],
+          "focus": [
+            "van",
+            "vet",
+            "vine",
+            "save"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-08-01",
+              "role": "guided",
+              "text": "quit quiz quick queen quack"
+            },
+            {
+              "id": "en-02-08-02",
+              "role": "practice",
+              "text": "quite van vet vote vine quite van vet vote vine"
+            },
+            {
+              "id": "en-02-08-03",
+              "role": "practice",
+              "text": "save five give wave zip save five give wave zip"
+            },
+            {
+              "id": "en-02-08-04",
+              "role": "practice",
+              "text": "zap zone zoom buzz freeze zap zone zoom buzz freeze"
+            },
+            {
+              "id": "en-02-08-05",
+              "role": "check",
+              "text": "wave quick vet zip save zap"
+            },
+            {
+              "id": "en-02-08-06",
+              "role": "check",
+              "text": "quite quit van vine quiz buzz queen"
+            }
+          ]
+        },
+        {
+          "id": "en-02-09",
+          "title": "Two syllables in pairs",
+          "new_chars": [],
+          "focus": [
+            "sun",
+            "set",
+            "cup",
+            "cake"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-09-01",
+              "role": "guided",
+              "text": "sun set sunset cup cake cupcake"
+            },
+            {
+              "id": "en-02-09-02",
+              "role": "practice",
+              "text": "rain bow rainbow foot ball football"
+            },
+            {
+              "id": "en-02-09-03",
+              "role": "practice",
+              "text": "bed room bedroom sea side seaside"
+            },
+            {
+              "id": "en-02-09-04",
+              "role": "practice",
+              "text": "week end weekend mail box mailbox"
+            },
+            {
+              "id": "en-02-09-05",
+              "role": "check",
+              "text": "day light daylight play ground playground"
+            },
+            {
+              "id": "en-02-09-06",
+              "role": "check",
+              "text": "sunset bedroom weekend rainbow cupcake mailbox"
+            }
+          ]
+        },
+        {
+          "id": "en-02-10",
+          "title": "Prefixes and endings",
+          "new_chars": [],
+          "focus": [
+            "pre",
+            "non",
+            "pro",
+            "ed"
+          ],
+          "exercises": [
+            {
+              "id": "en-02-10-01",
+              "role": "guided",
+              "text": "re un dis pre non re un dis pre non"
+            },
+            {
+              "id": "en-02-10-02",
+              "role": "practice",
+              "text": "mis sub trans con pro mis sub trans con pro"
+            },
+            {
+              "id": "en-02-10-03",
+              "role": "practice",
+              "text": "ing ed er est ly ing ed er est ly"
+            },
+            {
+              "id": "en-02-10-04",
+              "role": "practice",
+              "text": "ful less ness ment tion ful less ness ment tion"
+            },
+            {
+              "id": "en-02-10-05",
+              "role": "check",
+              "text": "ful non ed pre pro ness ful non ed pre pro ness"
+            },
+            {
+              "id": "en-02-10-06",
+              "role": "check",
+              "text": "trans re tion dis est ment ing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "key": "words",
+      "title": "Words",
+      "instruction": "Read the word before typing. As you tap space, move your eyes to the next word.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 15,
+      "lessons": [
+        {
+          "id": "en-03-01",
+          "title": "Small everyday words",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "ou",
+            "it",
+            "yo"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-01-01",
+              "role": "guided",
+              "text": "a the of to in on at"
+            },
+            {
+              "id": "en-03-01-02",
+              "role": "practice",
+              "text": "for and or as it is be he"
+            },
+            {
+              "id": "en-03-01-03",
+              "role": "practice",
+              "text": "she we you they my your our"
+            },
+            {
+              "id": "en-03-01-04",
+              "role": "practice",
+              "text": "his her its us me by up if"
+            },
+            {
+              "id": "en-03-01-05",
+              "role": "check",
+              "text": "his your and if on be as its a we"
+            },
+            {
+              "id": "en-03-01-06",
+              "role": "check",
+              "text": "for us it they you me our she to her"
+            }
+          ]
+        },
+        {
+          "id": "en-03-02",
+          "title": "Connecting ideas",
+          "new_chars": [],
+          "focus": [
+            "er",
+            "th",
+            "en",
+            "re"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-02-01",
+              "role": "guided",
+              "text": "when then while after before with from"
+            },
+            {
+              "id": "en-03-02-02",
+              "role": "practice",
+              "text": "into over under near around through until because"
+            },
+            {
+              "id": "en-03-02-03",
+              "role": "practice",
+              "text": "even often still also only some many"
+            },
+            {
+              "id": "en-03-02-04",
+              "role": "practice",
+              "text": "much every both more again here there now"
+            },
+            {
+              "id": "en-03-02-05",
+              "role": "check",
+              "text": "near over now every even then until with only more"
+            },
+            {
+              "id": "en-03-02-06",
+              "role": "check",
+              "text": "many before into because much also after around again still"
+            }
+          ]
+        },
+        {
+          "id": "en-03-03",
+          "title": "At home",
+          "new_chars": [],
+          "focus": [
+            "or",
+            "ke",
+            "ir",
+            "la"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-03-01",
+              "role": "guided",
+              "text": "home door key bed room desk chair"
+            },
+            {
+              "id": "en-03-03-02",
+              "role": "practice",
+              "text": "shelf lamp floor wall clock book cup spoon"
+            },
+            {
+              "id": "en-03-03-03",
+              "role": "practice",
+              "text": "fork plate bowl kettle table window garden"
+            },
+            {
+              "id": "en-03-03-04",
+              "role": "practice",
+              "text": "kitchen mirror pillow blanket drawer carpet light stairs"
+            },
+            {
+              "id": "en-03-03-05",
+              "role": "check",
+              "text": "mirror stairs clock kitchen window lamp carpet kettle shelf cup"
+            },
+            {
+              "id": "en-03-03-06",
+              "role": "check",
+              "text": "pillow desk fork wall chair blanket key table plate drawer"
+            }
+          ]
+        },
+        {
+          "id": "en-03-04",
+          "title": "Actions",
+          "new_chars": [],
+          "focus": [
+            "ea",
+            "in",
+            "ar",
+            "ta"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-04-01",
+              "role": "guided",
+              "text": "go run walk see read write ride"
+            },
+            {
+              "id": "en-03-04-02",
+              "role": "practice",
+              "text": "eat stay hear look find make keep give"
+            },
+            {
+              "id": "en-03-04-03",
+              "role": "practice",
+              "text": "take put hold sing turn bring learn"
+            },
+            {
+              "id": "en-03-04-04",
+              "role": "practice",
+              "text": "move speak think try start finish choose check"
+            },
+            {
+              "id": "en-03-04-05",
+              "role": "check",
+              "text": "bring turn choose walk speak take eat try start see"
+            },
+            {
+              "id": "en-03-04-06",
+              "role": "check",
+              "text": "check hear read run go finish hold look learn sing"
+            }
+          ]
+        },
+        {
+          "id": "en-03-05",
+          "title": "Around town",
+          "new_chars": [],
+          "focus": [
+            "ar",
+            "ke",
+            "ho",
+            "et"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-05-01",
+              "role": "guided",
+              "text": "road town bus train park street map"
+            },
+            {
+              "id": "en-03-05-02",
+              "role": "practice",
+              "text": "bridge shop school lake bank house path square"
+            },
+            {
+              "id": "en-03-05-03",
+              "role": "practice",
+              "text": "corner river station market city ticket bike"
+            },
+            {
+              "id": "en-03-05-04",
+              "role": "practice",
+              "text": "car stop route library office airport beach hotel"
+            },
+            {
+              "id": "en-03-05-05",
+              "role": "check",
+              "text": "school market square path stop ticket road train car corner"
+            },
+            {
+              "id": "en-03-05-06",
+              "role": "check",
+              "text": "office hotel bank park city library lake route river bike"
+            }
+          ]
+        },
+        {
+          "id": "en-03-06",
+          "title": "Similar patterns",
+          "new_chars": [],
+          "focus": [
+            "ea",
+            "ar",
+            "at",
+            "oo"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-06-01",
+              "role": "guided",
+              "text": "cat cut coat cost cold gold fold"
+            },
+            {
+              "id": "en-03-06-02",
+              "role": "practice",
+              "text": "food good wood look book back black bag"
+            },
+            {
+              "id": "en-03-06-03",
+              "role": "practice",
+              "text": "big bed bad sit set seat meet"
+            },
+            {
+              "id": "en-03-06-04",
+              "role": "practice",
+              "text": "meat near hear here bear bare where wear"
+            },
+            {
+              "id": "en-03-06-05",
+              "role": "check",
+              "text": "seat cat bear meet wear look cost cut wood bad"
+            },
+            {
+              "id": "en-03-06-06",
+              "role": "check",
+              "text": "bag black back gold here big set sit coat near"
+            }
+          ]
+        },
+        {
+          "id": "en-03-07",
+          "title": "Double letters",
+          "new_chars": [],
+          "focus": [
+            "ll",
+            "oo",
+            "el",
+            "ee"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-07-01",
+              "role": "guided",
+              "text": "all bell egg off add tell book"
+            },
+            {
+              "id": "en-03-07-02",
+              "role": "practice",
+              "text": "room tree feel cool soon letter coffee happy"
+            },
+            {
+              "id": "en-03-07-03",
+              "role": "practice",
+              "text": "summer follow carry better little green still"
+            },
+            {
+              "id": "en-03-07-04",
+              "role": "practice",
+              "text": "glass across address tomorrow success dinner yellow school"
+            },
+            {
+              "id": "en-03-07-05",
+              "role": "check",
+              "text": "room off school egg glass carry still letter tree soon"
+            },
+            {
+              "id": "en-03-07-06",
+              "role": "check",
+              "text": "green address add tell across yellow follow book feel happy"
+            }
+          ]
+        },
+        {
+          "id": "en-03-08",
+          "title": "Frequent letter pairs",
+          "new_chars": [],
+          "focus": [
+            "th",
+            "in",
+            "ou",
+            "ng"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-08-01",
+              "role": "guided",
+              "text": "this that these those them other there"
+            },
+            {
+              "id": "en-03-08-02",
+              "role": "practice",
+              "text": "three thing think right night light might bring"
+            },
+            {
+              "id": "en-03-08-03",
+              "role": "practice",
+              "text": "going morning singing water winter word world"
+            },
+            {
+              "id": "en-03-08-04",
+              "role": "practice",
+              "text": "sound round found could would should friend first"
+            },
+            {
+              "id": "en-03-08-05",
+              "role": "check",
+              "text": "might world friend singing light think other these morning sound"
+            },
+            {
+              "id": "en-03-08-06",
+              "role": "check",
+              "text": "should round bring thing those found would this winter could"
+            }
+          ]
+        },
+        {
+          "id": "en-03-09",
+          "title": "Less common letters",
+          "new_chars": [],
+          "focus": [
+            "qu",
+            "ze",
+            "ex",
+            "jo"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-09-01",
+              "role": "guided",
+              "text": "quick quiet quite quiz queen question equal"
+            },
+            {
+              "id": "en-03-09-02",
+              "role": "practice",
+              "text": "square jacket jump just enjoy join joke zebra"
+            },
+            {
+              "id": "en-03-09-03",
+              "role": "practice",
+              "text": "zero zone size frozen puzzle lazy jazz"
+            },
+            {
+              "id": "en-03-09-04",
+              "role": "practice",
+              "text": "box six next extra exit exact text fox"
+            },
+            {
+              "id": "en-03-09-05",
+              "role": "check",
+              "text": "exact lazy square join jacket joke zero frozen zone jump"
+            },
+            {
+              "id": "en-03-09-06",
+              "role": "check",
+              "text": "enjoy jazz exit size fox equal zebra puzzle quiet six"
+            }
+          ]
+        },
+        {
+          "id": "en-03-10",
+          "title": "Word endings",
+          "new_chars": [],
+          "focus": [
+            "in",
+            "ng",
+            "ed",
+            "ea"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-10-01",
+              "role": "guided",
+              "text": "reads writes walked played called asked hoping"
+            },
+            {
+              "id": "en-03-10-02",
+              "role": "practice",
+              "text": "making smiling running swimming working useful careful helpful"
+            },
+            {
+              "id": "en-03-10-03",
+              "role": "practice",
+              "text": "slowly kindly early higher longest teacher driver"
+            },
+            {
+              "id": "en-03-10-04",
+              "role": "practice",
+              "text": "sunny friendly kindness movement action station meeting learning"
+            },
+            {
+              "id": "en-03-10-05",
+              "role": "check",
+              "text": "running meeting helpful station useful movement slowly swimming hoping working"
+            },
+            {
+              "id": "en-03-10-06",
+              "role": "check",
+              "text": "teacher sunny action kindness called higher careful learning asked played"
+            }
+          ]
+        },
+        {
+          "id": "en-03-11",
+          "title": "Study and work",
+          "new_chars": [],
+          "focus": [
+            "re",
+            "en",
+            "le",
+            "es"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-11-01",
+              "role": "guided",
+              "text": "lesson answer problem paper pencil line file"
+            },
+            {
+              "id": "en-03-11-02",
+              "role": "practice",
+              "text": "folder screen message project report team plan date"
+            },
+            {
+              "id": "en-03-11-03",
+              "role": "practice",
+              "text": "note class page link search list time"
+            },
+            {
+              "id": "en-03-11-04",
+              "role": "practice",
+              "text": "result change send save open close review reply"
+            },
+            {
+              "id": "en-03-11-05",
+              "role": "check",
+              "text": "file lesson send review team problem time result save screen"
+            },
+            {
+              "id": "en-03-11-06",
+              "role": "check",
+              "text": "folder message report reply list pencil search close change plan"
+            }
+          ]
+        },
+        {
+          "id": "en-03-12",
+          "title": "Longer words",
+          "new_chars": [],
+          "focus": [
+            "er",
+            "ti",
+            "en",
+            "nt"
+          ],
+          "exercises": [
+            {
+              "id": "en-03-12-01",
+              "role": "guided",
+              "text": "keyboard practice language sentence paragraph important different"
+            },
+            {
+              "id": "en-03-12-02",
+              "role": "practice",
+              "text": "information together afternoon yesterday beautiful direction computer attention"
+            },
+            {
+              "id": "en-03-12-03",
+              "role": "practice",
+              "text": "notebook appointment application comfortable experience exercise conversation"
+            },
+            {
+              "id": "en-03-12-04",
+              "role": "practice",
+              "text": "invitation photograph restaurant opportunity university community weekend journey"
+            },
+            {
+              "id": "en-03-12-05",
+              "role": "check",
+              "text": "photograph direction different computer restaurant community beautiful university sentence exercise"
+            },
+            {
+              "id": "en-03-12-06",
+              "role": "check",
+              "text": "invitation practice language keyboard appointment afternoon yesterday weekend comfortable together"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "key": "sentences",
+      "title": "Lowercase sentences",
+      "instruction": "Read a phrase ahead. Capitals and punctuation are deliberately omitted here.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 18,
+      "lessons": [
+        {
+          "id": "en-04-01",
+          "title": "First phrases",
+          "new_chars": [],
+          "focus": [
+            "ts",
+            "in",
+            "me"
+          ],
+          "exercises": [
+            {
+              "id": "en-04-01-01",
+              "role": "guided",
+              "text": "cats sleep"
+            },
+            {
+              "id": "en-04-01-02",
+              "role": "practice",
+              "text": "rain falls"
+            },
+            {
+              "id": "en-04-01-03",
+              "role": "practice",
+              "text": "we run"
+            },
+            {
+              "id": "en-04-01-04",
+              "role": "practice",
+              "text": "birds sing"
+            },
+            {
+              "id": "en-04-01-05",
+              "role": "check",
+              "text": "snow melts"
+            },
+            {
+              "id": "en-04-01-06",
+              "role": "check",
+              "text": "time flies"
+            }
+          ]
+        },
+        {
+          "id": "en-04-02",
+          "title": "Who does what",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "in",
+            "le"
+          ],
+          "exercises": [
+            {
+              "id": "en-04-02-01",
+              "role": "guided",
+              "text": "we read books"
+            },
+            {
+              "id": "en-04-02-02",
+              "role": "practice",
+              "text": "my dog sleeps"
+            },
+            {
+              "id": "en-04-02-03",
+              "role": "practice",
+              "text": "the kettle sings"
+            },
+            {
+              "id": "en-04-02-04",
+              "role": "practice",
+              "text": "they play chess"
+            },
+            {
+              "id": "en-04-02-05",
+              "role": "check",
+              "text": "her phone rings"
+            },
+            {
+              "id": "en-04-02-06",
+              "role": "check",
+              "text": "the train stops"
+            }
+          ]
+        },
+        {
+          "id": "en-04-03",
+          "title": "Place and time",
+          "new_chars": [],
+          "focus": [
+            "th",
+            "he",
+            "at",
+            "in"
+          ],
+          "exercises": [
+            {
+              "id": "en-04-03-01",
+              "role": "guided",
+              "text": "a lamp stands by the bed"
+            },
+            {
+              "id": "en-04-03-02",
+              "role": "practice",
+              "text": "we walk to school at noon"
+            },
+            {
+              "id": "en-04-03-03",
+              "role": "practice",
+              "text": "the keys are in my bag"
+            },
+            {
+              "id": "en-04-03-04",
+              "role": "practice",
+              "text": "our bus leaves at dawn"
+            },
+            {
+              "id": "en-04-03-05",
+              "role": "check",
+              "text": "a bird sings in the garden"
+            },
+            {
+              "id": "en-04-03-06",
+              "role": "check",
+              "text": "we eat lunch by the river"
+            }
+          ]
+        },
+        {
+          "id": "en-04-04",
+          "title": "Two actions",
+          "new_chars": [],
+          "focus": [
+            "nd",
+            "he",
+            "an",
+            "th"
+          ],
+          "exercises": [
+            {
+              "id": "en-04-04-01",
+              "role": "guided",
+              "text": "we pack our bags and leave"
+            },
+            {
+              "id": "en-04-04-02",
+              "role": "practice",
+              "text": "the dog runs and jumps"
+            },
+            {
+              "id": "en-04-04-03",
+              "role": "practice",
+              "text": "they sit down and read"
+            },
+            {
+              "id": "en-04-04-04",
+              "role": "practice",
+              "text": "she opens the gate and smiles"
+            },
+            {
+              "id": "en-04-04-05",
+              "role": "check",
+              "text": "the cat wakes up and stretches"
+            },
+            {
+              "id": "en-04-04-06",
+              "role": "check",
+              "text": "he finds a pen and writes a note"
+            }
+          ]
+        },
+        {
+          "id": "en-04-05",
+          "title": "Smooth word breaks",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "ea",
+            "op"
+          ],
+          "exercises": [
+            {
+              "id": "en-04-05-01",
+              "role": "guided",
+              "text": "a blue boat crosses the lake"
+            },
+            {
+              "id": "en-04-05-02",
+              "role": "practice",
+              "text": "the shop opens early today"
+            },
+            {
+              "id": "en-04-05-03",
+              "role": "practice",
+              "text": "our friends live near the beach"
+            },
+            {
+              "id": "en-04-05-04",
+              "role": "practice",
+              "text": "a small light shines in the hall"
+            },
+            {
+              "id": "en-04-05-05",
+              "role": "check",
+              "text": "the last bus stops by the bridge"
+            },
+            {
+              "id": "en-04-05-06",
+              "role": "check",
+              "text": "warm bread sits on the kitchen table"
+            }
+          ]
+        },
+        {
+          "id": "en-04-06",
+          "title": "Read a word ahead",
+          "new_chars": [],
+          "focus": [
+            "th",
+            "he",
+            "in",
+            "to"
+          ],
+          "exercises": [
+            {
+              "id": "en-04-06-01",
+              "role": "guided",
+              "text": "on the way home we stop to watch the sunset"
+            },
+            {
+              "id": "en-04-06-02",
+              "role": "practice",
+              "text": "the first train of the day pulls into the station"
+            },
+            {
+              "id": "en-04-06-03",
+              "role": "practice",
+              "text": "we follow the narrow path through the woods"
+            },
+            {
+              "id": "en-04-06-04",
+              "role": "practice",
+              "text": "a soft breeze moves the curtains by the window"
+            },
+            {
+              "id": "en-04-06-05",
+              "role": "check",
+              "text": "the children build a tiny village in the sand"
+            },
+            {
+              "id": "en-04-06-06",
+              "role": "check",
+              "text": "my brother keeps his favorite books on the top shelf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "key": "capitals",
+      "title": "Capital letters in sentences",
+      "instruction": "Hold Shift with the opposite little finger and release it after the capital. Sentence endings come next.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 18,
+      "lessons": [
+        {
+          "id": "en-05-01",
+          "title": "Right Shift",
+          "new_chars": [
+            "A",
+            "S",
+            "D",
+            "F",
+            "G",
+            "Q",
+            "W",
+            "E",
+            "R",
+            "T",
+            "Z",
+            "X",
+            "C",
+            "V",
+            "B"
+          ],
+          "focus": [
+            "A",
+            "S",
+            "D",
+            "F",
+            "G",
+            "Q",
+            "W",
+            "E",
+            "R",
+            "T",
+            "Z",
+            "X",
+            "C",
+            "V",
+            "B"
+          ],
+          "exercises": [
+            {
+              "id": "en-05-01-01",
+              "role": "intro",
+              "text": "aA sS dD fF gG qQ wW eE rR tT zZ xX cC vV bB"
+            },
+            {
+              "id": "en-05-01-02",
+              "role": "guided",
+              "text": "Ava opens the gate"
+            },
+            {
+              "id": "en-05-01-03",
+              "role": "practice",
+              "text": "Sam walks home"
+            },
+            {
+              "id": "en-05-01-04",
+              "role": "practice",
+              "text": "Drew plays the drums"
+            },
+            {
+              "id": "en-05-01-05",
+              "role": "practice",
+              "text": "Finn likes puzzles"
+            },
+            {
+              "id": "en-05-01-06",
+              "role": "check",
+              "text": "Grace takes a seat"
+            },
+            {
+              "id": "en-05-01-07",
+              "role": "check",
+              "text": "Zoe brings a book"
+            }
+          ]
+        },
+        {
+          "id": "en-05-02",
+          "title": "Left Shift",
+          "new_chars": [
+            "J",
+            "K",
+            "L",
+            "H",
+            "Y",
+            "U",
+            "I",
+            "O",
+            "P",
+            "N",
+            "M"
+          ],
+          "focus": [
+            "J",
+            "K",
+            "L",
+            "H",
+            "Y",
+            "U",
+            "I",
+            "O",
+            "P",
+            "N",
+            "M"
+          ],
+          "exercises": [
+            {
+              "id": "en-05-02-01",
+              "role": "intro",
+              "text": "jJ kK lL hH yY uU iI oO pP nN mM"
+            },
+            {
+              "id": "en-05-02-02",
+              "role": "guided",
+              "text": "Jack rides a bike"
+            },
+            {
+              "id": "en-05-02-03",
+              "role": "practice",
+              "text": "Kate writes a note"
+            },
+            {
+              "id": "en-05-02-04",
+              "role": "practice",
+              "text": "Leo cooks dinner"
+            },
+            {
+              "id": "en-05-02-05",
+              "role": "practice",
+              "text": "Henry reads aloud"
+            },
+            {
+              "id": "en-05-02-06",
+              "role": "check",
+              "text": "Mia feeds the cat"
+            },
+            {
+              "id": "en-05-02-07",
+              "role": "check",
+              "text": "Noah closes the door"
+            }
+          ]
+        },
+        {
+          "id": "en-05-03",
+          "title": "Names and the word I",
+          "new_chars": [],
+          "focus": [
+            "ay",
+            "nd",
+            "ch",
+            "en"
+          ],
+          "exercises": [
+            {
+              "id": "en-05-03-01",
+              "role": "guided",
+              "text": "I walk to school with Ben"
+            },
+            {
+              "id": "en-05-03-02",
+              "role": "practice",
+              "text": "Today I met Emma at the park"
+            },
+            {
+              "id": "en-05-03-03",
+              "role": "practice",
+              "text": "My friend Ruby and I play chess"
+            },
+            {
+              "id": "en-05-03-04",
+              "role": "practice",
+              "text": "On Monday I called Max"
+            },
+            {
+              "id": "en-05-03-05",
+              "role": "check",
+              "text": "After lunch I helped Lily pack"
+            },
+            {
+              "id": "en-05-03-06",
+              "role": "check",
+              "text": "On Friday Alex and I went fishing"
+            }
+          ]
+        },
+        {
+          "id": "en-05-04",
+          "title": "Places and dates",
+          "new_chars": [],
+          "focus": [
+            "to",
+            "on",
+            "ve",
+            "ay"
+          ],
+          "exercises": [
+            {
+              "id": "en-05-04-01",
+              "role": "guided",
+              "text": "We flew to Boston in June"
+            },
+            {
+              "id": "en-05-04-02",
+              "role": "practice",
+              "text": "Sara lives near Lake Erie"
+            },
+            {
+              "id": "en-05-04-03",
+              "role": "practice",
+              "text": "Quinn leaves Paris on Sunday"
+            },
+            {
+              "id": "en-05-04-04",
+              "role": "practice",
+              "text": "In May we visited New York"
+            },
+            {
+              "id": "en-05-04-05",
+              "role": "check",
+              "text": "Maya moved from Kent to London"
+            },
+            {
+              "id": "en-05-04-06",
+              "role": "check",
+              "text": "On Tuesday I drove to Salt Lake City"
+            }
+          ]
+        },
+        {
+          "id": "en-05-05",
+          "title": "Initials and short names",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "at",
+            "ho"
+          ],
+          "exercises": [
+            {
+              "id": "en-05-05-01",
+              "role": "guided",
+              "text": "I left my ID at home"
+            },
+            {
+              "id": "en-05-05-02",
+              "role": "practice",
+              "text": "The TV is on the wall"
+            },
+            {
+              "id": "en-05-05-03",
+              "role": "practice",
+              "text": "Our GPS shows a new route"
+            },
+            {
+              "id": "en-05-05-04",
+              "role": "practice",
+              "text": "We watched a film about NASA"
+            },
+            {
+              "id": "en-05-05-05",
+              "role": "check",
+              "text": "Kim sent the report as a PDF"
+            },
+            {
+              "id": "en-05-05-06",
+              "role": "check",
+              "text": "The sign above the door says EXIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "key": "punctuation",
+      "title": "Punctuation",
+      "instruction": "Check the key map for each new mark. Attach punctuation to the preceding word. Leave no spaces just inside paired marks.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 20,
+      "lessons": [
+        {
+          "id": "en-06-01",
+          "title": "Periods",
+          "new_chars": [
+            "."
+          ],
+          "focus": [
+            "."
+          ],
+          "exercises": [
+            {
+              "id": "en-06-01-01",
+              "role": "intro",
+              "text": "a. o. yes. no."
+            },
+            {
+              "id": "en-06-01-02",
+              "role": "guided",
+              "text": "The sky is clear."
+            },
+            {
+              "id": "en-06-01-03",
+              "role": "practice",
+              "text": "We are early."
+            },
+            {
+              "id": "en-06-01-04",
+              "role": "practice",
+              "text": "The bell rings. Class begins."
+            },
+            {
+              "id": "en-06-01-05",
+              "role": "practice",
+              "text": "It is late. We should go."
+            },
+            {
+              "id": "en-06-01-06",
+              "role": "check",
+              "text": "The train is here. Grab your bag."
+            },
+            {
+              "id": "en-06-01-07",
+              "role": "check",
+              "text": "The rain stopped. We went outside."
+            }
+          ]
+        },
+        {
+          "id": "en-06-02",
+          "title": "Commas",
+          "new_chars": [
+            ","
+          ],
+          "focus": [
+            ","
+          ],
+          "exercises": [
+            {
+              "id": "en-06-02-01",
+              "role": "intro",
+              "text": "yes, no, maybe."
+            },
+            {
+              "id": "en-06-02-02",
+              "role": "guided",
+              "text": "We need milk, eggs, and bread."
+            },
+            {
+              "id": "en-06-02-03",
+              "role": "practice",
+              "text": "Ben, the door is open."
+            },
+            {
+              "id": "en-06-02-04",
+              "role": "practice",
+              "text": "After school, we went home."
+            },
+            {
+              "id": "en-06-02-05",
+              "role": "practice",
+              "text": "I called, but no one answered."
+            },
+            {
+              "id": "en-06-02-06",
+              "role": "check",
+              "text": "When the sun came out, the ice melted."
+            },
+            {
+              "id": "en-06-02-07",
+              "role": "check",
+              "text": "Mia, please bring a pen, a map, and a bag."
+            }
+          ]
+        },
+        {
+          "id": "en-06-03",
+          "title": "Questions and exclamations",
+          "new_chars": [
+            "?",
+            "!"
+          ],
+          "focus": [
+            "?",
+            "!"
+          ],
+          "exercises": [
+            {
+              "id": "en-06-03-01",
+              "role": "intro",
+              "text": "Yes? Yes! Where? Here!"
+            },
+            {
+              "id": "en-06-03-02",
+              "role": "guided",
+              "text": "Are you ready? Great!"
+            },
+            {
+              "id": "en-06-03-03",
+              "role": "practice",
+              "text": "Look up! Can you see the moon?"
+            },
+            {
+              "id": "en-06-03-04",
+              "role": "practice",
+              "text": "Where did you put my keys?"
+            },
+            {
+              "id": "en-06-03-05",
+              "role": "practice",
+              "text": "Hurry up! The bus is here."
+            },
+            {
+              "id": "en-06-03-06",
+              "role": "check",
+              "text": "Can you hear that sound? Listen carefully!"
+            },
+            {
+              "id": "en-06-03-07",
+              "role": "check",
+              "text": "What a surprise! Did you make this yourself?"
+            }
+          ]
+        },
+        {
+          "id": "en-06-04",
+          "title": "Apostrophes",
+          "new_chars": [
+            "'"
+          ],
+          "focus": [
+            "'"
+          ],
+          "exercises": [
+            {
+              "id": "en-06-04-01",
+              "role": "intro",
+              "text": "I'm it's don't we're Sam's"
+            },
+            {
+              "id": "en-06-04-02",
+              "role": "guided",
+              "text": "I'm glad you're here."
+            },
+            {
+              "id": "en-06-04-03",
+              "role": "practice",
+              "text": "It's time to go."
+            },
+            {
+              "id": "en-06-04-04",
+              "role": "practice",
+              "text": "We can't find Tom's coat."
+            },
+            {
+              "id": "en-06-04-05",
+              "role": "practice",
+              "text": "That's my sister's bike."
+            },
+            {
+              "id": "en-06-04-06",
+              "role": "check",
+              "text": "Don't worry, I'll bring the tickets."
+            },
+            {
+              "id": "en-06-04-07",
+              "role": "check",
+              "text": "You're right! We've been here before."
+            }
+          ]
+        },
+        {
+          "id": "en-06-05",
+          "title": "Colons and semicolons",
+          "new_chars": [
+            ":",
+            ";"
+          ],
+          "focus": [
+            ":",
+            ";"
+          ],
+          "exercises": [
+            {
+              "id": "en-06-05-01",
+              "role": "intro",
+              "text": "a: b; c: d;"
+            },
+            {
+              "id": "en-06-05-02",
+              "role": "guided",
+              "text": "Pack these items: pens and paper."
+            },
+            {
+              "id": "en-06-05-03",
+              "role": "practice",
+              "text": "We had one goal: get home."
+            },
+            {
+              "id": "en-06-05-04",
+              "role": "practice",
+              "text": "The sky was dark; rain was near."
+            },
+            {
+              "id": "en-06-05-05",
+              "role": "practice",
+              "text": "Remember this: the gate locks at dusk."
+            },
+            {
+              "id": "en-06-05-06",
+              "role": "check",
+              "text": "We arrived early; the doors were still closed."
+            },
+            {
+              "id": "en-06-05-07",
+              "role": "check",
+              "text": "The trail splits here: go left for the lake."
+            }
+          ]
+        },
+        {
+          "id": "en-06-06",
+          "title": "Hyphens and parentheses",
+          "new_chars": [
+            "-",
+            "(",
+            ")"
+          ],
+          "focus": [
+            "-",
+            "(",
+            ")"
+          ],
+          "exercises": [
+            {
+              "id": "en-06-06-01",
+              "role": "intro",
+              "text": "well-lit (open) check-in (closed)"
+            },
+            {
+              "id": "en-06-06-02",
+              "role": "guided",
+              "text": "It was a well-lit room."
+            },
+            {
+              "id": "en-06-06-03",
+              "role": "practice",
+              "text": "We need a full-time cook."
+            },
+            {
+              "id": "en-06-06-04",
+              "role": "practice",
+              "text": "The front gate (near the park) is open."
+            },
+            {
+              "id": "en-06-06-05",
+              "role": "practice",
+              "text": "Use the side door (the green one)."
+            },
+            {
+              "id": "en-06-06-06",
+              "role": "check",
+              "text": "Is this the check-in desk for our flight?"
+            },
+            {
+              "id": "en-06-06-07",
+              "role": "check",
+              "text": "The follow-up meeting (on Friday) went well."
+            }
+          ]
+        },
+        {
+          "id": "en-06-07",
+          "title": "Straight quotes and dialogue",
+          "new_chars": [
+            "\""
+          ],
+          "focus": [
+            "\""
+          ],
+          "exercises": [
+            {
+              "id": "en-06-07-01",
+              "role": "intro",
+              "text": "\"yes\" \"no\" \"hello\""
+            },
+            {
+              "id": "en-06-07-02",
+              "role": "guided",
+              "text": "Ben said, \"Come in.\""
+            },
+            {
+              "id": "en-06-07-03",
+              "role": "practice",
+              "text": "The sign says \"Open.\""
+            },
+            {
+              "id": "en-06-07-04",
+              "role": "practice",
+              "text": "She asked, \"Are you lost?\""
+            },
+            {
+              "id": "en-06-07-05",
+              "role": "practice",
+              "text": "\"Wait!\" he called. \"You forgot your hat.\""
+            },
+            {
+              "id": "en-06-07-06",
+              "role": "check",
+              "text": "\"I've got the map,\" said Jane. \"Let's go!\""
+            },
+            {
+              "id": "en-06-07-07",
+              "role": "check",
+              "text": "Did you read the story called \"The Last Leaf\"?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "key": "numbers",
+      "title": "Number row",
+      "instruction": "Use the top row. Return to the home row after a digit. Keep every leading zero in codes.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 18,
+      "lessons": [
+        {
+          "id": "en-07-01",
+          "title": "Center · 5 6",
+          "new_chars": [
+            "5",
+            "6"
+          ],
+          "focus": [
+            "5",
+            "6"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-01-01",
+              "role": "intro",
+              "text": "f5f j6j f5f j6j 56 65"
+            },
+            {
+              "id": "en-07-01-02",
+              "role": "guided",
+              "text": "5 6 56 65 55 66 565 656"
+            },
+            {
+              "id": "en-07-01-03",
+              "role": "practice",
+              "text": "56 66 55 56 55 56 55 66 56 56"
+            },
+            {
+              "id": "en-07-01-04",
+              "role": "practice",
+              "text": "565 666 565 655 655 666 566 665 665 656"
+            },
+            {
+              "id": "en-07-01-05",
+              "role": "practice",
+              "text": "5655 6666 6655 5656 5566 6656 5656 5566 5656 6665"
+            },
+            {
+              "id": "en-07-01-06",
+              "role": "check",
+              "text": "556 566 655 655 655 556 566 666 655 655"
+            },
+            {
+              "id": "en-07-01-07",
+              "role": "check",
+              "text": "5556 5666 5656 5656 5655 6666 6656 5666 5566 6656"
+            }
+          ]
+        },
+        {
+          "id": "en-07-02",
+          "title": "Index fingers · 4 7",
+          "new_chars": [
+            "4",
+            "7"
+          ],
+          "focus": [
+            "4",
+            "7"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-02-01",
+              "role": "intro",
+              "text": "f4f j7j f4f j7j 47 74"
+            },
+            {
+              "id": "en-07-02-02",
+              "role": "guided",
+              "text": "4 7 47 74 44 77 474 747"
+            },
+            {
+              "id": "en-07-02-03",
+              "role": "practice",
+              "text": "45 77 47 77 45 67 46 47 44 47"
+            },
+            {
+              "id": "en-07-02-04",
+              "role": "practice",
+              "text": "444 777 444 775 646 767 455 475 644 767"
+            },
+            {
+              "id": "en-07-02-05",
+              "role": "practice",
+              "text": "4576 4766 7744 6677 4577 5745 6446 6447 4745 5766"
+            },
+            {
+              "id": "en-07-02-06",
+              "role": "check",
+              "text": "477 676 464 754 645 777 466 475 744 745"
+            },
+            {
+              "id": "en-07-02-07",
+              "role": "check",
+              "text": "4467 7754 6445 4647 4474 4756 6546 5557 4464 6745"
+            }
+          ]
+        },
+        {
+          "id": "en-07-03",
+          "title": "Middle fingers · 3 8",
+          "new_chars": [
+            "3",
+            "8"
+          ],
+          "focus": [
+            "3",
+            "8"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-03-01",
+              "role": "intro",
+              "text": "d3d k8k d3d k8k 38 83"
+            },
+            {
+              "id": "en-07-03-02",
+              "role": "guided",
+              "text": "3 8 38 83 33 88 383 838"
+            },
+            {
+              "id": "en-07-03-03",
+              "role": "practice",
+              "text": "36 88 37 48 37 38 38 38 38 48"
+            },
+            {
+              "id": "en-07-03-04",
+              "role": "practice",
+              "text": "368 786 683 885 733 658 333 883 583 888"
+            },
+            {
+              "id": "en-07-03-05",
+              "role": "practice",
+              "text": "3553 6844 6334 3768 3576 3836 3537 5888 3358 6833"
+            },
+            {
+              "id": "en-07-03-06",
+              "role": "check",
+              "text": "357 783 783 877 833 478 333 684 333 875"
+            },
+            {
+              "id": "en-07-03-07",
+              "role": "check",
+              "text": "3535 8858 6534 8638 3446 4838 4536 5758 3835 5884"
+            }
+          ]
+        },
+        {
+          "id": "en-07-04",
+          "title": "Ring fingers · 2 9",
+          "new_chars": [
+            "2",
+            "9"
+          ],
+          "focus": [
+            "2",
+            "9"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-04-01",
+              "role": "intro",
+              "text": "s2s l9l s2s l9l 29 92"
+            },
+            {
+              "id": "en-07-04-02",
+              "role": "guided",
+              "text": "2 9 29 92 22 99 292 929"
+            },
+            {
+              "id": "en-07-04-03",
+              "role": "practice",
+              "text": "27 79 24 29 22 99 24 79 23 89"
+            },
+            {
+              "id": "en-07-04-04",
+              "role": "practice",
+              "text": "235 699 752 938 828 259 238 992 522 988"
+            },
+            {
+              "id": "en-07-04-05",
+              "role": "practice",
+              "text": "2979 9924 7623 3579 2556 9989 5528 7729 2846 7982"
+            },
+            {
+              "id": "en-07-04-06",
+              "role": "check",
+              "text": "255 299 242 978 828 999 226 598 872 955"
+            },
+            {
+              "id": "en-07-04-07",
+              "role": "check",
+              "text": "2364 2947 8723 6629 2558 9993 8427 8329 2788 5944"
+            }
+          ]
+        },
+        {
+          "id": "en-07-05",
+          "title": "Little fingers · 1 0",
+          "new_chars": [
+            "1",
+            "0"
+          ],
+          "focus": [
+            "1",
+            "0"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-05-01",
+              "role": "intro",
+              "text": "a1a ;0; a1a ;0; 10 01"
+            },
+            {
+              "id": "en-07-05-02",
+              "role": "guided",
+              "text": "1 0 10 01 11 00 101 010"
+            },
+            {
+              "id": "en-07-05-03",
+              "role": "practice",
+              "text": "17 00 17 40 18 10 14 50 18 00"
+            },
+            {
+              "id": "en-07-05-04",
+              "role": "practice",
+              "text": "100 404 031 034 119 430 134 100 181 000"
+            },
+            {
+              "id": "en-07-05-05",
+              "role": "practice",
+              "text": "1758 7055 4719 6470 1854 7011 4910 2350 1016 7098"
+            },
+            {
+              "id": "en-07-05-06",
+              "role": "check",
+              "text": "171 406 631 041 311 950 154 406 111 050"
+            },
+            {
+              "id": "en-07-05-07",
+              "role": "check",
+              "text": "1700 3094 9616 5140 1301 5087 1517 5680 1421 2047"
+            }
+          ]
+        },
+        {
+          "id": "en-07-06",
+          "title": "All ten digits",
+          "new_chars": [],
+          "focus": [
+            "20",
+            "70",
+            "19",
+            "35"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-06-01",
+              "role": "guided",
+              "text": "12345 67890 09876 54321"
+            },
+            {
+              "id": "en-07-06-02",
+              "role": "practice",
+              "text": "10 20 30 40 50 60 70 80 90"
+            },
+            {
+              "id": "en-07-06-03",
+              "role": "practice",
+              "text": "019 283 746 510 628 419 357 802"
+            },
+            {
+              "id": "en-07-06-04",
+              "role": "practice",
+              "text": "0042 1708 6935 2084 0516 9372"
+            },
+            {
+              "id": "en-07-06-05",
+              "role": "check",
+              "text": "5601 2749 8306 1972 0538 4645"
+            },
+            {
+              "id": "en-07-06-06",
+              "role": "check",
+              "text": "9820 1735 6409 3216 7054 8123"
+            }
+          ]
+        },
+        {
+          "id": "en-07-07",
+          "title": "Numbers and letters",
+          "new_chars": [],
+          "focus": [
+            "de",
+            "at",
+            "te",
+            "er"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-07-01",
+              "role": "guided",
+              "text": "room 7 floor 2 desk 4"
+            },
+            {
+              "id": "en-07-07-02",
+              "role": "practice",
+              "text": "gate 3 row 8 seat 15"
+            },
+            {
+              "id": "en-07-07-03",
+              "role": "practice",
+              "text": "code 0427 order 531 ticket 96"
+            },
+            {
+              "id": "en-07-07-04",
+              "role": "practice",
+              "text": "car 12 seat 09 track 6"
+            },
+            {
+              "id": "en-07-07-05",
+              "role": "check",
+              "text": "page 18 chapter 4 item 20"
+            },
+            {
+              "id": "en-07-07-06",
+              "role": "check",
+              "text": "locker 205 key 31 box 84"
+            }
+          ]
+        },
+        {
+          "id": "en-07-08",
+          "title": "Times and dates",
+          "new_chars": [],
+          "focus": [
+            "ar",
+            "at",
+            "Ma",
+            "ay"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-08-01",
+              "role": "guided",
+              "text": "07:30 09:15 12:00 18:45"
+            },
+            {
+              "id": "en-07-08-02",
+              "role": "practice",
+              "text": "May 1 June 12 July 23 August 31"
+            },
+            {
+              "id": "en-07-08-03",
+              "role": "practice",
+              "text": "Today is May 5. We start at 10:30."
+            },
+            {
+              "id": "en-07-08-04",
+              "role": "practice",
+              "text": "Meet me on March 24 at 2:05 PM."
+            },
+            {
+              "id": "en-07-08-05",
+              "role": "check",
+              "text": "Our class starts at 8:40 AM on June 17."
+            },
+            {
+              "id": "en-07-08-06",
+              "role": "check",
+              "text": "The train arrives at 9:56 PM on November 2."
+            }
+          ]
+        },
+        {
+          "id": "en-07-09",
+          "title": "Decimals and percentages",
+          "new_chars": [
+            "%"
+          ],
+          "focus": [
+            "%"
+          ],
+          "exercises": [
+            {
+              "id": "en-07-09-01",
+              "role": "intro",
+              "text": "5% 10% 25% 100%"
+            },
+            {
+              "id": "en-07-09-02",
+              "role": "guided",
+              "text": "0.5 1.25 3.75 10.04"
+            },
+            {
+              "id": "en-07-09-03",
+              "role": "practice",
+              "text": "2% 14% 36% 58% 90%"
+            },
+            {
+              "id": "en-07-09-04",
+              "role": "practice",
+              "text": "The bottle holds 1.5 liters."
+            },
+            {
+              "id": "en-07-09-05",
+              "role": "practice",
+              "text": "The price fell by 15%."
+            },
+            {
+              "id": "en-07-09-06",
+              "role": "check",
+              "text": "We have 2.5 miles left. My watch is at 48%."
+            },
+            {
+              "id": "en-07-09-07",
+              "role": "check",
+              "text": "The 20% discount ends at 7:00 PM."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "key": "messages",
+      "title": "Everyday messages",
+      "instruction": "Scan each phrase for names, numbers and punctuation before you start typing.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 23,
+      "lessons": [
+        {
+          "id": "en-08-01",
+          "title": "Meeting in town",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "in",
+            "re",
+            "th"
+          ],
+          "exercises": [
+            {
+              "id": "en-08-01-01",
+              "role": "guided",
+              "text": "Ben, I'm at gate 8. Where are you?"
+            },
+            {
+              "id": "en-08-01-02",
+              "role": "practice",
+              "text": "I'll be there in 5 minutes. Wait by the arch!"
+            },
+            {
+              "id": "en-08-01-03",
+              "role": "practice",
+              "text": "Liz, bring 2 umbrellas. It's raining again."
+            },
+            {
+              "id": "en-08-01-04",
+              "role": "practice",
+              "text": "Can you get here by 4:30? I'm in the park."
+            },
+            {
+              "id": "en-08-01-05",
+              "role": "check",
+              "text": "The cafe has 2 doors. I'm by the one near the river."
+            },
+            {
+              "id": "en-08-01-06",
+              "role": "check",
+              "text": "Mia, can we meet at exit 3? It's a 7-minute walk from there."
+            }
+          ]
+        },
+        {
+          "id": "en-08-02",
+          "title": "Things to do at home",
+          "new_chars": [],
+          "focus": [
+            "or",
+            "he",
+            "le",
+            "ea"
+          ],
+          "exercises": [
+            {
+              "id": "en-08-02-01",
+              "role": "guided",
+              "text": "Please buy 3 apples and 2 pears."
+            },
+            {
+              "id": "en-08-02-02",
+              "role": "practice",
+              "text": "Do we need bread? I picked up 1 loaf."
+            },
+            {
+              "id": "en-08-02-03",
+              "role": "practice",
+              "text": "Get order 408 from locker 16. The code is 0739."
+            },
+            {
+              "id": "en-08-02-04",
+              "role": "practice",
+              "text": "Sam, set a timer for 12 minutes. The pie is almost done!"
+            },
+            {
+              "id": "en-08-02-05",
+              "role": "check",
+              "text": "Grandpa will be here at 6:00 PM. Please set the table for 5."
+            },
+            {
+              "id": "en-08-02-06",
+              "role": "check",
+              "text": "We only have 4 chairs. Could you ask the neighbors for 2 more?"
+            }
+          ]
+        },
+        {
+          "id": "en-08-03",
+          "title": "Weekend plans",
+          "new_chars": [],
+          "focus": [
+            "at",
+            "in",
+            "ho",
+            "ou"
+          ],
+          "exercises": [
+            {
+              "id": "en-08-03-01",
+              "role": "guided",
+              "text": "We're going skating at 11:00 on Saturday. Want to come?"
+            },
+            {
+              "id": "en-08-03-02",
+              "role": "practice",
+              "text": "The movie starts at 7:45. I got seats in row 6."
+            },
+            {
+              "id": "en-08-03-03",
+              "role": "practice",
+              "text": "Bring 2 bottles of water, a hat, and sunscreen. It'll be hot!"
+            },
+            {
+              "id": "en-08-03-04",
+              "role": "practice",
+              "text": "Kate, which show should we see: the one at 2:20 or the one at 5:50?"
+            },
+            {
+              "id": "en-08-03-05",
+              "role": "check",
+              "text": "Meet us at school at 9:15. If you're late, catch bus 28."
+            },
+            {
+              "id": "en-08-03-06",
+              "role": "check",
+              "text": "On Sunday we walked 8 miles in 2 hours. Next time, you should join us!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "key": "records",
+      "title": "Schedules and amounts",
+      "instruction": "Read times, dates and amounts in groups. Check separators and spaces.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 25,
+      "lessons": [
+        {
+          "id": "en-09-01",
+          "title": "Timetables",
+          "new_chars": [],
+          "focus": [
+            "ar",
+            "re",
+            "le",
+            "in"
+          ],
+          "exercises": [
+            {
+              "id": "en-09-01-01",
+              "role": "guided",
+              "text": "Train 152 leaves from track 9 at 7:46 AM."
+            },
+            {
+              "id": "en-09-01-02",
+              "role": "practice",
+              "text": "Car 05, seats 21 and 22. Boarding starts at 6:55 AM."
+            },
+            {
+              "id": "en-09-01-03",
+              "role": "practice",
+              "text": "Flight 308 is delayed by 25 minutes. The new departure time is 1:20 PM."
+            },
+            {
+              "id": "en-09-01-04",
+              "role": "practice",
+              "text": "We are 64 miles from Boston. Our scheduled arrival time is 3:08 PM."
+            },
+            {
+              "id": "en-09-01-05",
+              "role": "check",
+              "text": "We leave Denver at 8:10 PM on September 3 and reach Omaha at 8:35 AM on September 4."
+            },
+            {
+              "id": "en-09-01-06",
+              "role": "check",
+              "text": "Attention! Train 047 now leaves from track 6. There are only 12 minutes left before departure."
+            }
+          ]
+        },
+        {
+          "id": "en-09-02",
+          "title": "Prices and discounts",
+          "new_chars": [
+            "$"
+          ],
+          "focus": [
+            "$"
+          ],
+          "exercises": [
+            {
+              "id": "en-09-02-01",
+              "role": "intro",
+              "text": "Pay $2.50 for 1 cup."
+            },
+            {
+              "id": "en-09-02-02",
+              "role": "guided",
+              "text": "Tea costs $2.40, and coffee costs $3.80."
+            },
+            {
+              "id": "en-09-02-03",
+              "role": "practice",
+              "text": "The book was $80. With a 15% discount, it costs $68."
+            },
+            {
+              "id": "en-09-02-04",
+              "role": "practice",
+              "text": "We bought 2.5 pounds of apples at $1.20 per pound. The total was $3."
+            },
+            {
+              "id": "en-09-02-05",
+              "role": "practice",
+              "text": "Dinner for 3 came to $72. We each paid $24."
+            },
+            {
+              "id": "en-09-02-06",
+              "role": "check",
+              "text": "Add $1.50 to your $18.50 order to qualify for free delivery."
+            },
+            {
+              "id": "en-09-02-07",
+              "role": "check",
+              "text": "The ticket price fell from $120 to $90. Is that a discount of 25%?"
+            }
+          ]
+        },
+        {
+          "id": "en-09-03",
+          "title": "Receipts and bookings",
+          "new_chars": [
+            "#"
+          ],
+          "focus": [
+            "#"
+          ],
+          "exercises": [
+            {
+              "id": "en-09-03-01",
+              "role": "intro",
+              "text": "Find box #02 on shelf 3."
+            },
+            {
+              "id": "en-09-03-02",
+              "role": "guided",
+              "text": "Booking #581 is confirmed. Check-in starts at 2:00 PM."
+            },
+            {
+              "id": "en-09-03-03",
+              "role": "practice",
+              "text": "Order #0793 is ready. We can hold it for 5 days."
+            },
+            {
+              "id": "en-09-03-04",
+              "role": "practice",
+              "text": "Request #112 arrived at 9:03 AM on April 6. Expect a reply within 2 hours."
+            },
+            {
+              "id": "en-09-03-05",
+              "role": "practice",
+              "text": "Table #4 by the window is free from 7:00 to 9:30 PM. Shall I put it under your name?"
+            },
+            {
+              "id": "en-09-03-06",
+              "role": "check",
+              "text": "Receipt #308 covers 4 tickets at $4.50 each. The total charge was $18.00."
+            },
+            {
+              "id": "en-09-03-07",
+              "role": "check",
+              "text": "Package #76104 is ready for pickup at 23 Oak Street. Please collect it by May 18."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "key": "work",
+      "title": "Work and study",
+      "instruction": "Look a word ahead while finishing the current word. Copy codes exactly.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 27,
+      "lessons": [
+        {
+          "id": "en-10-01",
+          "title": "Classes and notes",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "es",
+            "te"
+          ],
+          "exercises": [
+            {
+              "id": "en-10-01-01",
+              "role": "guided",
+              "text": "Open chapter 3 on page 47. Read the first 2 paragraphs."
+            },
+            {
+              "id": "en-10-01-02",
+              "role": "practice",
+              "text": "Solve problems 12, 14, and 19 by Friday. Write the answers in your notebook."
+            },
+            {
+              "id": "en-10-01-03",
+              "role": "practice",
+              "text": "The author of \"City by the Sea\" will speak in room 305. The talk starts at 4:00 PM."
+            },
+            {
+              "id": "en-10-01-04",
+              "role": "practice",
+              "text": "Group B-12 presents on March 20. Allow 7 minutes for the talk and 3 minutes for questions."
+            },
+            {
+              "id": "en-10-01-05",
+              "role": "check",
+              "text": "Anna, please send the lesson plan by 11:30 AM. Include 2 examples from our last class."
+            },
+            {
+              "id": "en-10-01-06",
+              "role": "check",
+              "text": "On Wednesday the seminar will start 15 minutes late, at 10:45 AM. Meet outside building 2, near the library."
+            }
+          ]
+        },
+        {
+          "id": "en-10-02",
+          "title": "Files and email",
+          "new_chars": [
+            "_",
+            "@"
+          ],
+          "focus": [
+            "_",
+            "@"
+          ],
+          "exercises": [
+            {
+              "id": "en-10-02-01",
+              "role": "intro",
+              "text": "Send v2_1 to sam@example.org."
+            },
+            {
+              "id": "en-10-02-02",
+              "role": "guided",
+              "text": "Save \"Plan_03\" in the Spring folder. Keep the old copy."
+            },
+            {
+              "id": "en-10-02-03",
+              "role": "practice",
+              "text": "Version 2.4 is ready. Read the notes in updates_02.txt before you begin."
+            },
+            {
+              "id": "en-10-02-04",
+              "role": "practice",
+              "text": "There are 16 photos in May_2027. Choose the best 4 for the cover and send them to art@example.org."
+            },
+            {
+              "id": "en-10-02-05",
+              "role": "practice",
+              "text": "Please check both files: budget_01.csv and budget_02.csv. The figures in row 8 do not match."
+            },
+            {
+              "id": "en-10-02-06",
+              "role": "check",
+              "text": "After the meeting, rename draft_9.txt to report_10.txt. Email a copy to lee@example.com by noon."
+            },
+            {
+              "id": "en-10-02-07",
+              "role": "check",
+              "text": "Eve, there's a typo in the title of version 3.2. Please fix it and send notes_17.pdf to team@example.org by 12:00 PM."
+            }
+          ]
+        },
+        {
+          "id": "en-10-03",
+          "title": "Progress reports",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "re",
+            "ed"
+          ],
+          "exercises": [
+            {
+              "id": "en-10-03-01",
+              "role": "guided",
+              "text": "The group closed 18 requests in 5 days. Another 3 need review."
+            },
+            {
+              "id": "en-10-03-02",
+              "role": "practice",
+              "text": "We've reached 92% of our goal. Can we finish the rest by June 30?"
+            },
+            {
+              "id": "en-10-03-03",
+              "role": "practice",
+              "text": "Of the 80 people who voted, 52 chose the morning and the other 28 preferred the evening."
+            },
+            {
+              "id": "en-10-03-04",
+              "role": "practice",
+              "text": "Here's the plan: Ian will review 6 layouts, and Lena will edit the copy. Our next call is at 3:30 PM on Thursday."
+            },
+            {
+              "id": "en-10-03-05",
+              "role": "check",
+              "text": "We collected 240 responses this week, up 20% from last week. We'll discuss the results on Friday."
+            },
+            {
+              "id": "en-10-03-06",
+              "role": "check",
+              "text": "Yesterday 1,250 people visited our site. About 40% opened the help section. Which 3 questions did they ask most often?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "key": "passages",
+      "title": "Connected prose",
+      "instruction": "Keep a steady pace across the paragraph. Compare accuracy in the first and second halves.",
+      "min_accuracy_pct": 98,
+      "reference_wpm": 30,
+      "lessons": [
+        {
+          "id": "en-11-01",
+          "title": "Short stories",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "ed",
+            "in"
+          ],
+          "exercises": [
+            {
+              "id": "en-11-01-01",
+              "role": "guided",
+              "text": "I stepped onto the balcony at 7 AM. The first snow of the year had turned the yard white. Only 2 trails of footprints broke the surface. One led to the school and the other to the park."
+            },
+            {
+              "id": "en-11-01-02",
+              "role": "practice",
+              "text": "A cat named Peach lives in our building. Every day at 6:30 PM he sits by the elevator. How does he know his owner is on her way home? Even the neighbors set their watches by him."
+            },
+            {
+              "id": "en-11-01-03",
+              "role": "practice",
+              "text": "At the bus stop, 3 people stood under identical red umbrellas. When bus 41 arrived, all three snapped their umbrellas shut at the same time and laughed. The driver smiled, too."
+            },
+            {
+              "id": "en-11-01-04",
+              "role": "practice",
+              "text": "As kids, my brother and I hid notes in an old atlas. I opened it 12 years later and found his handwriting on page 68. He had written just one question: \"Have you seen the ocean yet?\""
+            },
+            {
+              "id": "en-11-01-05",
+              "role": "check",
+              "text": "Our school held a book swap on Saturday. I brought 4 mysteries and went home with a guide to the night sky. Inside was a map with a note in the margin: \"Look in August after 11 PM.\""
+            },
+            {
+              "id": "en-11-01-06",
+              "role": "check",
+              "text": "About 20 minutes into our ride, we heard a bell behind us. It was the mail carrier on an old blue bike. She passed our entire group, waved, and turned into the driveway at 7 Pine Street."
+            }
+          ]
+        },
+        {
+          "id": "en-11-02",
+          "title": "Longer paragraphs",
+          "new_chars": [],
+          "focus": [
+            "he",
+            "th",
+            "ed",
+            "te"
+          ],
+          "exercises": [
+            {
+              "id": "en-11-02-01",
+              "role": "guided",
+              "text": "The local movie theater closed for repairs 2 years ago. Last night the lights came back on. Among the 146 people at the first show was the man who used to run the projector. He took a seat in the back row and watched the entire movie with the audience for the first time in years."
+            },
+            {
+              "id": "en-11-02-02",
+              "role": "practice",
+              "text": "It used to take me 25 minutes to get home from school. Yesterday I spotted a narrow trail behind the stadium and decided to see where it went. Just 8 minutes later, I was standing outside my favorite bakery. How had I missed that turn for so long?"
+            },
+            {
+              "id": "en-11-02-03",
+              "role": "practice",
+              "text": "At 9:40 AM the keeper opened the gate and let us into the lighthouse. There were 118 steps to the top. Halfway up, we stopped beside a round window. A boat with the name \"North Star\" painted on its side was sailing slowly into the bay."
+            },
+            {
+              "id": "en-11-02-04",
+              "role": "practice",
+              "text": "Our team got 3 boxes of parts and exactly 45 minutes to build a bridge. First we argued about the shape of the supports. Then we split up the work. With 20 seconds to go, Alex put the last piece in place. The bridge held a weight of 5 pounds!"
+            },
+            {
+              "id": "en-11-02-05",
+              "role": "check",
+              "text": "On Sunday we decided to count the birds at our feeder for 1 hour. I wrote down each visit while my sister took pictures. By 10:15 AM I had counted 36 birds. Then we looked through the photos and spotted the same sparrow with a white patch on its wing again and again."
+            },
+            {
+              "id": "en-11-02-06",
+              "role": "check",
+              "text": "In the attic we found a box marked \"Summer 1998.\" Inside were 24 slides and a map folded into quarters. We borrowed a projector from our neighbors, hung a sheet on the wall, and turned off the lights. In the first picture, Dad was teaching me to float. I was 5 years old."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "key": "assessment",
+      "title": "Final assessment",
+      "instruction": "Type unseen passages without hints or looking down. Take two different forms on separate days.",
+      "min_accuracy_pct": 98,
+      "reference_wpm": 30,
+      "lessons": [
+        {
+          "id": "en-12-01",
+          "title": "Final forms",
+          "new_chars": [],
+          "focus": [],
+          "exercises": [
+            {
+              "id": "en-12-01-01",
+              "role": "exam",
+              "text": "On Friday, June 14, we opened a tiny repair shop in our yard. In the first 2 hours, people brought us an alarm clock, a desk lamp, and a bike with a flat tire. Sam fixed the bell on the bike first. \"Why start with the bell?\" I asked. At 12:30, the owner rode around the block, ringing it all the way. Our neighbors leaned out of their windows. Within 5 minutes, a line had formed at our door."
+            },
+            {
+              "id": "en-12-01-02",
+              "role": "exam",
+              "text": "I got a message from Lena this morning: \"Stop by the post office before 5 PM. There's a surprise for you!\" The clerk handed me a narrow box about 30 inches long. Inside was a map of our neighborhood from 1962. A garden stood where the school is today, and a row of trees marked the path of the main road. We spent 2 hours following the old map and found 3 houses that were still standing."
+            },
+            {
+              "id": "en-12-01-03",
+              "role": "exam",
+              "text": "At the box office, I asked for 2 seats near the stage for the show on May 23. The clerk smiled. \"That's opening night. All we have left is row 12.\" We paid $45 per ticket and took our chances. Halfway through the second act, the lights went out and we heard footsteps behind us. A moment later, the star of the show appeared in the aisle right between our seats."
+            },
+            {
+              "id": "en-12-01-04",
+              "role": "exam",
+              "text": "It was 6:45 AM when our boat left the dock. The island was still 7 miles away. The captain handed me a pair of binoculars and asked, \"Can you see the red roof?\" At first I could only make out a thin strip of trees. About 15 minutes later, the sun rose over the water and the roof lit up. It was the station where my grandfather had spent the winter of 1984. His old journal was in my bag."
+            },
+            {
+              "id": "en-12-01-05",
+              "role": "exam",
+              "text": "On Tuesday the library announced the results of its first seed swap. Of the 120 packets on the table that morning, only 18 remained by closing time. The most popular choices were peas, dill, and a tomato called \"Yellow Pear.\" Amy and I each took a packet and agreed to keep a shared journal. Our first photo shows 2 pots on a sunny windowsill and a very curious orange cat."
+            },
+            {
+              "id": "en-12-01-06",
+              "role": "exam",
+              "text": "At the start of the month, I began tracking my commute. On Monday the trip took 42 minutes. On Tuesday it took almost an hour. I decided to leave home 15 minutes earlier and walk part of the way. By Friday my average time for the last 3 trips was down to 35 minutes. The best part was a new routine: at 8:20 AM I could stop for fresh bread and chat with the baker before work."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "TypingClub · Typing Jungle Handbook",
+      "url": "https://static.typingclub.com/m/edclubdocs/media/pdf/typing-jungle-handbook.pdf",
+      "topic": "home_row_and_mixed_text"
+    },
+    {
+      "title": "TypingStudy · Русская раскладка",
+      "url": "https://www.typingstudy.com/ru-russian-1/lesson/1",
+      "topic": "keyboard_and_review"
+    },
+    {
+      "title": "Typing.com · Scope and Sequence",
+      "url": "https://teachers.typing.com/shared/images/resources/typingcom-scope-and-sequence.pdf",
+      "topic": "capitals_numbers_and_symbols"
+    },
+    {
+      "title": "Ratatype · How to type correctly",
+      "url": "https://www.ratatype.com/faq/how-to-type-correctly/en/",
+      "topic": "opposite_shift"
+    },
+    {
+      "title": "keybr · README",
+      "url": "https://github.com/aradzie/keybr.com/blob/master/README.md",
+      "topic": "individual_key_statistics"
+    },
+    {
+      "title": "Baddeley & Longman (1978)",
+      "url": "https://doi.org/10.1080/00140137808931764",
+      "topic": "distributed_practice"
+    },
+    {
+      "title": "Dhakal et al. (2018)",
+      "url": "https://userinterfaces.aalto.fi/136Mkeystrokes/resources/chi-18-analysis.pdf",
+      "topic": "pair_timing"
+    },
+    {
+      "title": "Yamaguchi & Logan (2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23875575/",
+      "topic": "word_chunking"
+    }
+  ]
+}

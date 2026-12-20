@@ -125,6 +125,14 @@ fn item(name: &str, mode: Option<Mode>, p: &Rc<Practice>, listening: bool) -> gt
                 }
             }
         });
+    } else if name == "Zero-to-Hero" {
+        b.set_label(name);
+        let weak = Rc::downgrade(p);
+        b.connect_clicked(move |_| {
+            if let Some(p) = weak.upgrade() {
+                p.open_course()
+            }
+        });
     } else if name == "Audio" {
         b.set_label(name);
         b.set_tooltip_text(Some("Type by ear"));
@@ -156,6 +164,7 @@ pub(super) fn restore_focus(p: &Rc<Practice>, pop: &gtk::Popover) {
         glib::idle_add_local_once(move || {
             if let Some(p) = weak.upgrade()
                 && p.flow.panel.get().is_none()
+                && p.stack.visible_child_name().as_deref() == Some("practice")
             {
                 p.area.grab_focus();
             }

@@ -90,7 +90,10 @@ impl Practice {
         if self.bench {
             return None;
         }
-        if self.intro.borrow().is_some() || self.flow.panel.get().is_some() {
+        if self.intro.borrow().is_some()
+            || self.flow.panel.get().is_some()
+            || self.hero.get().is_some_and(|h| h.visible.get())
+        {
             return Some(Block::Panel);
         }
         if self.backpressure.get() {

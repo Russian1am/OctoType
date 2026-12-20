@@ -8,7 +8,11 @@ pub enum CalibrationWrite {
     Complete(bool, Coach),
 }
 
-fn get<T: serde::de::DeserializeOwned>(db: &Connection, p: u8, key: &str) -> Result<Option<T>> {
+pub(super) fn get<T: serde::de::DeserializeOwned>(
+    db: &Connection,
+    p: u8,
+    key: &str,
+) -> Result<Option<T>> {
     let v: Option<String> = db
         .query_row(
             "SELECT value FROM settings WHERE profile=? AND key=? AND length(value)<1000000",
@@ -27,7 +31,7 @@ pub fn draft(db: &Connection) -> Result<Option<Draft>> {
             && d.progress.target.split_whitespace().count() == octotype_core::rhythm::balance::WORDS
     }))
 }
-fn put(db: &Connection, p: u8, key: &str, value: &impl serde::Serialize) -> Result<()> {
+pub(super) fn put(db: &Connection, p: u8, key: &str, value: &impl serde::Serialize) -> Result<()> {
     let json = serde_json::to_string(value)
         .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
     db.execute(

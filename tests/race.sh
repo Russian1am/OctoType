@@ -26,7 +26,7 @@ click(){ xdotool mousemove --window "$w" "$1" "$2" click 1; sleep .4; }
 printf 'ru=false\nwords=1\n' >"$cfg"
 launch
 complete_onboarding
-click 557 110
+click 589 110
 click 740 183
 click 755 245
 grep -q '^opponent_wpm = 80$' "$cfg"
@@ -63,7 +63,7 @@ sleep .3
 xdotool type x
 xdotool key F5
 sleep .4
-click 221 112
+click 260 112
 stop_app
 [[ $(sql 'SELECT count(*) FROM run_details') == 2 ]]
 [[ $(sqlite3 "$tmp/data/$old/$old.db" 'SELECT count(*) FROM run_details') == 0 ]]

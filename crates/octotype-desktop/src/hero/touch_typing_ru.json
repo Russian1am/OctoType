@@ -1,0 +1,4526 @@
+{
+  "schema_version": "1.0.0",
+  "id": "touch-typing-ru",
+  "language": "ru-RU",
+  "title": "Слепая печать с нуля до среднего уровня",
+  "summary": {
+    "levels": 12,
+    "lessons": 81,
+    "exercises": 519,
+    "characters": 23965,
+    "by_role": {
+      "intro": 33,
+      "guided": 80,
+      "practice": 240,
+      "check": 160,
+      "exam": 6
+    }
+  },
+  "keyboard": {
+    "layout": "ЙЦУКЕН",
+    "xkb_layout": "ru",
+    "keyboard_type": "PC",
+    "home_left": "фыва",
+    "home_right": "олдж",
+    "anchors": "ао",
+    "keys": {
+      "ё": {
+        "code": "Backquote",
+        "finger": "left_little",
+        "shift": null
+      },
+      "Ё": {
+        "code": "Backquote",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "1": {
+        "code": "Digit1",
+        "finger": "left_little",
+        "shift": null
+      },
+      "!": {
+        "code": "Digit1",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "2": {
+        "code": "Digit2",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "\"": {
+        "code": "Digit2",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "3": {
+        "code": "Digit3",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "№": {
+        "code": "Digit3",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "4": {
+        "code": "Digit4",
+        "finger": "left_index",
+        "shift": null
+      },
+      ";": {
+        "code": "Digit4",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "5": {
+        "code": "Digit5",
+        "finger": "left_index",
+        "shift": null
+      },
+      "%": {
+        "code": "Digit5",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "6": {
+        "code": "Digit6",
+        "finger": "right_index",
+        "shift": null
+      },
+      ":": {
+        "code": "Digit6",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "7": {
+        "code": "Digit7",
+        "finger": "right_index",
+        "shift": null
+      },
+      "?": {
+        "code": "Digit7",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "8": {
+        "code": "Digit8",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "9": {
+        "code": "Digit9",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "(": {
+        "code": "Digit9",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      "0": {
+        "code": "Digit0",
+        "finger": "right_little",
+        "shift": null
+      },
+      ")": {
+        "code": "Digit0",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "-": {
+        "code": "Minus",
+        "finger": "right_little",
+        "shift": null
+      },
+      "_": {
+        "code": "Minus",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "й": {
+        "code": "KeyQ",
+        "finger": "left_little",
+        "shift": null
+      },
+      "Й": {
+        "code": "KeyQ",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "ц": {
+        "code": "KeyW",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "Ц": {
+        "code": "KeyW",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "у": {
+        "code": "KeyE",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "У": {
+        "code": "KeyE",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "к": {
+        "code": "KeyR",
+        "finger": "left_index",
+        "shift": null
+      },
+      "К": {
+        "code": "KeyR",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "е": {
+        "code": "KeyT",
+        "finger": "left_index",
+        "shift": null
+      },
+      "Е": {
+        "code": "KeyT",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "н": {
+        "code": "KeyY",
+        "finger": "right_index",
+        "shift": null
+      },
+      "Н": {
+        "code": "KeyY",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "г": {
+        "code": "KeyU",
+        "finger": "right_index",
+        "shift": null
+      },
+      "Г": {
+        "code": "KeyU",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "ш": {
+        "code": "KeyI",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "Ш": {
+        "code": "KeyI",
+        "finger": "right_middle",
+        "shift": "ShiftLeft"
+      },
+      "щ": {
+        "code": "KeyO",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "Щ": {
+        "code": "KeyO",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      "з": {
+        "code": "KeyP",
+        "finger": "right_little",
+        "shift": null
+      },
+      "З": {
+        "code": "KeyP",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "х": {
+        "code": "BracketLeft",
+        "finger": "right_little",
+        "shift": null
+      },
+      "Х": {
+        "code": "BracketLeft",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "ъ": {
+        "code": "BracketRight",
+        "finger": "right_little",
+        "shift": null
+      },
+      "Ъ": {
+        "code": "BracketRight",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "ф": {
+        "code": "KeyA",
+        "finger": "left_little",
+        "shift": null
+      },
+      "Ф": {
+        "code": "KeyA",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "ы": {
+        "code": "KeyS",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "Ы": {
+        "code": "KeyS",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "в": {
+        "code": "KeyD",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "В": {
+        "code": "KeyD",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "а": {
+        "code": "KeyF",
+        "finger": "left_index",
+        "shift": null
+      },
+      "А": {
+        "code": "KeyF",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "п": {
+        "code": "KeyG",
+        "finger": "left_index",
+        "shift": null
+      },
+      "П": {
+        "code": "KeyG",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "р": {
+        "code": "KeyH",
+        "finger": "right_index",
+        "shift": null
+      },
+      "Р": {
+        "code": "KeyH",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "о": {
+        "code": "KeyJ",
+        "finger": "right_index",
+        "shift": null
+      },
+      "О": {
+        "code": "KeyJ",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "л": {
+        "code": "KeyK",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "Л": {
+        "code": "KeyK",
+        "finger": "right_middle",
+        "shift": "ShiftLeft"
+      },
+      "д": {
+        "code": "KeyL",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "Д": {
+        "code": "KeyL",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      "ж": {
+        "code": "Semicolon",
+        "finger": "right_little",
+        "shift": null
+      },
+      "Ж": {
+        "code": "Semicolon",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "э": {
+        "code": "Quote",
+        "finger": "right_little",
+        "shift": null
+      },
+      "Э": {
+        "code": "Quote",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      "я": {
+        "code": "KeyZ",
+        "finger": "left_little",
+        "shift": null
+      },
+      "Я": {
+        "code": "KeyZ",
+        "finger": "left_little",
+        "shift": "ShiftRight"
+      },
+      "ч": {
+        "code": "KeyX",
+        "finger": "left_ring",
+        "shift": null
+      },
+      "Ч": {
+        "code": "KeyX",
+        "finger": "left_ring",
+        "shift": "ShiftRight"
+      },
+      "с": {
+        "code": "KeyC",
+        "finger": "left_middle",
+        "shift": null
+      },
+      "С": {
+        "code": "KeyC",
+        "finger": "left_middle",
+        "shift": "ShiftRight"
+      },
+      "м": {
+        "code": "KeyV",
+        "finger": "left_index",
+        "shift": null
+      },
+      "М": {
+        "code": "KeyV",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "и": {
+        "code": "KeyB",
+        "finger": "left_index",
+        "shift": null
+      },
+      "И": {
+        "code": "KeyB",
+        "finger": "left_index",
+        "shift": "ShiftRight"
+      },
+      "т": {
+        "code": "KeyN",
+        "finger": "right_index",
+        "shift": null
+      },
+      "Т": {
+        "code": "KeyN",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "ь": {
+        "code": "KeyM",
+        "finger": "right_index",
+        "shift": null
+      },
+      "Ь": {
+        "code": "KeyM",
+        "finger": "right_index",
+        "shift": "ShiftLeft"
+      },
+      "б": {
+        "code": "Comma",
+        "finger": "right_middle",
+        "shift": null
+      },
+      "Б": {
+        "code": "Comma",
+        "finger": "right_middle",
+        "shift": "ShiftLeft"
+      },
+      "ю": {
+        "code": "Period",
+        "finger": "right_ring",
+        "shift": null
+      },
+      "Ю": {
+        "code": "Period",
+        "finger": "right_ring",
+        "shift": "ShiftLeft"
+      },
+      ".": {
+        "code": "Slash",
+        "finger": "right_little",
+        "shift": null
+      },
+      ",": {
+        "code": "Slash",
+        "finger": "right_little",
+        "shift": "ShiftLeft"
+      },
+      " ": {
+        "code": "Space",
+        "finger": "either_thumb",
+        "shift": null
+      }
+    }
+  },
+  "training": {
+    "start": "Начни с первого урока. Поставь клавиатуру прямо перед собой, расслабь плечи. Набирай только поле text. Сначала добейся точности, затем понемногу ускоряйся. Если теряешь позицию, найди выступы на А и О на ощупь.",
+    "session": {
+      "minutes": 15,
+      "days_per_week": 5,
+      "blocks": [
+        {
+          "mode": "review",
+          "minutes": 2
+        },
+        {
+          "mode": "next_lesson",
+          "minutes": 9
+        },
+        {
+          "mode": "weak_patterns",
+          "minutes": 3
+        },
+        {
+          "mode": "cooldown",
+          "minutes": 1
+        }
+      ],
+      "instructions": "В начале повтори один пройденный фрагмент. Потом продолжай с сохранённого места. Заканчивай знакомой строкой в комфортном темпе. Если повторять пока нечего, занимайся текущим уроком. Сохраняй позицию между заданиями. Для экзамена выдели отдельную попытку."
+    },
+    "delivery": {
+      "order": "levels -> lessons -> exercises",
+      "copy_field": "text",
+      "normalization": "NFC",
+      "case_sensitive": true,
+      "exact_spaces": true,
+      "autocorrect": false,
+      "allow_paste": false,
+      "wrong_char": "count_error_and_keep_cursor",
+      "backspace": "ignore",
+      "hint_policy": {
+        "intro": "show_keys_and_fingers",
+        "guided": "show_next_key",
+        "practice": "on_request",
+        "check": "off",
+        "exam": "off"
+      },
+      "feedback": "При ошибке оставь курсор на месте, отметь расхождение и дождись нужного символа. Во время проверок скрой схему рук. После набора покажи точность, скорость и две трудные пары."
+    },
+    "metrics": {
+      "N": "accepted_characters_including_spaces",
+      "E": "wrong_printable_attempts_including_corrected_errors",
+      "T": "sum_of_seconds_from_first_printable_attempt_to_last_accepted_character_per_text",
+      "accuracy_pct": "100 * N / (N + E)",
+      "cpm": "60 * N / T",
+      "wpm": "cpm / 5",
+      "timing": "Учитывай паузы внутри текста. Не учитывай переходы между заданиями, Shift и служебные клавиши. При T <= 0 скорость не определена. При потере фокуса прерви замер и начни текст заново.",
+      "rounding": "display_only"
+    },
+    "progression": {
+      "lesson_rule": "Выполни все упражнения урока по порядку. Объедини результаты двух check. Для перехода выполни условие pass_condition. Если посмотрел на клавиши, повтори проверку без подсказок. Скорость до экзамена служит ориентиром.",
+      "pass_condition": "both_checks_completed && no_keyboard_glance && (accuracy_pct >= min_accuracy_pct || (N < 50 && E <= 1))",
+      "on_failure": "Повтори одно упражнение на слабое сочетание и заново пройди обе проверки. После двух неудачных пар отложи проверку до следующего занятия. Уже пройденные уроки сохраняются.",
+      "level_rule": "all_lessons_passed",
+      "exam_overrides_lesson_rule": true,
+      "resume_by": "exercise.id",
+      "keyboard_glance": "self_report",
+      "final": {
+        "mode": "exam",
+        "min_wpm": 30,
+        "min_cpm": 150,
+        "min_accuracy_pct": 98,
+        "forms_required": 2,
+        "distinct_days": true,
+        "distinct_forms": true,
+        "consecutive_passes": true,
+        "instructions": "На каждую попытку выбери один случайный непройденный текст. За день засчитывай только первую попытку. Для зачёта нужны две успешные попытки подряд в разные дни. Каждая требует полного текста, точности от 98%, скорости от 150 знаков в минуту и набора вслепую. Ошибка в нормативе сбрасывает серию. После шести текстов перемешай варианты, исключив последний на следующей попытке. При повторном использовании отмечай знакомый текст."
+      }
+    },
+    "review": {
+      "interval_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ],
+      "unit": "lesson",
+      "pool_roles": [
+        "guided",
+        "practice"
+      ],
+      "use_only_seen": true,
+      "schedule": "После зачёта назначь повтор через 1 день. Выбирай самый просроченный урок. После точного повтора переходи к следующему интервалу от текущей даты, после последнего убери урок из очереди. При падении точности ниже порога верни интервал в 1 день. Для короткой строки допустима одна ошибка.",
+      "adaptive": {
+        "units": [
+          "character",
+          "adjacent_pair"
+        ],
+        "window_target_positions": 800,
+        "min_observations": 5,
+        "error_rate": "positions_with_at_least_one_wrong_attempt / observations",
+        "latency_ratio": "median_clean_interval_ms_for_unit / median_clean_interval_ms_for_window",
+        "weakness": "0.7 * error_rate + 0.3 * clamp(latency_ratio - 1, 0, 1)",
+        "score": "sum(weakness[u] * min(3, count(u, text)) for u in eligible_units) / sqrt(length(text))",
+        "rules": "Считай пары только внутри строки, включая пробелы и регистр. Приписывай ошибку ожидаемому символу и паре, заканчивающейся на нём. Замеряй интервал между соседними верными нажатиями без ошибок в обеих позициях. Исключи интервалы длиннее 2 секунд. Если чистых интервалов меньше 5 или медиана равна нулю, прими отношение за 1. Выбирай уже выполненный тренировочный текст с наибольшим score. При равенстве бери самый давний, затем меньший id. Исключи последние два текста, если есть выбор. При отсутствии данных повтори последнюю трудную строку. Не включай контрольные тексты в подбор."
+      }
+    },
+    "calibration": "Продолжительность, интервалы, веса и пороги заданы для этого курса. Это настраиваемые ориентиры. Сравнивай результаты одной раскладки на сопоставимых заданиях."
+  },
+  "levels": [
+    {
+      "id": 1,
+      "key": "letters",
+      "title": "Буквы и пробел",
+      "instruction": "Найди выступы на А и О указательными пальцами. Поставь остальные пальцы на ФЫВ и ЛДЖ. Смотри на строку. После каждого движения возвращай палец домой. Пробел нажимай большим пальцем.",
+      "min_accuracy_pct": 95,
+      "reference_wpm": null,
+      "lessons": [
+        {
+          "id": "ru-01-01",
+          "title": "Указательные пальцы и пробел · ао",
+          "new_chars": [
+            "а",
+            " ",
+            "о"
+          ],
+          "focus": [
+            "а",
+            "о"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-01-01",
+              "role": "intro",
+              "text": "а о а о аа оо ао оа"
+            },
+            {
+              "id": "ru-01-01-02",
+              "role": "guided",
+              "text": "ао оа аа оо ао оа"
+            },
+            {
+              "id": "ru-01-01-03",
+              "role": "practice",
+              "text": "оа ао ао оо аа оа аа оо"
+            },
+            {
+              "id": "ru-01-01-04",
+              "role": "practice",
+              "text": "аоо оаа аоа оао аао ооа"
+            },
+            {
+              "id": "ru-01-01-05",
+              "role": "practice",
+              "text": "оао аоа ооа аао оаа аоо оао"
+            },
+            {
+              "id": "ru-01-01-06",
+              "role": "check",
+              "text": "ао оа аоо оаа аоа оао оо аа ао оа"
+            },
+            {
+              "id": "ru-01-01-07",
+              "role": "check",
+              "text": "оа аа оао ооа аоо аоа аао оаа ао оо"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-02",
+          "title": "Средние пальцы · вл",
+          "new_chars": [
+            "в",
+            "л"
+          ],
+          "focus": [
+            "в",
+            "л"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-02-01",
+              "role": "intro",
+              "text": "в л в л вв лл вл лв"
+            },
+            {
+              "id": "ru-01-02-02",
+              "role": "guided",
+              "text": "ово оло оло ово ово оло оло ово"
+            },
+            {
+              "id": "ru-01-02-03",
+              "role": "practice",
+              "text": "ва ал лв ол вл ов ва ал лв ол"
+            },
+            {
+              "id": "ru-01-02-04",
+              "role": "practice",
+              "text": "вал вло вла ола вол алв вал вло влв"
+            },
+            {
+              "id": "ru-01-02-05",
+              "role": "practice",
+              "text": "лав авал ала овал лал вов лова вв лов во"
+            },
+            {
+              "id": "ru-01-02-06",
+              "role": "check",
+              "text": "вв алл овал вало ава вл во лал лова ало"
+            },
+            {
+              "id": "ru-01-02-07",
+              "role": "check",
+              "text": "вал лово лав овал лава ва ла ово олл лов"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-03",
+          "title": "Безымянные пальцы · ыд",
+          "new_chars": [
+            "ы",
+            "д"
+          ],
+          "focus": [
+            "ы",
+            "д"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-03-01",
+              "role": "intro",
+              "text": "ы д ы д ыы дд ыд ды"
+            },
+            {
+              "id": "ru-01-03-02",
+              "role": "guided",
+              "text": "лыл лдл лдл лыл лыл лдл лдл лыл"
+            },
+            {
+              "id": "ru-01-03-03",
+              "role": "practice",
+              "text": "дв од ыв лд ыл ды ыо ад ды аы"
+            },
+            {
+              "id": "ru-01-03-04",
+              "role": "practice",
+              "text": "доы дыв ывл вдв ыла лды ыод аыо дыд"
+            },
+            {
+              "id": "ru-01-03-05",
+              "role": "practice",
+              "text": "дл ыва дол оды дова лы ода олы лад ыло"
+            },
+            {
+              "id": "ru-01-03-06",
+              "role": "check",
+              "text": "ыы дв ыда дов выл ыд ды ад ыв да"
+            },
+            {
+              "id": "ru-01-03-07",
+              "role": "check",
+              "text": "дл ыд лад выда оды ыло до ыва воды ывал"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-04",
+          "title": "Мизинцы · фж",
+          "new_chars": [
+            "ф",
+            "ж"
+          ],
+          "focus": [
+            "ф",
+            "ж"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-04-01",
+              "role": "intro",
+              "text": "ф ж ф ж фф жж фж жф"
+            },
+            {
+              "id": "ru-01-04-02",
+              "role": "guided",
+              "text": "дфд джд джд дфд дфд джд джд дфд"
+            },
+            {
+              "id": "ru-01-04-03",
+              "role": "practice",
+              "text": "фо аж жл фж фа ож фж дж фд лф"
+            },
+            {
+              "id": "ru-01-04-04",
+              "role": "practice",
+              "text": "фоф лжл жаж джф жод лфа жфж дфл фжо"
+            },
+            {
+              "id": "ru-01-04-05",
+              "role": "practice",
+              "text": "ажды фо жд фф ждо аф жа оф одож фа"
+            },
+            {
+              "id": "ru-01-04-06",
+              "role": "check",
+              "text": "фф лж фо жды аф олж фа ожд оф даж"
+            },
+            {
+              "id": "ru-01-04-07",
+              "role": "check",
+              "text": "долж аф дожд фф лож фа одож оф аж фо"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-05",
+          "title": "Шаг к центру · пр",
+          "new_chars": [
+            "п",
+            "р"
+          ],
+          "focus": [
+            "п",
+            "р"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-05-01",
+              "role": "intro",
+              "text": "п р п р пп рр пр рп"
+            },
+            {
+              "id": "ru-01-05-02",
+              "role": "guided",
+              "text": "апа оро оро апа апа оро оро апа"
+            },
+            {
+              "id": "ru-01-05-03",
+              "role": "practice",
+              "text": "рд жп пд ор рп ар рл ап пр оп"
+            },
+            {
+              "id": "ru-01-05-04",
+              "role": "practice",
+              "text": "пжр рпд пдл апр рор дрл поа прд раж"
+            },
+            {
+              "id": "ru-01-05-05",
+              "role": "practice",
+              "text": "рв пла рвы опр про ап пр по ра под"
+            },
+            {
+              "id": "ru-01-05-06",
+              "role": "check",
+              "text": "ап про под ор вопр пра опро род пожа прав"
+            },
+            {
+              "id": "ru-01-05-07",
+              "role": "check",
+              "text": "ров пр др воп про пол вор пар пра ппа"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-06",
+          "title": "Правый мизинец на одну клавишу вправо · э",
+          "new_chars": [
+            "э"
+          ],
+          "focus": [
+            "э"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-06-01",
+              "role": "intro",
+              "text": "э э эа эо аэ оэ"
+            },
+            {
+              "id": "ru-01-06-02",
+              "role": "guided",
+              "text": "жэж жэж жэж жэж"
+            },
+            {
+              "id": "ru-01-06-03",
+              "role": "practice",
+              "text": "эа дэ эл жэ эо аэ эд лэ эж оэ"
+            },
+            {
+              "id": "ru-01-06-04",
+              "role": "practice",
+              "text": "эда аэж эод жэл эла дэа эад оэа эжэ"
+            },
+            {
+              "id": "ru-01-06-05",
+              "role": "practice",
+              "text": "эп лэп эдлж фэ эва жэпж эр ыэд эоар"
+            },
+            {
+              "id": "ru-01-06-06",
+              "role": "check",
+              "text": "эда вэы эы оэап эрж фэв эп жэаж эал лэп эд вэфп"
+            },
+            {
+              "id": "ru-01-06-07",
+              "role": "check",
+              "text": "эафа лэл эжр ыэ эпвп дэп эвр фэ эраж оэв эаы лэ"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-07",
+          "title": "Повторение освоенных рядов",
+          "new_chars": [],
+          "focus": [
+            "ф",
+            "ы",
+            "в",
+            "а",
+            "п",
+            "р",
+            "о",
+            "л",
+            "д",
+            "ж",
+            "э"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-07-01",
+              "role": "guided",
+              "text": "ыыэ жрп апд дфв лол ыов аэж фжр олп фдэ вра"
+            },
+            {
+              "id": "ru-01-07-02",
+              "role": "practice",
+              "text": "павл лфвд эпэж рдфп ылва доэр жаыр фжоо ы"
+            },
+            {
+              "id": "ru-01-07-03",
+              "role": "practice",
+              "text": "ожфлр лдрфо эвыав лыжво фпвыа эрэар жжлэф апдыд допп"
+            },
+            {
+              "id": "ru-01-07-04",
+              "role": "practice",
+              "text": "пжэ вла эол аоы дфа джп фдф прр орв выж ыор аэл пдф лэв жы"
+            },
+            {
+              "id": "ru-01-07-05",
+              "role": "check",
+              "text": "апфо эфжо жыжэ длаы ддва рпфэ жоыл рлрд жывв олвы вдоэ фэрр ппап лфа"
+            },
+            {
+              "id": "ru-01-07-06",
+              "role": "check",
+              "text": "рпффв ыэыжр вддаэ лрлпо аооыо эдвфп эпфаа фррвы ыжпжо жэллл вдджа"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-08",
+          "title": "Вверх от А и О · кг",
+          "new_chars": [
+            "к",
+            "г"
+          ],
+          "focus": [
+            "к",
+            "г"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-08-01",
+              "role": "intro",
+              "text": "к г к г кк гг кг гк"
+            },
+            {
+              "id": "ru-01-08-02",
+              "role": "guided",
+              "text": "ака ого ого ака ака ого ого ака"
+            },
+            {
+              "id": "ru-01-08-03",
+              "role": "practice",
+              "text": "кл гк гл ок кж эк ка аг гк ог"
+            },
+            {
+              "id": "ru-01-08-04",
+              "role": "practice",
+              "text": "гад окл гжо дкж гкж лкд глг гка как"
+            },
+            {
+              "id": "ru-01-08-05",
+              "role": "practice",
+              "text": "когд ка гр арк рог как гол кор огд ок"
+            },
+            {
+              "id": "ru-01-08-06",
+              "role": "check",
+              "text": "акр ого рок гр крыл гра кр когд как дог"
+            },
+            {
+              "id": "ru-01-08-07",
+              "role": "check",
+              "text": "аг как горо рк гра акр гл когд дог пок"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-09",
+          "title": "Вверх к центру · ен",
+          "new_chars": [
+            "е",
+            "н"
+          ],
+          "focus": [
+            "е",
+            "н"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-09-01",
+              "role": "intro",
+              "text": "е н е н ее нн ен не"
+            },
+            {
+              "id": "ru-01-09-02",
+              "role": "guided",
+              "text": "аеа оно оно аеа аеа оно оно аеа"
+            },
+            {
+              "id": "ru-01-09-03",
+              "role": "practice",
+              "text": "ен эе ег жн нэ ан но ае ео гн"
+            },
+            {
+              "id": "ru-01-09-04",
+              "role": "practice",
+              "text": "нге оен еге оно екэ энк еаж ане ежо"
+            },
+            {
+              "id": "ru-01-09-05",
+              "role": "practice",
+              "text": "нов ен дн дел ны ег план же жен ре"
+            },
+            {
+              "id": "ru-01-09-06",
+              "role": "check",
+              "text": "ен на вер ена ег жен ае дн ые план"
+            },
+            {
+              "id": "ru-01-09-07",
+              "role": "check",
+              "text": "ан ые жен ег ен еде ран лед ны ре"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-10",
+          "title": "Средние пальцы вверх · уш",
+          "new_chars": [
+            "у",
+            "ш"
+          ],
+          "focus": [
+            "у",
+            "ш"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-10-01",
+              "role": "intro",
+              "text": "у ш у ш уу шш уш шу"
+            },
+            {
+              "id": "ru-01-10-02",
+              "role": "guided",
+              "text": "вув лшл лшл вув вув лшл лшл вув"
+            },
+            {
+              "id": "ru-01-10-03",
+              "role": "practice",
+              "text": "ша кш уе ку уш оу ун еш шг ош"
+            },
+            {
+              "id": "ru-01-10-04",
+              "role": "practice",
+              "text": "уша ушо уоу аша уне гуо шкг еуш шеш"
+            },
+            {
+              "id": "ru-01-10-05",
+              "role": "practice",
+              "text": "наш уд реш лу шла ун аше ку ша куп"
+            },
+            {
+              "id": "ru-01-10-06",
+              "role": "check",
+              "text": "уп ше уг реш ну ашла уж ашл ду ош"
+            },
+            {
+              "id": "ru-01-10-07",
+              "role": "check",
+              "text": "шл жду аша гу ош уш реш ур рош уд"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-11",
+          "title": "Безымянные вверх · цщ",
+          "new_chars": [
+            "ц",
+            "щ"
+          ],
+          "focus": [
+            "ц",
+            "щ"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-11-01",
+              "role": "intro",
+              "text": "ц щ ц щ цц щщ цщ щц"
+            },
+            {
+              "id": "ru-01-11-02",
+              "role": "guided",
+              "text": "ыцы дщд дщд ыцы ыцы дщд дщд ыцы"
+            },
+            {
+              "id": "ru-01-11-03",
+              "role": "practice",
+              "text": "цш нщ щц ещ що ец щш гц цн щц"
+            },
+            {
+              "id": "ru-01-11-04",
+              "role": "practice",
+              "text": "щнщ шцо щцщ гцш цщг нцг цещ ацн щащ"
+            },
+            {
+              "id": "ru-01-11-05",
+              "role": "practice",
+              "text": "щен роц щад лнц еща роце щадк оце вещ цен"
+            },
+            {
+              "id": "ru-01-11-06",
+              "role": "check",
+              "text": "лнце овощ цы щадк роц аще анц ще це ощад"
+            },
+            {
+              "id": "ru-01-11-07",
+              "role": "check",
+              "text": "вощ цу ощад проц лоща нце ще ца оща цена"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-12",
+          "title": "Мизинцы вверх · йз",
+          "new_chars": [
+            "й",
+            "з"
+          ],
+          "focus": [
+            "й",
+            "з"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-12-01",
+              "role": "intro",
+              "text": "й з й з йй зз йз зй"
+            },
+            {
+              "id": "ru-01-12-02",
+              "role": "guided",
+              "text": "фйф жзж жзж фйф фйф жзж жзж фйф"
+            },
+            {
+              "id": "ru-01-12-03",
+              "role": "practice",
+              "text": "зй ай йг шз за оз йн щз йш гз"
+            },
+            {
+              "id": "ru-01-12-04",
+              "role": "practice",
+              "text": "зйн гйн йао шйш заз ойа знз озо зшй"
+            },
+            {
+              "id": "ru-01-12-05",
+              "role": "practice",
+              "text": "вз фай поез ней уз луй за ей оезд ый"
+            },
+            {
+              "id": "ru-01-12-06",
+              "role": "check",
+              "text": "лей зв вый каз луй зн алуй аза рвый за"
+            },
+            {
+              "id": "ru-01-12-07",
+              "role": "check",
+              "text": "за ный зв айл каза йо оез фай рез ый"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-13",
+          "title": "Правый край верхнего ряда · хъ",
+          "new_chars": [
+            "х",
+            "ъ"
+          ],
+          "focus": [
+            "х",
+            "ъ"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-13-01",
+              "role": "intro",
+              "text": "х ъ х ъ хх ъъ хъ ъх"
+            },
+            {
+              "id": "ru-01-13-02",
+              "role": "guided",
+              "text": "жхж жъж жъж жхж жхж жъж жъж жхж"
+            },
+            {
+              "id": "ru-01-13-03",
+              "role": "practice",
+              "text": "хщ щъ ъх оъ хг зх хо ах хш аъ"
+            },
+            {
+              "id": "ru-01-13-04",
+              "role": "practice",
+              "text": "хъх щъщ хгх оъщ ъзщ ахо хщо охо ъхз"
+            },
+            {
+              "id": "ru-01-13-05",
+              "role": "practice",
+              "text": "одъе ех разъ хода азъ вход ъез вхо ъезд рех"
+            },
+            {
+              "id": "ru-01-13-06",
+              "role": "check",
+              "text": "еха въез ах ъеха вход разъ хода азъе еход подъ"
+            },
+            {
+              "id": "ru-01-13-07",
+              "role": "check",
+              "text": "ъек выхо зъ рех въ ерех дъез ход одъ ыход"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-14",
+          "title": "Повторение освоенных рядов",
+          "new_chars": [],
+          "focus": [
+            "ф",
+            "ы",
+            "в",
+            "а",
+            "п",
+            "р",
+            "о",
+            "л",
+            "д",
+            "ж",
+            "э",
+            "й",
+            "ц",
+            "у",
+            "к",
+            "е",
+            "н",
+            "г",
+            "ш",
+            "щ",
+            "з",
+            "х",
+            "ъ"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-14-01",
+              "role": "guided",
+              "text": "йде кнж пкщ гхг ырп щхэ шъы оцз азв ншр фуу феж аэд йцл влъ о"
+            },
+            {
+              "id": "ru-01-14-02",
+              "role": "practice",
+              "text": "рзшу йалы эдщк хфнп ожхц еаув ъдлъ керж фщыв шзйц пгно эг"
+            },
+            {
+              "id": "ru-01-14-03",
+              "role": "practice",
+              "text": "дэжйх щырэу вцыгк дпшйф лнаау кршвз еощлх жъцпе нфогъ з"
+            },
+            {
+              "id": "ru-01-14-04",
+              "role": "practice",
+              "text": "прж кон ове лгд кпй нээ зжы ыцв ъцз ущх щуа хгш шад фйе фрл ъ"
+            },
+            {
+              "id": "ru-01-14-05",
+              "role": "check",
+              "text": "щпаж шздв шгйе фнуо рулк ацын рдйх ъоке гхвц фэжъ ыэлщ пз"
+            },
+            {
+              "id": "ru-01-14-06",
+              "role": "check",
+              "text": "ъщыжъ эеувф фзаев жхыгг зухац шкойп щнодр экршп лдцнл й"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-15",
+          "title": "Вниз от А и О · мь",
+          "new_chars": [
+            "м",
+            "ь"
+          ],
+          "focus": [
+            "м",
+            "ь"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-15-01",
+              "role": "intro",
+              "text": "м ь м ь мм ьь мь ьм"
+            },
+            {
+              "id": "ru-01-15-02",
+              "role": "guided",
+              "text": "ама оьо оьо ама ама оьо оьо ама"
+            },
+            {
+              "id": "ru-01-15-03",
+              "role": "practice",
+              "text": "ма мь ьх ом ьз оь мщ ъь мь хм"
+            },
+            {
+              "id": "ru-01-15-04",
+              "role": "practice",
+              "text": "мьм омо ьха амь ьащ оьм мъо хмщ ьъз"
+            },
+            {
+              "id": "ru-01-15-05",
+              "role": "practice",
+              "text": "ько ром ель ам лько мой ьк домо оль мо"
+            },
+            {
+              "id": "ru-01-15-06",
+              "role": "check",
+              "text": "мн нь омой ьк му радь ум вь ем ань"
+            },
+            {
+              "id": "ru-01-15-07",
+              "role": "check",
+              "text": "ерь мен льк ьм ьк омо радь ком авь мм"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-16",
+          "title": "Нижний ряд в центре · ит",
+          "new_chars": [
+            "и",
+            "т"
+          ],
+          "focus": [
+            "и",
+            "т"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-16-01",
+              "role": "intro",
+              "text": "и т и т ии тт ит ти"
+            },
+            {
+              "id": "ru-01-16-02",
+              "role": "guided",
+              "text": "аиа ото ото аиа аиа ото ото аиа"
+            },
+            {
+              "id": "ru-01-16-03",
+              "role": "practice",
+              "text": "тх аи их ит иь от ть ми ио ъи"
+            },
+            {
+              "id": "ru-01-16-04",
+              "role": "practice",
+              "text": "итх мим ихъ ати тът итх тмь ьта иъм"
+            },
+            {
+              "id": "ru-01-16-05",
+              "role": "practice",
+              "text": "те ми ти ид ет ри ть или нут ит"
+            },
+            {
+              "id": "ru-01-16-06",
+              "role": "check",
+              "text": "пи те ани ут из кт ди ткр ми от"
+            },
+            {
+              "id": "ru-01-16-07",
+              "role": "check",
+              "text": "ут ий ат ени тв им отк ми откр ин"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-17",
+          "title": "Средние пальцы вниз · сб",
+          "new_chars": [
+            "с",
+            "б"
+          ],
+          "focus": [
+            "с",
+            "б"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-17-01",
+              "role": "intro",
+              "text": "с б с б сс бб сб бс"
+            },
+            {
+              "id": "ru-01-17-02",
+              "role": "guided",
+              "text": "всв лбл лбл всв всв лбл лбл всв"
+            },
+            {
+              "id": "ru-01-17-03",
+              "role": "practice",
+              "text": "ст ис бм аб со сб сь тб см бс"
+            },
+            {
+              "id": "ru-01-17-04",
+              "role": "practice",
+              "text": "сиб ьст бмо ось бтб мсб бьс обт сбт"
+            },
+            {
+              "id": "ru-01-17-05",
+              "role": "practice",
+              "text": "бу сл бл ост бо ск бе си руб пис"
+            },
+            {
+              "id": "ru-01-17-06",
+              "role": "check",
+              "text": "ст бе си рубл се бр ост бра сп аб"
+            },
+            {
+              "id": "ru-01-17-07",
+              "role": "check",
+              "text": "би ост бер ск убле ес бл стр бе ас"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-18",
+          "title": "Безымянные вниз · чю",
+          "new_chars": [
+            "ч",
+            "ю"
+          ],
+          "focus": [
+            "ч",
+            "ю"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-18-01",
+              "role": "intro",
+              "text": "ч ю ч ю чч юю чю юч"
+            },
+            {
+              "id": "ru-01-18-02",
+              "role": "guided",
+              "text": "ычы дюд дюд ычы ычы дюд дюд ычы"
+            },
+            {
+              "id": "ru-01-18-03",
+              "role": "practice",
+              "text": "чи ою юи аю ют ьч чю бю юч тч"
+            },
+            {
+              "id": "ru-01-18-04",
+              "role": "practice",
+              "text": "юоч ача юач ючю юиб очт ючю бюи юьи"
+            },
+            {
+              "id": "ru-01-18-05",
+              "role": "practice",
+              "text": "лю люч дую чер лючи еч таю ача ющи оч"
+            },
+            {
+              "id": "ru-01-18-06",
+              "role": "check",
+              "text": "нач ью люч июн че клю ече лю оч ющ"
+            },
+            {
+              "id": "ru-01-18-07",
+              "role": "check",
+              "text": "ню очк юч оч ющ чи ою еч лю еча"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-19",
+          "title": "Левый мизинец в два угла · яё",
+          "new_chars": [
+            "я",
+            "ё"
+          ],
+          "focus": [
+            "я",
+            "ё"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-19-01",
+              "role": "intro",
+              "text": "я ё я ё яя ёё яё ёя"
+            },
+            {
+              "id": "ru-01-19-02",
+              "role": "guided",
+              "text": "фяф фёф фёф фяф фяф фёф фёф фяф"
+            },
+            {
+              "id": "ru-01-19-03",
+              "role": "practice",
+              "text": "яа ёя ёт оя яю ьё ёб оё ёя бя"
+            },
+            {
+              "id": "ru-01-19-04",
+              "role": "practice",
+              "text": "яою оёт яьё бяо ятя ёяь ётб яёя яат"
+            },
+            {
+              "id": "ru-01-19-05",
+              "role": "practice",
+              "text": "ещё зя вё лся идё аня рё ля ёз оя"
+            },
+            {
+              "id": "ru-01-19-06",
+              "role": "check",
+              "text": "пя ерё мя дё ян вё ял идём яд ёл"
+            },
+            {
+              "id": "ru-01-19-07",
+              "role": "check",
+              "text": "дё ния щё яд ерё ня дёт тся ём ян"
+            }
+          ]
+        },
+        {
+          "id": "ru-01-20",
+          "title": "Все буквы без подсветки на проверке",
+          "new_chars": [],
+          "focus": [
+            "ф",
+            "ы",
+            "в",
+            "а",
+            "п",
+            "р",
+            "о",
+            "л",
+            "д",
+            "ж",
+            "э",
+            "й",
+            "ц",
+            "у",
+            "к",
+            "е",
+            "н",
+            "г",
+            "ш",
+            "щ",
+            "з",
+            "х",
+            "ъ",
+            "я",
+            "ч",
+            "с",
+            "м",
+            "и",
+            "т",
+            "ь",
+            "б",
+            "ю",
+            "ё"
+          ],
+          "exercises": [
+            {
+              "id": "ru-01-20-01",
+              "role": "guided",
+              "text": "уцч лёе пбщ рпн вмю оыь шям офв ыаь рах лбж цсч хжз эъё иск эдт тге язн удю йъш ищк фгй"
+            },
+            {
+              "id": "ru-01-20-02",
+              "role": "practice",
+              "text": "гьча лкыд ибтл цюои пцмё умкг щъёь еуяй шфыш эжрх нйпщ нофч вютс эбзз вежъ ярхд са"
+            },
+            {
+              "id": "ru-01-20-03",
+              "role": "practice",
+              "text": "узбсф ьязчы юбшдн шатюм йсдещ цооъэ аррнг гкипщ ывлпф ужцхч жёьйх яиэёк лъмев т"
+            },
+            {
+              "id": "ru-01-20-04",
+              "role": "practice",
+              "text": "фюу йпй жру въы мче аеш ьдё сди жвз гшх сщё ицю ьлб окя апщ чъб хкг энз ятц эмр ытн олф"
+            },
+            {
+              "id": "ru-01-20-05",
+              "role": "check",
+              "text": "чдмс жоаб етыс гущй тмэз рзюя ьешу вёхъ ъфпя хклв цынь щгди фкрэ юпбч лйоа шниц ёж"
+            },
+            {
+              "id": "ru-01-20-06",
+              "role": "check",
+              "text": "дюфеы шнцжч лсящэ лйумк дьажз зцшюо пмъёв ыъноб гщхбг ьэути птрхф сёечя рквай и"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "key": "syllables",
+      "title": "Слоги и части слов",
+      "instruction": "Читай группу целиком. Набирай её одним плавным движением. Следи за порядком букв и делай паузу только между группами.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 10,
+      "lessons": [
+        {
+          "id": "ru-02-01",
+          "title": "Открытые слоги с а и о",
+          "new_chars": [],
+          "focus": [
+            "но",
+            "па",
+            "по",
+            "ра"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-01-01",
+              "role": "guided",
+              "text": "ма мо на но па ма мо на но па"
+            },
+            {
+              "id": "ru-02-01-02",
+              "role": "practice",
+              "text": "по ра ро та то по ра ро та то"
+            },
+            {
+              "id": "ru-02-01-03",
+              "role": "practice",
+              "text": "ла ло ва во ка ла ло ва во ка"
+            },
+            {
+              "id": "ru-02-01-04",
+              "role": "practice",
+              "text": "ко са со да до ко са со да до"
+            },
+            {
+              "id": "ru-02-01-05",
+              "role": "check",
+              "text": "ро ка по да ко ло ро ка по да ко ло"
+            },
+            {
+              "id": "ru-02-01-06",
+              "role": "check",
+              "text": "па до но ра ва то во па до но ра ва то во"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-02",
+          "title": "Ряды с у и ы",
+          "new_chars": [],
+          "focus": [
+            "мы",
+            "ну",
+            "пу",
+            "пы"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-02-01",
+              "role": "guided",
+              "text": "му мы ну ны пу му мы ну ны пу"
+            },
+            {
+              "id": "ru-02-02-02",
+              "role": "practice",
+              "text": "пы ру ры ту ты пы ру ры ту ты"
+            },
+            {
+              "id": "ru-02-02-03",
+              "role": "practice",
+              "text": "лу лы ву вы ку лу лы ву вы ку"
+            },
+            {
+              "id": "ru-02-02-04",
+              "role": "practice",
+              "text": "су сы ду ды гу су сы ду ды гу"
+            },
+            {
+              "id": "ru-02-02-05",
+              "role": "check",
+              "text": "ру ды мы ты ры ку ру ды мы ты ры ку"
+            },
+            {
+              "id": "ru-02-02-06",
+              "role": "check",
+              "text": "лу ну сы пу вы пы ву лу ну сы пу вы пы ву"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-03",
+          "title": "Меняем гласную",
+          "new_chars": [],
+          "focus": [
+            "ле",
+            "ли",
+            "ве",
+            "ви"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-03-01",
+              "role": "guided",
+              "text": "ле ли не ни ве ле ли не ни ве"
+            },
+            {
+              "id": "ru-02-03-02",
+              "role": "practice",
+              "text": "ви те ти ме ми ви те ти ме ми"
+            },
+            {
+              "id": "ru-02-03-03",
+              "role": "practice",
+              "text": "де ди пе пи ре де ди пе пи ре"
+            },
+            {
+              "id": "ru-02-03-04",
+              "role": "practice",
+              "text": "ри се си ки ге ри се си ки ге"
+            },
+            {
+              "id": "ru-02-03-05",
+              "role": "check",
+              "text": "ти ле се ли ки си ти ле се ли ки си"
+            },
+            {
+              "id": "ru-02-03-06",
+              "role": "check",
+              "text": "пи те ми ве пе ви ре пи те ми ве пе ви ре"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-04",
+          "title": "Я и ю после согласной",
+          "new_chars": [],
+          "focus": [
+            "ня",
+            "ню",
+            "тя",
+            "рю"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-04-01",
+              "role": "guided",
+              "text": "ля лю ня ню тя ля лю ня ню тя"
+            },
+            {
+              "id": "ru-02-04-02",
+              "role": "practice",
+              "text": "тю ря рю мя мю тю ря рю мя мю"
+            },
+            {
+              "id": "ru-02-04-03",
+              "role": "practice",
+              "text": "дя дю пя пю вя дя дю пя пю вя"
+            },
+            {
+              "id": "ru-02-04-04",
+              "role": "practice",
+              "text": "вью лью пью бью шью вью лью пью бью шью"
+            },
+            {
+              "id": "ru-02-04-05",
+              "role": "check",
+              "text": "бью мя мю тя ня пя бью мя мю тя ня пя"
+            },
+            {
+              "id": "ru-02-04-06",
+              "role": "check",
+              "text": "пью пю вя рю вью лью ню пью пю вя рю вью лью ню"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-05",
+          "title": "Шипящие и свистящие",
+          "new_chars": [],
+          "focus": [
+            "жа",
+            "жу",
+            "жо",
+            "ша"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-05-01",
+              "role": "guided",
+              "text": "жа жи жу жо ша жа жи жу жо ша"
+            },
+            {
+              "id": "ru-02-05-02",
+              "role": "practice",
+              "text": "ши шу шо ча чу ши шу шо ча чу"
+            },
+            {
+              "id": "ru-02-05-03",
+              "role": "practice",
+              "text": "чи че ща щу щи чи че ща щу щи"
+            },
+            {
+              "id": "ru-02-05-04",
+              "role": "practice",
+              "text": "ще ца цы це цу ще ца цы це цу"
+            },
+            {
+              "id": "ru-02-05-05",
+              "role": "check",
+              "text": "шу цы ши цу жа чи шу цы ши цу жа чи"
+            },
+            {
+              "id": "ru-02-05-06",
+              "role": "check",
+              "text": "чу ша жу щи жо це ща чу ша жу щи жо це ща"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-06",
+          "title": "Ф, Х и Э внутри слога",
+          "new_chars": [],
+          "focus": [
+            "фо",
+            "фи",
+            "фу",
+            "флот"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-06-01",
+              "role": "guided",
+              "text": "фа фо фи фе фа фо фи фе"
+            },
+            {
+              "id": "ru-02-06-02",
+              "role": "practice",
+              "text": "фу фон фен флот ха фу фон фен флот ха"
+            },
+            {
+              "id": "ru-02-06-03",
+              "role": "practice",
+              "text": "хо хи хе ху хор хо хи хе ху хор"
+            },
+            {
+              "id": "ru-02-06-04",
+              "role": "practice",
+              "text": "ход эх эй эль эк ход эх эй эль эк"
+            },
+            {
+              "id": "ru-02-06-05",
+              "role": "check",
+              "text": "флот фи эй эк ход эх флот фи эй эк ход эх"
+            },
+            {
+              "id": "ru-02-06-06",
+              "role": "check",
+              "text": "хо фу хе фо ха хи хо фу хе фо ха хи"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-07",
+          "title": "Слоги с ё и й",
+          "new_chars": [],
+          "focus": [
+            "мё",
+            "тё",
+            "вё",
+            "дё"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-07-01",
+              "role": "guided",
+              "text": "мё нё лё тё рё мё нё лё тё рё"
+            },
+            {
+              "id": "ru-02-07-02",
+              "role": "practice",
+              "text": "вё дё сё пё ёж вё дё сё пё ёж"
+            },
+            {
+              "id": "ru-02-07-03",
+              "role": "practice",
+              "text": "ёл ём ай ой ей ёл ём ай ой ей"
+            },
+            {
+              "id": "ru-02-07-04",
+              "role": "practice",
+              "text": "уй май мой дай пой уй май мой дай пой"
+            },
+            {
+              "id": "ru-02-07-05",
+              "role": "check",
+              "text": "ёж пё ёл дай вё сё ёж пё ёл дай вё сё"
+            },
+            {
+              "id": "ru-02-07-06",
+              "role": "check",
+              "text": "дё мё мой ай пой уй тё дё мё мой ай пой уй тё"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-08",
+          "title": "Закрытые слоги",
+          "new_chars": [],
+          "focus": [
+            "дым",
+            "мир",
+            "лук",
+            "мел"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-08-01",
+              "role": "guided",
+              "text": "дом том дым лес бег дом том дым лес бег"
+            },
+            {
+              "id": "ru-02-08-02",
+              "role": "practice",
+              "text": "мир сад свет сон бок мир сад свет сон бок"
+            },
+            {
+              "id": "ru-02-08-03",
+              "role": "practice",
+              "text": "нос лук мел пол дар нос лук мел пол дар"
+            },
+            {
+              "id": "ru-02-08-04",
+              "role": "practice",
+              "text": "кот год зал мост лист кот год зал мост лист"
+            },
+            {
+              "id": "ru-02-08-05",
+              "role": "check",
+              "text": "дар год лук мел дым мир дар год лук мел дым мир"
+            },
+            {
+              "id": "ru-02-08-06",
+              "role": "check",
+              "text": "сон мост кот бок зал нос том"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-09",
+          "title": "Части слов с разделительными знаками",
+          "new_chars": [],
+          "focus": [
+            "съе",
+            "съё",
+            "съём",
+            "объе"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-09-01",
+              "role": "guided",
+              "text": "съе съё съесть съём съёмка"
+            },
+            {
+              "id": "ru-02-09-02",
+              "role": "practice",
+              "text": "объе объё объя объект объём объяснить"
+            },
+            {
+              "id": "ru-02-09-03",
+              "role": "practice",
+              "text": "подъе подъё подъезд подъём"
+            },
+            {
+              "id": "ru-02-09-04",
+              "role": "practice",
+              "text": "разъе разъя разъезд разъяснить"
+            },
+            {
+              "id": "ru-02-09-05",
+              "role": "check",
+              "text": "въе въез въезд отъе отъезд"
+            },
+            {
+              "id": "ru-02-09-06",
+              "role": "check",
+              "text": "льё бельё рьё сырьё тья листья вья деревья"
+            }
+          ]
+        },
+        {
+          "id": "ru-02-10",
+          "title": "От слогов к словам",
+          "new_chars": [],
+          "focus": [
+            "ма",
+            "ра",
+            "ка",
+            "ре"
+          ],
+          "exercises": [
+            {
+              "id": "ru-02-10-01",
+              "role": "guided",
+              "text": "ма ма мама ра ма рама"
+            },
+            {
+              "id": "ru-02-10-02",
+              "role": "practice",
+              "text": "ки но кино ре ка река"
+            },
+            {
+              "id": "ru-02-10-03",
+              "role": "practice",
+              "text": "лу на луна ры ба рыба"
+            },
+            {
+              "id": "ru-02-10-04",
+              "role": "practice",
+              "text": "зи ма зима ле то лето"
+            },
+            {
+              "id": "ru-02-10-05",
+              "role": "check",
+              "text": "мо ре море ру ка рука"
+            },
+            {
+              "id": "ru-02-10-06",
+              "role": "check",
+              "text": "луна рама река зима рыба мама кино лето"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "key": "words",
+      "title": "Слова",
+      "instruction": "Сначала прочитай слово, затем набери его целиком. Во время пробела переводи взгляд на следующее слово.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 15,
+      "lessons": [
+        {
+          "id": "ru-03-01",
+          "title": "Короткие слова",
+          "new_chars": [],
+          "focus": [
+            "он",
+            "ак",
+            "та",
+            "от"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-01-01",
+              "role": "guided",
+              "text": "я ты он мы вы их она"
+            },
+            {
+              "id": "ru-03-01-02",
+              "role": "practice",
+              "text": "они это что как так там тут где"
+            },
+            {
+              "id": "ru-03-01-03",
+              "role": "practice",
+              "text": "вот ещё уже да нет для до"
+            },
+            {
+              "id": "ru-03-01-04",
+              "role": "practice",
+              "text": "по от на из к у в и"
+            },
+            {
+              "id": "ru-03-01-05",
+              "role": "check",
+              "text": "там так по вот да она уже я их от"
+            },
+            {
+              "id": "ru-03-01-06",
+              "role": "check",
+              "text": "нет они для до ещё как тут к это он"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-02",
+          "title": "Частые связки",
+          "new_chars": [],
+          "focus": [
+            "то",
+            "да",
+            "гд",
+            "но"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-02-01",
+              "role": "guided",
+              "text": "если когда тогда тоже или только чтобы"
+            },
+            {
+              "id": "ru-03-02-02",
+              "role": "practice",
+              "text": "можно нужно всегда пока потом перед после между"
+            },
+            {
+              "id": "ru-03-02-03",
+              "role": "practice",
+              "text": "рядом около очень часто сразу просто почти"
+            },
+            {
+              "id": "ru-03-02-04",
+              "role": "practice",
+              "text": "снова теперь иногда вместе даже каждый другой самый"
+            },
+            {
+              "id": "ru-03-02-05",
+              "role": "check",
+              "text": "самый можно другой почти сразу иногда если тоже нужно часто"
+            },
+            {
+              "id": "ru-03-02-06",
+              "role": "check",
+              "text": "только около между или просто перед теперь когда очень всегда"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-03",
+          "title": "Дом и вещи",
+          "new_chars": [],
+          "focus": [
+            "ка",
+            "ол",
+            "по",
+            "шк"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-03-01",
+              "role": "guided",
+              "text": "дом стол стул пол окно дверь шкаф"
+            },
+            {
+              "id": "ru-03-03-02",
+              "role": "practice",
+              "text": "свет ключ кран лампа чашка ложка вилка миска"
+            },
+            {
+              "id": "ru-03-03-03",
+              "role": "practice",
+              "text": "чайник диван ковёр плед полка книга сумка"
+            },
+            {
+              "id": "ru-03-03-04",
+              "role": "practice",
+              "text": "очки часы кухня комната зеркало подушка картина лестница"
+            },
+            {
+              "id": "ru-03-03-05",
+              "role": "check",
+              "text": "кран часы ложка лампа миска плед свет сумка книга диван"
+            },
+            {
+              "id": "ru-03-03-06",
+              "role": "check",
+              "text": "полка стол лестница чашка кухня дом подушка шкаф комната пол"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-04",
+          "title": "Глаголы",
+          "new_chars": [],
+          "focus": [
+            "ть",
+            "ат",
+            "ит",
+            "ти"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-04-01",
+              "role": "guided",
+              "text": "идти бежать читать писать ждать спать видеть"
+            },
+            {
+              "id": "ru-03-04-02",
+              "role": "practice",
+              "text": "слушать думать знать искать найти делать брать дать"
+            },
+            {
+              "id": "ru-03-04-03",
+              "role": "practice",
+              "text": "нести играть петь любить учить рисовать открыть"
+            },
+            {
+              "id": "ru-03-04-04",
+              "role": "practice",
+              "text": "закрыть помнить начать успеть оставить решить проверить выбрать"
+            },
+            {
+              "id": "ru-03-04-05",
+              "role": "check",
+              "text": "закрыть слушать выбрать решить читать ждать идти оставить спать дать"
+            },
+            {
+              "id": "ru-03-04-06",
+              "role": "check",
+              "text": "брать открыть видеть рисовать любить думать бежать делать нести проверить"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-05",
+          "title": "Город и дорога",
+          "new_chars": [],
+          "focus": [
+            "та",
+            "ор",
+            "ре",
+            "ст"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-05-01",
+              "role": "guided",
+              "text": "парк мост двор путь улица город район"
+            },
+            {
+              "id": "ru-03-05-02",
+              "role": "practice",
+              "text": "берег река вокзал билет поезд автобус метро такси"
+            },
+            {
+              "id": "ru-03-05-03",
+              "role": "practice",
+              "text": "остановка машина дорога поворот площадь аптека театр"
+            },
+            {
+              "id": "ru-03-05-04",
+              "role": "practice",
+              "text": "школа почта центр рынок магазин станция переход маршрут"
+            },
+            {
+              "id": "ru-03-05-05",
+              "role": "check",
+              "text": "река поезд машина автобус центр парк двор город почта станция"
+            },
+            {
+              "id": "ru-03-05-06",
+              "role": "check",
+              "text": "билет переход остановка рынок магазин район берег театр путь такси"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-06",
+          "title": "Похожие слова",
+          "new_chars": [],
+          "focus": [
+            "ра",
+            "ор",
+            "го",
+            "оч"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-06-01",
+              "role": "guided",
+              "text": "лук люк дом дым кот кит мак"
+            },
+            {
+              "id": "ru-03-06-02",
+              "role": "practice",
+              "text": "рак лес лис нос нёс угол уголь мел"
+            },
+            {
+              "id": "ru-03-06-03",
+              "role": "practice",
+              "text": "мель брат брал порт спорт стол стул"
+            },
+            {
+              "id": "ru-03-06-04",
+              "role": "practice",
+              "text": "гора кора точка почка бочка кочка день тень"
+            },
+            {
+              "id": "ru-03-06-05",
+              "role": "check",
+              "text": "угол бочка нёс лис уголь брал кочка брат спорт кит"
+            },
+            {
+              "id": "ru-03-06-06",
+              "role": "check",
+              "text": "люк кора рак лук дом гора мак мель стул дым"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-07",
+          "title": "Удвоенные буквы",
+          "new_chars": [],
+          "focus": [
+            "сс",
+            "нн",
+            "ас",
+            "ра"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-07-01",
+              "role": "guided",
+              "text": "касса класс сумма ванна группа шоссе аллея"
+            },
+            {
+              "id": "ru-03-07-02",
+              "role": "practice",
+              "text": "тонна суббота рассказ хоккей кассир русский длинный весенний"
+            },
+            {
+              "id": "ru-03-07-03",
+              "role": "practice",
+              "text": "осенний утренний ранний сонный аккуратно программа процесс"
+            },
+            {
+              "id": "ru-03-07-04",
+              "role": "practice",
+              "text": "теннис балл пассажир коллектив грамм искусство территория поддержка"
+            },
+            {
+              "id": "ru-03-07-05",
+              "role": "check",
+              "text": "класс весенний коллектив искусство утренний шоссе программа грамм пассажир сонный"
+            },
+            {
+              "id": "ru-03-07-06",
+              "role": "check",
+              "text": "хоккей касса кассир сумма рассказ ранний русский аккуратно осенний процесс"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-08",
+          "title": "Мягкий и твёрдый знаки",
+          "new_chars": [],
+          "focus": [
+            "ъе",
+            "ть",
+            "ез",
+            "зд"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-08-01",
+              "role": "guided",
+              "text": "день конь соль ночь мышь гость дождь"
+            },
+            {
+              "id": "ru-03-08-02",
+              "role": "practice",
+              "text": "семья друзья листья платье вьюга ручьи подъём съезд"
+            },
+            {
+              "id": "ru-03-08-03",
+              "role": "practice",
+              "text": "съёмка объём объект подъезд объявление объяснить съесть"
+            },
+            {
+              "id": "ru-03-08-04",
+              "role": "practice",
+              "text": "объехать отъезд въезд разъезд перья счастье письмо тетрадь"
+            },
+            {
+              "id": "ru-03-08-05",
+              "role": "check",
+              "text": "перья тетрадь объявление счастье подъезд семья ночь подъём съесть объём"
+            },
+            {
+              "id": "ru-03-08-06",
+              "role": "check",
+              "text": "отъезд листья конь друзья въезд объект съезд съёмка ручьи разъезд"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-09",
+          "title": "Буква ё",
+          "new_chars": [],
+          "focus": [
+            "ёт",
+            "лё",
+            "ый",
+            "ёл"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-09-01",
+              "role": "guided",
+              "text": "ёлка ёж ёрш мёд лёд лён клён"
+            },
+            {
+              "id": "ru-03-09-02",
+              "role": "practice",
+              "text": "тёплый жёлтый зелёный лёгкий тяжёлый далёкий весёлый берёза"
+            },
+            {
+              "id": "ru-03-09-03",
+              "role": "practice",
+              "text": "звёзды полёт самолёт счёт ещё всё идёт"
+            },
+            {
+              "id": "ru-03-09-04",
+              "role": "practice",
+              "text": "поёт живёт растёт несёт берёт ждёт вперёд шофёр"
+            },
+            {
+              "id": "ru-03-09-05",
+              "role": "check",
+              "text": "ёрш живёт тяжёлый лёгкий зелёный лён тёплый звёзды растёт шофёр"
+            },
+            {
+              "id": "ru-03-09-06",
+              "role": "check",
+              "text": "весёлый берёт мёд ёлка вперёд ещё лёд самолёт берёза ждёт"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-10",
+          "title": "Сложные переходы",
+          "new_chars": [],
+          "focus": [
+            "ст",
+            "тр",
+            "вс",
+            "ра"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-10-01",
+              "role": "guided",
+              "text": "щётка щенок помощь вещь площадь защита ящик"
+            },
+            {
+              "id": "ru-03-10-02",
+              "role": "practice",
+              "text": "овощи чувство солнце сердце здравствуй встреча взгляд скорость"
+            },
+            {
+              "id": "ru-03-10-03",
+              "role": "practice",
+              "text": "лестница счастье праздник завтра завтрак остров взрослый"
+            },
+            {
+              "id": "ru-03-10-04",
+              "role": "practice",
+              "text": "строительство поздний вспышка ткань дождливый честный сквозь источник"
+            },
+            {
+              "id": "ru-03-10-05",
+              "role": "check",
+              "text": "щенок здравствуй остров строительство дождливый поздний лестница скорость чувство щётка"
+            },
+            {
+              "id": "ru-03-10-06",
+              "role": "check",
+              "text": "вспышка помощь солнце честный сквозь завтрак источник праздник встреча завтра"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-11",
+          "title": "Учёба и работа",
+          "new_chars": [],
+          "focus": [
+            "ро",
+            "ан",
+            "ка",
+            "пр"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-11-01",
+              "role": "guided",
+              "text": "урок вопрос ответ задача пример правило ручка"
+            },
+            {
+              "id": "ru-03-11-02",
+              "role": "practice",
+              "text": "строка экран файл папка текст почта проект отчёт"
+            },
+            {
+              "id": "ru-03-11-03",
+              "role": "practice",
+              "text": "встреча план срок ссылка запись список данные"
+            },
+            {
+              "id": "ru-03-11-04",
+              "role": "practice",
+              "text": "поиск работа время команда решение проверка занятие результат"
+            },
+            {
+              "id": "ru-03-11-05",
+              "role": "check",
+              "text": "результат план время ручка текст строка данные экран срок отчёт"
+            },
+            {
+              "id": "ru-03-11-06",
+              "role": "check",
+              "text": "вопрос задача проверка работа занятие правило поиск команда папка список"
+            }
+          ]
+        },
+        {
+          "id": "ru-03-12",
+          "title": "Длинные слова",
+          "new_chars": [],
+          "focus": [
+            "ни",
+            "ие",
+            "ен",
+            "ст"
+          ],
+          "exercises": [
+            {
+              "id": "ru-03-12-01",
+              "role": "guided",
+              "text": "путешествие библиотека расписание фотография объявление направление настроение"
+            },
+            {
+              "id": "ru-03-12-02",
+              "role": "practice",
+              "text": "упражнение внимание движение расстояние сообщение наблюдение возможность образование"
+            },
+            {
+              "id": "ru-03-12-03",
+              "role": "practice",
+              "text": "остановиться подготовка приложение клавиатура последовательность переписка исследование"
+            },
+            {
+              "id": "ru-03-12-04",
+              "role": "practice",
+              "text": "впечатление благодарность электричество самостоятельно продолжение количество предложение университет"
+            },
+            {
+              "id": "ru-03-12-05",
+              "role": "check",
+              "text": "остановиться направление благодарность образование исследование электричество путешествие сообщение впечатление расстояние"
+            },
+            {
+              "id": "ru-03-12-06",
+              "role": "check",
+              "text": "последовательность движение настроение внимание переписка объявление расписание самостоятельно наблюдение приложение"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "key": "sentences",
+      "title": "Предложения со строчной буквы",
+      "instruction": "Печатай по смысловым группам. В этом разделе намеренно опущены заглавные буквы и знаки препинания.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 18,
+      "lessons": [
+        {
+          "id": "ru-04-01",
+          "title": "Первые фразы",
+          "new_chars": [],
+          "focus": [
+            "сп",
+            "ёт",
+            "до",
+            "та"
+          ],
+          "exercises": [
+            {
+              "id": "ru-04-01-01",
+              "role": "guided",
+              "text": "кот спит"
+            },
+            {
+              "id": "ru-04-01-02",
+              "role": "practice",
+              "text": "идёт дождь"
+            },
+            {
+              "id": "ru-04-01-03",
+              "role": "practice",
+              "text": "мы дома"
+            },
+            {
+              "id": "ru-04-01-04",
+              "role": "practice",
+              "text": "снег тает"
+            },
+            {
+              "id": "ru-04-01-05",
+              "role": "check",
+              "text": "солнце встаёт"
+            },
+            {
+              "id": "ru-04-01-06",
+              "role": "check",
+              "text": "часы спешат"
+            }
+          ]
+        },
+        {
+          "id": "ru-04-02",
+          "title": "Кто что делает",
+          "new_chars": [],
+          "focus": [
+            "ит",
+            "ма",
+            "чи",
+            "ет"
+          ],
+          "exercises": [
+            {
+              "id": "ru-04-02-01",
+              "role": "guided",
+              "text": "мама читает книгу"
+            },
+            {
+              "id": "ru-04-02-02",
+              "role": "practice",
+              "text": "брат моет чашку"
+            },
+            {
+              "id": "ru-04-02-03",
+              "role": "practice",
+              "text": "друг открыл окно"
+            },
+            {
+              "id": "ru-04-02-04",
+              "role": "practice",
+              "text": "мы идём домой"
+            },
+            {
+              "id": "ru-04-02-05",
+              "role": "check",
+              "text": "кошка ловит тень"
+            },
+            {
+              "id": "ru-04-02-06",
+              "role": "check",
+              "text": "сосед чинит забор"
+            }
+          ]
+        },
+        {
+          "id": "ru-04-03",
+          "title": "Где и когда",
+          "new_chars": [],
+          "focus": [
+            "на",
+            "ре",
+            "ст",
+            "кр"
+          ],
+          "exercises": [
+            {
+              "id": "ru-04-03-01",
+              "role": "guided",
+              "text": "у окна стоит кресло"
+            },
+            {
+              "id": "ru-04-03-02",
+              "role": "practice",
+              "text": "во дворе растёт клён"
+            },
+            {
+              "id": "ru-04-03-03",
+              "role": "practice",
+              "text": "утром я иду в парк"
+            },
+            {
+              "id": "ru-04-03-04",
+              "role": "practice",
+              "text": "вечером мы пьём чай"
+            },
+            {
+              "id": "ru-04-03-05",
+              "role": "check",
+              "text": "на крыше сидят голуби"
+            },
+            {
+              "id": "ru-04-03-06",
+              "role": "check",
+              "text": "за рекой начинается лес"
+            }
+          ]
+        },
+        {
+          "id": "ru-04-04",
+          "title": "Два действия",
+          "new_chars": [],
+          "focus": [
+            "ры",
+            "ет",
+            "та",
+            "аю"
+          ],
+          "exercises": [
+            {
+              "id": "ru-04-04-01",
+              "role": "guided",
+              "text": "я встаю и открываю шторы"
+            },
+            {
+              "id": "ru-04-04-02",
+              "role": "practice",
+              "text": "мы берём ключи и выходим во двор"
+            },
+            {
+              "id": "ru-04-04-03",
+              "role": "practice",
+              "text": "ветер гонит листья и качает ветви"
+            },
+            {
+              "id": "ru-04-04-04",
+              "role": "practice",
+              "text": "брат рисует дом и красит крышу"
+            },
+            {
+              "id": "ru-04-04-05",
+              "role": "check",
+              "text": "ребята поют и играют на гитаре"
+            },
+            {
+              "id": "ru-04-04-06",
+              "role": "check",
+              "text": "кот потянулся и спрыгнул на пол"
+            }
+          ]
+        },
+        {
+          "id": "ru-04-05",
+          "title": "Мягкий переход между словами",
+          "new_chars": [],
+          "focus": [
+            "ле",
+            "ет",
+            "ра",
+            "ер"
+          ],
+          "exercises": [
+            {
+              "id": "ru-04-05-01",
+              "role": "guided",
+              "text": "в сумке лежит новая тетрадь"
+            },
+            {
+              "id": "ru-04-05-02",
+              "role": "practice",
+              "text": "мы скоро переедем в другой район"
+            },
+            {
+              "id": "ru-04-05-03",
+              "role": "practice",
+              "text": "на узкой тропинке остались следы"
+            },
+            {
+              "id": "ru-04-05-04",
+              "role": "practice",
+              "text": "вечерний поезд подходит к станции"
+            },
+            {
+              "id": "ru-04-05-05",
+              "role": "check",
+              "text": "сегодня вся семья собирается за столом"
+            },
+            {
+              "id": "ru-04-05-06",
+              "role": "check",
+              "text": "первый снег медленно падает на землю"
+            }
+          ]
+        },
+        {
+          "id": "ru-04-06",
+          "title": "Взгляд на слово вперёд",
+          "new_chars": [],
+          "focus": [
+            "на",
+            "ой",
+            "по",
+            "ос"
+          ],
+          "exercises": [
+            {
+              "id": "ru-04-06-01",
+              "role": "guided",
+              "text": "после уроков мы решили пройти домой через парк"
+            },
+            {
+              "id": "ru-04-06-02",
+              "role": "practice",
+              "text": "на тёмной воде дрожат отражения фонарей"
+            },
+            {
+              "id": "ru-04-06-03",
+              "role": "practice",
+              "text": "младшая сестра учится кататься на велосипеде"
+            },
+            {
+              "id": "ru-04-06-04",
+              "role": "practice",
+              "text": "на верхней полке я нашёл старый альбом"
+            },
+            {
+              "id": "ru-04-06-05",
+              "role": "check",
+              "text": "из открытого окна доносится тихая музыка"
+            },
+            {
+              "id": "ru-04-06-06",
+              "role": "check",
+              "text": "в конце длинной улицы показалась башня с часами"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "key": "capitals",
+      "title": "Предложения с заглавными буквами",
+      "instruction": "Удерживай Shift мизинцем противоположной руки. Отпусти сразу после заглавной буквы. Конечные знаки появятся в следующем разделе.",
+      "min_accuracy_pct": 96,
+      "reference_wpm": 18,
+      "lessons": [
+        {
+          "id": "ru-05-01",
+          "title": "Правая клавиша Shift",
+          "new_chars": [
+            "А",
+            "В",
+            "Ы",
+            "Ф",
+            "П",
+            "К",
+            "Е",
+            "У",
+            "Ц",
+            "Й",
+            "М",
+            "И",
+            "С",
+            "Ч",
+            "Я",
+            "Ё"
+          ],
+          "focus": [
+            "А",
+            "В",
+            "Ы",
+            "Ф",
+            "П",
+            "К",
+            "Е",
+            "У",
+            "Ц",
+            "Й",
+            "М",
+            "И",
+            "С",
+            "Ч",
+            "Я",
+            "Ё"
+          ],
+          "exercises": [
+            {
+              "id": "ru-05-01-01",
+              "role": "intro",
+              "text": "аА вВ ыЫ фФ пП кК еЕ уУ цЦ йЙ мМ иИ сС чЧ яЯ ёЁ"
+            },
+            {
+              "id": "ru-05-01-02",
+              "role": "guided",
+              "text": "Аня открыла окно"
+            },
+            {
+              "id": "ru-05-01-03",
+              "role": "practice",
+              "text": "Вера вышла во двор"
+            },
+            {
+              "id": "ru-05-01-04",
+              "role": "practice",
+              "text": "Кирилл читает вслух"
+            },
+            {
+              "id": "ru-05-01-05",
+              "role": "practice",
+              "text": "Маша ищет ключи"
+            },
+            {
+              "id": "ru-05-01-06",
+              "role": "check",
+              "text": "Саша играет в шахматы"
+            },
+            {
+              "id": "ru-05-01-07",
+              "role": "check",
+              "text": "Ёжик уснул под ёлкой"
+            }
+          ]
+        },
+        {
+          "id": "ru-05-02",
+          "title": "Левая клавиша Shift",
+          "new_chars": [
+            "О",
+            "Л",
+            "Д",
+            "Ж",
+            "Р",
+            "Э",
+            "Г",
+            "Н",
+            "Ш",
+            "Щ",
+            "З",
+            "Х",
+            "Ъ",
+            "Ь",
+            "Т",
+            "Б",
+            "Ю"
+          ],
+          "focus": [
+            "О",
+            "Л",
+            "Д",
+            "Ж",
+            "Р",
+            "Э",
+            "Г",
+            "Н",
+            "Ш",
+            "Щ",
+            "З",
+            "Х",
+            "Ъ",
+            "Ь",
+            "Т",
+            "Б",
+            "Ю"
+          ],
+          "exercises": [
+            {
+              "id": "ru-05-02-01",
+              "role": "intro",
+              "text": "оО лЛ дД жЖ рР эЭ гГ нН шШ щЩ зЗ хХ ъЪ ьЬ тТ бБ юЮ"
+            },
+            {
+              "id": "ru-05-02-02",
+              "role": "guided",
+              "text": "Оля ждёт у входа"
+            },
+            {
+              "id": "ru-05-02-03",
+              "role": "practice",
+              "text": "Лена купила билеты"
+            },
+            {
+              "id": "ru-05-02-04",
+              "role": "practice",
+              "text": "Дима рисует маяк"
+            },
+            {
+              "id": "ru-05-02-05",
+              "role": "practice",
+              "text": "Женя взял фотоаппарат"
+            },
+            {
+              "id": "ru-05-02-06",
+              "role": "check",
+              "text": "Щенок догоняет мяч"
+            },
+            {
+              "id": "ru-05-02-07",
+              "role": "check",
+              "text": "Юля отправила письмо"
+            }
+          ]
+        },
+        {
+          "id": "ru-05-03",
+          "title": "Имена в середине строки",
+          "new_chars": [],
+          "focus": [
+            "ат",
+            "тр",
+            "аш",
+            "за"
+          ],
+          "exercises": [
+            {
+              "id": "ru-05-03-01",
+              "role": "guided",
+              "text": "Сегодня Яна идёт в театр"
+            },
+            {
+              "id": "ru-05-03-02",
+              "role": "practice",
+              "text": "Утром Павел позвал Антона"
+            },
+            {
+              "id": "ru-05-03-03",
+              "role": "practice",
+              "text": "В парк пришли Таня и Борис"
+            },
+            {
+              "id": "ru-05-03-04",
+              "role": "practice",
+              "text": "Вчера Наташа встретила Юру"
+            },
+            {
+              "id": "ru-05-03-05",
+              "role": "check",
+              "text": "После уроков Катя зашла к Даше"
+            },
+            {
+              "id": "ru-05-03-06",
+              "role": "check",
+              "text": "У реки Тимур показал Еве закат"
+            }
+          ]
+        },
+        {
+          "id": "ru-05-04",
+          "title": "Города и реки",
+          "new_chars": [],
+          "focus": [
+            "ал",
+            "де",
+            "ет",
+            "ан"
+          ],
+          "exercises": [
+            {
+              "id": "ru-05-04-01",
+              "role": "guided",
+              "text": "Наш поезд едет в Казань"
+            },
+            {
+              "id": "ru-05-04-02",
+              "role": "practice",
+              "text": "Йохан приехал в Берлин"
+            },
+            {
+              "id": "ru-05-04-03",
+              "role": "practice",
+              "text": "Семья переехала из Омска в Томск"
+            },
+            {
+              "id": "ru-05-04-04",
+              "role": "practice",
+              "text": "Летом Роман поедет на Урал"
+            },
+            {
+              "id": "ru-05-04-05",
+              "role": "check",
+              "text": "Марина привезла из Тулы пряники"
+            },
+            {
+              "id": "ru-05-04-06",
+              "role": "check",
+              "text": "Этой весной мы увидели Байкал"
+            }
+          ]
+        },
+        {
+          "id": "ru-05-05",
+          "title": "Несколько заглавных подряд",
+          "new_chars": [],
+          "focus": [
+            "на",
+            "ра",
+            "ка",
+            "тр"
+          ],
+          "exercises": [
+            {
+              "id": "ru-05-05-01",
+              "role": "guided",
+              "text": "Завтра у нас урок ИЗО"
+            },
+            {
+              "id": "ru-05-05-02",
+              "role": "practice",
+              "text": "Брат поступил в МГУ"
+            },
+            {
+              "id": "ru-05-05-03",
+              "role": "practice",
+              "text": "Вера нашла на карте США"
+            },
+            {
+              "id": "ru-05-05-04",
+              "role": "practice",
+              "text": "Папа показал на карте МКАД"
+            },
+            {
+              "id": "ru-05-05-05",
+              "role": "check",
+              "text": "Лена смотрит фильм о МКС"
+            },
+            {
+              "id": "ru-05-05-06",
+              "role": "check",
+              "text": "На табло горит слово СТАРТ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "key": "punctuation",
+      "title": "Пунктуация",
+      "instruction": "Сначала найди знак по карте клавиш. Печатай знак сразу после слова. В кавычках и скобках пробелы по краям не нужны.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 20,
+      "lessons": [
+        {
+          "id": "ru-06-01",
+          "title": "Точка",
+          "new_chars": [
+            "."
+          ],
+          "focus": [
+            "."
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-01-01",
+              "role": "intro",
+              "text": "а. о. да. нет."
+            },
+            {
+              "id": "ru-06-01-02",
+              "role": "guided",
+              "text": "За окном светает."
+            },
+            {
+              "id": "ru-06-01-03",
+              "role": "practice",
+              "text": "Во дворе тихо."
+            },
+            {
+              "id": "ru-06-01-04",
+              "role": "practice",
+              "text": "Мы приехали. Поезд ушёл."
+            },
+            {
+              "id": "ru-06-01-05",
+              "role": "practice",
+              "text": "День прошёл быстро. Пора домой."
+            },
+            {
+              "id": "ru-06-01-06",
+              "role": "check",
+              "text": "Свет погас. На небе видны звёзды."
+            },
+            {
+              "id": "ru-06-01-07",
+              "role": "check",
+              "text": "Открой окно. В комнате жарко."
+            }
+          ]
+        },
+        {
+          "id": "ru-06-02",
+          "title": "Запятая",
+          "new_chars": [
+            ","
+          ],
+          "focus": [
+            ","
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-02-01",
+              "role": "intro",
+              "text": "да, да. нет, нет."
+            },
+            {
+              "id": "ru-06-02-02",
+              "role": "guided",
+              "text": "Я взял хлеб, сыр и чай."
+            },
+            {
+              "id": "ru-06-02-03",
+              "role": "practice",
+              "text": "Лена, заходи в гости."
+            },
+            {
+              "id": "ru-06-02-04",
+              "role": "practice",
+              "text": "Когда стемнело, мы вернулись."
+            },
+            {
+              "id": "ru-06-02-05",
+              "role": "practice",
+              "text": "Я думаю, что дождь скоро кончится."
+            },
+            {
+              "id": "ru-06-02-06",
+              "role": "check",
+              "text": "Солнце уже село, но небо ещё светлое."
+            },
+            {
+              "id": "ru-06-02-07",
+              "role": "check",
+              "text": "Пока кипел чайник, я накрыл на стол."
+            }
+          ]
+        },
+        {
+          "id": "ru-06-03",
+          "title": "Вопрос и восклицание",
+          "new_chars": [
+            "?",
+            "!"
+          ],
+          "focus": [
+            "?",
+            "!"
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-03-01",
+              "role": "intro",
+              "text": "Да? Да! Где? Тут!"
+            },
+            {
+              "id": "ru-06-03-02",
+              "role": "guided",
+              "text": "Ты готов? Тогда идём!"
+            },
+            {
+              "id": "ru-06-03-03",
+              "role": "practice",
+              "text": "Как красиво! Ты видишь радугу?"
+            },
+            {
+              "id": "ru-06-03-04",
+              "role": "practice",
+              "text": "Оля, где моя сумка?"
+            },
+            {
+              "id": "ru-06-03-05",
+              "role": "practice",
+              "text": "Поторопись! Нас уже ждут."
+            },
+            {
+              "id": "ru-06-03-06",
+              "role": "check",
+              "text": "Кто оставил окно открытым? Как холодно!"
+            },
+            {
+              "id": "ru-06-03-07",
+              "role": "check",
+              "text": "Хочешь ещё чаю? Бери и печенье!"
+            }
+          ]
+        },
+        {
+          "id": "ru-06-04",
+          "title": "Двоеточие и точка с запятой",
+          "new_chars": [
+            ":",
+            ";"
+          ],
+          "focus": [
+            ":",
+            ";"
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-04-01",
+              "role": "intro",
+              "text": "а: б; в: г;"
+            },
+            {
+              "id": "ru-06-04-02",
+              "role": "guided",
+              "text": "Купи фрукты: яблоки и груши."
+            },
+            {
+              "id": "ru-06-04-03",
+              "role": "practice",
+              "text": "План простой: идём пешком."
+            },
+            {
+              "id": "ru-06-04-04",
+              "role": "practice",
+              "text": "Слева шумел лес; справа блестела река."
+            },
+            {
+              "id": "ru-06-04-05",
+              "role": "practice",
+              "text": "Запомни одно: ключ у соседа."
+            },
+            {
+              "id": "ru-06-04-06",
+              "role": "check",
+              "text": "Утром шёл дождь; к вечеру небо прояснилось."
+            },
+            {
+              "id": "ru-06-04-07",
+              "role": "check",
+              "text": "На столе лежали письма; одно из них было открыто."
+            }
+          ]
+        },
+        {
+          "id": "ru-06-05",
+          "title": "Дефис",
+          "new_chars": [
+            "-"
+          ],
+          "focus": [
+            "-"
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-05-01",
+              "role": "intro",
+              "text": "кто-то из-за чуть-чуть"
+            },
+            {
+              "id": "ru-06-05-02",
+              "role": "guided",
+              "text": "Кто-то постучал в дверь."
+            },
+            {
+              "id": "ru-06-05-03",
+              "role": "practice",
+              "text": "Мы задержались из-за дождя."
+            },
+            {
+              "id": "ru-06-05-04",
+              "role": "practice",
+              "text": "По-моему, уже пора."
+            },
+            {
+              "id": "ru-06-05-05",
+              "role": "practice",
+              "text": "Ты когда-нибудь видел северное сияние?"
+            },
+            {
+              "id": "ru-06-05-06",
+              "role": "check",
+              "text": "Всё-таки мы успели на поезд!"
+            },
+            {
+              "id": "ru-06-05-07",
+              "role": "check",
+              "text": "На юго-западе видны тёмно-синие горы."
+            }
+          ]
+        },
+        {
+          "id": "ru-06-06",
+          "title": "Скобки и прямые кавычки",
+          "new_chars": [
+            "(",
+            ")",
+            "\""
+          ],
+          "focus": [
+            "(",
+            ")",
+            "\""
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-06-01",
+              "role": "intro",
+              "text": "(да) \"нет\" (чай) \"кофе\""
+            },
+            {
+              "id": "ru-06-06-02",
+              "role": "guided",
+              "text": "Кафе \"Маяк\" уже открыто."
+            },
+            {
+              "id": "ru-06-06-03",
+              "role": "practice",
+              "text": "Наш клуб (бывший кинотеатр) рядом."
+            },
+            {
+              "id": "ru-06-06-04",
+              "role": "practice",
+              "text": "Вера сказала: \"Я скоро вернусь\"."
+            },
+            {
+              "id": "ru-06-06-05",
+              "role": "practice",
+              "text": "Ты читал рассказ \"Каштанка\"?"
+            },
+            {
+              "id": "ru-06-06-06",
+              "role": "check",
+              "text": "Мой брат (тот, что в очках) машет нам рукой."
+            },
+            {
+              "id": "ru-06-06-07",
+              "role": "check",
+              "text": "На двери висит табличка \"Закрыто\" (вход со двора)."
+            }
+          ]
+        },
+        {
+          "id": "ru-06-07",
+          "title": "Пунктуация в диалоге",
+          "new_chars": [],
+          "focus": [
+            "то",
+            "на",
+            "до",
+            "а,"
+          ],
+          "exercises": [
+            {
+              "id": "ru-06-07-01",
+              "role": "guided",
+              "text": "Миша, ты видел мою книгу? Она в синей обложке."
+            },
+            {
+              "id": "ru-06-07-02",
+              "role": "practice",
+              "text": "Да, она на полке. Тебе её достать?"
+            },
+            {
+              "id": "ru-06-07-03",
+              "role": "practice",
+              "text": "Вот и отлично! Я дочитаю главу по дороге."
+            },
+            {
+              "id": "ru-06-07-04",
+              "role": "practice",
+              "text": "Подожди минуту: кто-то звонит в дверь."
+            },
+            {
+              "id": "ru-06-07-05",
+              "role": "check",
+              "text": "Это курьер из магазина \"Буква\". Ты что-то заказал?"
+            },
+            {
+              "id": "ru-06-07-06",
+              "role": "check",
+              "text": "Да, подарок для Кати. Только не говори ей об этом!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "key": "numbers",
+      "title": "Цифры верхнего ряда",
+      "instruction": "Используй верхний ряд. После цифры верни палец на основной ряд. Сохраняй начальные нули в кодах.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 18,
+      "lessons": [
+        {
+          "id": "ru-07-01",
+          "title": "Центр · 5 6",
+          "new_chars": [
+            "5",
+            "6"
+          ],
+          "focus": [
+            "5",
+            "6"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-01-01",
+              "role": "intro",
+              "text": "а5а о6о а5а о6о 56 65"
+            },
+            {
+              "id": "ru-07-01-02",
+              "role": "guided",
+              "text": "5 6 56 65 55 66 565 656"
+            },
+            {
+              "id": "ru-07-01-03",
+              "role": "practice",
+              "text": "55 66 56 56 56 56 56 56 55 56"
+            },
+            {
+              "id": "ru-07-01-04",
+              "role": "practice",
+              "text": "565 566 555 666 656 666 556 565 555 665"
+            },
+            {
+              "id": "ru-07-01-05",
+              "role": "practice",
+              "text": "5565 6655 5655 6566 5556 6655 6656 5656 5556 5665"
+            },
+            {
+              "id": "ru-07-01-06",
+              "role": "check",
+              "text": "566 565 555 656 656 566 566 566 565 655"
+            },
+            {
+              "id": "ru-07-01-07",
+              "role": "check",
+              "text": "5566 5665 6656 5656 5655 5666 6555 6656 5555 5655"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-02",
+          "title": "Указательные · 4 7",
+          "new_chars": [
+            "4",
+            "7"
+          ],
+          "focus": [
+            "4",
+            "7"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-02-01",
+              "role": "intro",
+              "text": "а4а о7о а4а о7о 47 74"
+            },
+            {
+              "id": "ru-07-02-02",
+              "role": "guided",
+              "text": "4 7 47 74 44 77 474 747"
+            },
+            {
+              "id": "ru-07-02-03",
+              "role": "practice",
+              "text": "47 77 46 47 45 77 45 67 45 77"
+            },
+            {
+              "id": "ru-07-02-04",
+              "role": "practice",
+              "text": "466 776 744 767 444 477 474 577 564 745"
+            },
+            {
+              "id": "ru-07-02-05",
+              "role": "practice",
+              "text": "4467 4754 7547 7667 4556 6755 5545 7477 4456 4744"
+            },
+            {
+              "id": "ru-07-02-06",
+              "role": "check",
+              "text": "477 477 444 744 547 457 466 476 464 764"
+            },
+            {
+              "id": "ru-07-02-07",
+              "role": "check",
+              "text": "4676 5766 7545 6757 4677 5757 4444 7557 4454 4747"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-03",
+          "title": "Средние · 3 8",
+          "new_chars": [
+            "3",
+            "8"
+          ],
+          "focus": [
+            "3",
+            "8"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-03-01",
+              "role": "intro",
+              "text": "в3в л8л в3в л8л 38 83"
+            },
+            {
+              "id": "ru-07-03-02",
+              "role": "guided",
+              "text": "3 8 38 83 33 88 383 838"
+            },
+            {
+              "id": "ru-07-03-03",
+              "role": "practice",
+              "text": "34 58 37 58 35 78 36 58 35 38"
+            },
+            {
+              "id": "ru-07-03-04",
+              "role": "practice",
+              "text": "348 788 483 857 334 748 374 484 853 838"
+            },
+            {
+              "id": "ru-07-03-05",
+              "role": "practice",
+              "text": "3558 3857 7334 5348 3383 6885 6734 7688 3383 3884"
+            },
+            {
+              "id": "ru-07-03-06",
+              "role": "check",
+              "text": "343 787 683 874 835 448 356 585 453 847"
+            },
+            {
+              "id": "ru-07-03-07",
+              "role": "check",
+              "text": "3833 5847 4734 7868 3676 7844 4338 4668 3855 7883"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-04",
+          "title": "Безымянные · 2 9",
+          "new_chars": [
+            "2",
+            "9"
+          ],
+          "focus": [
+            "2",
+            "9"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-04-01",
+              "role": "intro",
+              "text": "ы2ы д9д ы2ы д9д 29 92"
+            },
+            {
+              "id": "ru-07-04-02",
+              "role": "guided",
+              "text": "2 9 29 92 22 99 292 929"
+            },
+            {
+              "id": "ru-07-04-03",
+              "role": "practice",
+              "text": "26 39 22 69 24 59 28 79 25 99"
+            },
+            {
+              "id": "ru-07-04-04",
+              "role": "practice",
+              "text": "285 797 562 985 928 979 268 793 352 967"
+            },
+            {
+              "id": "ru-07-04-05",
+              "role": "practice",
+              "text": "2864 8936 5726 9779 2582 7963 3226 4929 2764 8954"
+            },
+            {
+              "id": "ru-07-04-06",
+              "role": "check",
+              "text": "225 995 852 949 228 649 246 594 342 987"
+            },
+            {
+              "id": "ru-07-04-07",
+              "role": "check",
+              "text": "2739 5997 3226 2489 2739 3976 2229 9439 2865 3933"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-05",
+          "title": "Мизинцы · 1 0",
+          "new_chars": [
+            "1",
+            "0"
+          ],
+          "focus": [
+            "1",
+            "0"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-05-01",
+              "role": "intro",
+              "text": "ф1ф ж0ж ф1ф ж0ж 10 01"
+            },
+            {
+              "id": "ru-07-05-02",
+              "role": "guided",
+              "text": "1 0 10 01 11 00 101 010"
+            },
+            {
+              "id": "ru-07-05-03",
+              "role": "practice",
+              "text": "17 30 17 30 12 10 10 50 19 30"
+            },
+            {
+              "id": "ru-07-05-04",
+              "role": "practice",
+              "text": "135 908 211 021 510 090 197 203 281 071"
+            },
+            {
+              "id": "ru-07-05-05",
+              "role": "practice",
+              "text": "1408 8044 2813 5970 1747 5075 4214 5860 1899 2079"
+            },
+            {
+              "id": "ru-07-05-06",
+              "role": "check",
+              "text": "126 909 631 020 410 200 159 607 071 094"
+            },
+            {
+              "id": "ru-07-05-07",
+              "role": "check",
+              "text": "1943 1085 4214 9830 1386 2071 0716 1770 1443 7075"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-06",
+          "title": "Все десять цифр",
+          "new_chars": [],
+          "focus": [
+            "20",
+            "70",
+            "19",
+            "35"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-06-01",
+              "role": "guided",
+              "text": "12345 67890 09876 54321"
+            },
+            {
+              "id": "ru-07-06-02",
+              "role": "practice",
+              "text": "10 20 30 40 50 60 70 80 90"
+            },
+            {
+              "id": "ru-07-06-03",
+              "role": "practice",
+              "text": "019 283 746 510 628 419 357 802"
+            },
+            {
+              "id": "ru-07-06-04",
+              "role": "practice",
+              "text": "0042 1708 6935 2084 0516 9372"
+            },
+            {
+              "id": "ru-07-06-05",
+              "role": "check",
+              "text": "5601 2749 8306 1972 0538 4645"
+            },
+            {
+              "id": "ru-07-06-06",
+              "role": "check",
+              "text": "9820 1735 6409 3216 7054 8123"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-07",
+          "title": "Цифры рядом с буквами",
+          "new_chars": [],
+          "focus": [
+            "ом",
+            "по",
+            "од",
+            "та"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-07-01",
+              "role": "guided",
+              "text": "дом 7 подъезд 2 этаж 4"
+            },
+            {
+              "id": "ru-07-07-02",
+              "role": "practice",
+              "text": "зал 3 ряд 8 место 15"
+            },
+            {
+              "id": "ru-07-07-03",
+              "role": "practice",
+              "text": "код 0427 заказ 531 билет 96"
+            },
+            {
+              "id": "ru-07-07-04",
+              "role": "practice",
+              "text": "вагон 12 полка 09 путь 6"
+            },
+            {
+              "id": "ru-07-07-05",
+              "role": "check",
+              "text": "лист 18 глава 4 пункт 20"
+            },
+            {
+              "id": "ru-07-07-06",
+              "role": "check",
+              "text": "комната 205 ключ 31 ящик 84"
+            }
+          ]
+        },
+        {
+          "id": "ru-07-08",
+          "title": "Время и даты",
+          "new_chars": [],
+          "focus": [
+            "12",
+            ".0",
+            ".1",
+            ":3"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-08-01",
+              "role": "guided",
+              "text": "07:30 09:15 12:00 18:45"
+            },
+            {
+              "id": "ru-07-08-02",
+              "role": "practice",
+              "text": "01.06 12.08 23.10 31.12"
+            },
+            {
+              "id": "ru-07-08-03",
+              "role": "practice",
+              "text": "Сегодня 5 мая. Начало в 10:30."
+            },
+            {
+              "id": "ru-07-08-04",
+              "role": "practice",
+              "text": "Запись на 24.03 в 14:05."
+            },
+            {
+              "id": "ru-07-08-05",
+              "role": "check",
+              "text": "Встречаемся 17 июня в 08:40."
+            },
+            {
+              "id": "ru-07-08-06",
+              "role": "check",
+              "text": "Поезд прибудет 02.11 в 21:56."
+            }
+          ]
+        },
+        {
+          "id": "ru-07-09",
+          "title": "Доли и проценты",
+          "new_chars": [
+            "%"
+          ],
+          "focus": [
+            "%"
+          ],
+          "exercises": [
+            {
+              "id": "ru-07-09-01",
+              "role": "intro",
+              "text": "5% 10% 25% 100%"
+            },
+            {
+              "id": "ru-07-09-02",
+              "role": "guided",
+              "text": "0,5 1,25 3,75 10,04"
+            },
+            {
+              "id": "ru-07-09-03",
+              "role": "practice",
+              "text": "2% 14% 36% 58% 90%"
+            },
+            {
+              "id": "ru-07-09-04",
+              "role": "practice",
+              "text": "В бутылке 1,5 литра воды."
+            },
+            {
+              "id": "ru-07-09-05",
+              "role": "practice",
+              "text": "Цена снизилась на 15%."
+            },
+            {
+              "id": "ru-07-09-06",
+              "role": "check",
+              "text": "Осталось 2,5 км. Заряд часов 48%."
+            },
+            {
+              "id": "ru-07-09-07",
+              "role": "check",
+              "text": "Скидка 20% действует до 19:00."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "key": "messages",
+      "title": "Сообщения и договорённости",
+      "instruction": "Читай до конца короткой фразы. Замечай имена, числа и знаки до начала набора.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 23,
+      "lessons": [
+        {
+          "id": "ru-08-01",
+          "title": "Встретимся в городе",
+          "new_chars": [],
+          "focus": [
+            "то",
+            "до",
+            "ре",
+            "да"
+          ],
+          "exercises": [
+            {
+              "id": "ru-08-01-01",
+              "role": "guided",
+              "text": "Антон, я у дома 8. Ты где?"
+            },
+            {
+              "id": "ru-08-01-02",
+              "role": "practice",
+              "text": "Буду через 5 минут. Жди у арки!"
+            },
+            {
+              "id": "ru-08-01-03",
+              "role": "practice",
+              "text": "Лиза, захвати 2 зонта. Опять дождь."
+            },
+            {
+              "id": "ru-08-01-04",
+              "role": "practice",
+              "text": "Ты успеешь к 16:30? Я уже в парке."
+            },
+            {
+              "id": "ru-08-01-05",
+              "role": "check",
+              "text": "У кафе \"Лето\" есть 2 входа. Я у того, что ближе к реке."
+            },
+            {
+              "id": "ru-08-01-06",
+              "role": "check",
+              "text": "Вера, встретимся у выхода 3? Оттуда до театра всего 7 минут."
+            }
+          ]
+        },
+        {
+          "id": "ru-08-02",
+          "title": "Домашние дела",
+          "new_chars": [],
+          "focus": [
+            "ст",
+            "та",
+            "ос",
+            "ка"
+          ],
+          "exercises": [
+            {
+              "id": "ru-08-02-01",
+              "role": "guided",
+              "text": "Купи 3 яблока и 2 груши, пожалуйста."
+            },
+            {
+              "id": "ru-08-02-02",
+              "role": "practice",
+              "text": "Игорь, хлеб ещё есть? Я взял 1 батон."
+            },
+            {
+              "id": "ru-08-02-03",
+              "role": "practice",
+              "text": "Забери заказ 408 из ящика 16. Код 0739."
+            },
+            {
+              "id": "ru-08-02-04",
+              "role": "practice",
+              "text": "Маша, поставь таймер на 12 минут. Пирог почти готов!"
+            },
+            {
+              "id": "ru-08-02-05",
+              "role": "check",
+              "text": "Дедушка приедет к 18:00. Накрой, пожалуйста, на 5 человек."
+            },
+            {
+              "id": "ru-08-02-06",
+              "role": "check",
+              "text": "У нас осталось 4 стула. Спросишь у соседей, можно ли взять ещё 2?"
+            }
+          ]
+        },
+        {
+          "id": "ru-08-03",
+          "title": "Планы на выходные",
+          "new_chars": [],
+          "focus": [
+            "на",
+            "ём",
+            "ил",
+            "ьм"
+          ],
+          "exercises": [
+            {
+              "id": "ru-08-03-01",
+              "role": "guided",
+              "text": "В субботу идём на каток в 11:00. Ты с нами?"
+            },
+            {
+              "id": "ru-08-03-02",
+              "role": "practice",
+              "text": "Фильм начнётся в 19:45. Я взял билеты в 6-й ряд."
+            },
+            {
+              "id": "ru-08-03-03",
+              "role": "practice",
+              "text": "Возьми 2 бутылки воды, кепку и крем. Обещают жару!"
+            },
+            {
+              "id": "ru-08-03-04",
+              "role": "practice",
+              "text": "Катя, на какой сеанс пойдём: в 14:20 или в 17:50?"
+            },
+            {
+              "id": "ru-08-03-05",
+              "role": "check",
+              "text": "Сбор у школы в 09:15. Если опоздаешь, садись на автобус 28."
+            },
+            {
+              "id": "ru-08-03-06",
+              "role": "check",
+              "text": "В воскресенье мы прошли 8 км за 2 часа. В следующий раз возьмём и тебя!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "key": "records",
+      "title": "Расписания и расчёты",
+      "instruction": "Сверяй время, даты и суммы по группам. Следи за разделителями и пробелами.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 25,
+      "lessons": [
+        {
+          "id": "ru-09-01",
+          "title": "Расписание поездов",
+          "new_chars": [],
+          "focus": [
+            "пр",
+            "ос",
+            "По",
+            "ра"
+          ],
+          "exercises": [
+            {
+              "id": "ru-09-01-01",
+              "role": "guided",
+              "text": "Поезд 152 отправляется в 07:46 с пути 9."
+            },
+            {
+              "id": "ru-09-01-02",
+              "role": "practice",
+              "text": "Вагон 05, места 21 и 22. Посадка с 06:55."
+            },
+            {
+              "id": "ru-09-01-03",
+              "role": "practice",
+              "text": "Рейс 308 задержан на 25 минут. Новое время вылета: 13:20."
+            },
+            {
+              "id": "ru-09-01-04",
+              "role": "practice",
+              "text": "До Тулы осталось 64 км. По расписанию мы прибудем в 15:08."
+            },
+            {
+              "id": "ru-09-01-05",
+              "role": "check",
+              "text": "Выезд из Перми 03.09 в 20:10, прибытие в Казань 04.09 в 08:35."
+            },
+            {
+              "id": "ru-09-01-06",
+              "role": "check",
+              "text": "Внимание! Поезд 047 теперь отправляется с пути 6. До отправления осталось 12 минут."
+            }
+          ]
+        },
+        {
+          "id": "ru-09-02",
+          "title": "Покупки и скидки",
+          "new_chars": [],
+          "focus": [
+            "бл",
+            "ле",
+            "ру",
+            "уб"
+          ],
+          "exercises": [
+            {
+              "id": "ru-09-02-01",
+              "role": "guided",
+              "text": "Чай стоит 240 рублей, а кофе стоит 380."
+            },
+            {
+              "id": "ru-09-02-02",
+              "role": "practice",
+              "text": "Книга стоила 800 рублей. Со скидкой 15% она стоит 680 рублей."
+            },
+            {
+              "id": "ru-09-02-03",
+              "role": "practice",
+              "text": "Мы купили 2,5 кг яблок по 120 рублей за кг. Итого 300 рублей."
+            },
+            {
+              "id": "ru-09-02-04",
+              "role": "practice",
+              "text": "Ужин на 3 человек обошёлся в 2 400 рублей. С каждого по 800."
+            },
+            {
+              "id": "ru-09-02-05",
+              "role": "check",
+              "text": "Заказ на 1 850 рублей привезут бесплатно, если добавить товаров ещё на 150 рублей."
+            },
+            {
+              "id": "ru-09-02-06",
+              "role": "check",
+              "text": "Цена билета снизилась с 1 200 до 900 рублей. Верно ли, что скидка составила 25%?"
+            }
+          ]
+        },
+        {
+          "id": "ru-09-03",
+          "title": "Квитанции и бронирования",
+          "new_chars": [
+            "№"
+          ],
+          "focus": [
+            "№"
+          ],
+          "exercises": [
+            {
+              "id": "ru-09-03-01",
+              "role": "intro",
+              "text": "Билеты № 1 и № 2 готовы."
+            },
+            {
+              "id": "ru-09-03-02",
+              "role": "guided",
+              "text": "Бронь № 581 подтверждена. Заезд после 14:00."
+            },
+            {
+              "id": "ru-09-03-03",
+              "role": "practice",
+              "text": "Ваш заказ № 0793 готов. Срок хранения: 5 дней."
+            },
+            {
+              "id": "ru-09-03-04",
+              "role": "practice",
+              "text": "Заявка № 112 принята 6 апреля в 09:03. Ждите ответа в течение 2 часов."
+            },
+            {
+              "id": "ru-09-03-05",
+              "role": "practice",
+              "text": "Столик № 4 у окна свободен с 19:00 до 21:30. Оставить бронь на имя Олега?"
+            },
+            {
+              "id": "ru-09-03-06",
+              "role": "check",
+              "text": "По чеку № 308 вы оплатили 4 билета по 450 рублей. Общая сумма составила 1 800 рублей."
+            },
+            {
+              "id": "ru-09-03-07",
+              "role": "check",
+              "text": "Посылка № 76104 прибыла в пункт выдачи на улице Мира, дом 23. Заберите её до 18 мая включительно."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "key": "work",
+      "title": "Рабочая переписка",
+      "instruction": "Переводи взгляд на следующее слово, пока допечатываешь текущее. Сохраняй точное написание кодов.",
+      "min_accuracy_pct": 97,
+      "reference_wpm": 27,
+      "lessons": [
+        {
+          "id": "ru-10-01",
+          "title": "Занятия и заметки",
+          "new_chars": [],
+          "focus": [
+            "ро",
+            "те",
+            "на",
+            "ор"
+          ],
+          "exercises": [
+            {
+              "id": "ru-10-01-01",
+              "role": "guided",
+              "text": "Откройте главу 3 на странице 47. Прочитайте первые 2 абзаца."
+            },
+            {
+              "id": "ru-10-01-02",
+              "role": "practice",
+              "text": "К пятнице решите задачи 12, 14 и 19. Ответы запишите в тетрадь."
+            },
+            {
+              "id": "ru-10-01-03",
+              "role": "practice",
+              "text": "В аудитории 305 пройдёт встреча с автором книги \"Город у моря\". Начало в 16:00."
+            },
+            {
+              "id": "ru-10-01-04",
+              "role": "practice",
+              "text": "Группа Б-12 сдаёт проект 20 марта. На доклад даётся 7 минут, на вопросы ещё 3 минуты."
+            },
+            {
+              "id": "ru-10-01-05",
+              "role": "check",
+              "text": "Анна, пришлите план занятия к 11:30. Добавьте, пожалуйста, 2 примера из прошлой лекции."
+            },
+            {
+              "id": "ru-10-01-06",
+              "role": "check",
+              "text": "В среду семинар начнётся на 15 минут позже, в 10:45. Сбор у входа в корпус 2, рядом с библиотекой."
+            }
+          ]
+        },
+        {
+          "id": "ru-10-02",
+          "title": "Версии и названия файлов",
+          "new_chars": [
+            "_"
+          ],
+          "focus": [
+            "_"
+          ],
+          "exercises": [
+            {
+              "id": "ru-10-02-01",
+              "role": "intro",
+              "text": "Открой файл \"Итог_02\"."
+            },
+            {
+              "id": "ru-10-02-02",
+              "role": "guided",
+              "text": "Сохрани файл \"План_03\" в папке \"Весна\". Старую копию оставь."
+            },
+            {
+              "id": "ru-10-02-03",
+              "role": "practice",
+              "text": "Версия 2.4 уже доступна. Подробности смотри в файле \"Список_изменений\"."
+            },
+            {
+              "id": "ru-10-02-04",
+              "role": "practice",
+              "text": "В папке \"Май_2027\" лежат 16 снимков. Выбери 4 лучших для обложки."
+            },
+            {
+              "id": "ru-10-02-05",
+              "role": "practice",
+              "text": "Проверь, пожалуйста, обе таблицы: \"Смета_01\" и \"Смета_02\". Цифры в строке 8 не совпадают."
+            },
+            {
+              "id": "ru-10-02-06",
+              "role": "check",
+              "text": "После встречи переименуй \"Черновик_9\" в \"Отчёт_10\". Последнюю страницу пока не печатай."
+            },
+            {
+              "id": "ru-10-02-07",
+              "role": "check",
+              "text": "Вера, в версии 3.2 осталась ошибка в заголовке. Исправь её и загрузи файл \"Правки_17\" до 12:00."
+            }
+          ]
+        },
+        {
+          "id": "ru-10-03",
+          "title": "Итоги работы",
+          "new_chars": [],
+          "focus": [
+            "ов",
+            "ли",
+            "ве",
+            "ер"
+          ],
+          "exercises": [
+            {
+              "id": "ru-10-03-01",
+              "role": "guided",
+              "text": "За 5 дней группа закрыла 18 заявок. Ещё 3 ждут проверки."
+            },
+            {
+              "id": "ru-10-03-02",
+              "role": "practice",
+              "text": "План на июнь выполнен на 92%. Успеем ли мы закончить работу до 30 июня?"
+            },
+            {
+              "id": "ru-10-03-03",
+              "role": "practice",
+              "text": "В опросе участвовали 80 человек. Из них 52 выбрали утро, а остальные 28 предпочли вечер."
+            },
+            {
+              "id": "ru-10-03-04",
+              "role": "practice",
+              "text": "Итоги встречи: Илья проверит 6 макетов, Лена обновит текст. Следующий созвон в четверг в 15:30."
+            },
+            {
+              "id": "ru-10-03-05",
+              "role": "check",
+              "text": "За неделю мы получили 240 ответов, на 20% больше, чем неделю назад. В пятницу обсудим результаты."
+            },
+            {
+              "id": "ru-10-03-06",
+              "role": "check",
+              "text": "Вчера сайт посетили 1 250 человек. Примерно 40% открыли раздел \"Помощь\". Какие 3 вопроса задавали чаще всего?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "key": "passages",
+      "title": "Связный текст",
+      "instruction": "Держи ровный темп на протяжении абзаца. В конце сравни точность первой и второй половины.",
+      "min_accuracy_pct": 98,
+      "reference_wpm": 30,
+      "lessons": [
+        {
+          "id": "ru-11-01",
+          "title": "Небольшие истории",
+          "new_chars": [],
+          "focus": [
+            "на",
+            "ал",
+            "ст",
+            "по"
+          ],
+          "exercises": [
+            {
+              "id": "ru-11-01-01",
+              "role": "guided",
+              "text": "В 7 утра я вышел на балкон. Ночью выпал первый снег, и весь двор стал белым. Только у подъезда темнели 2 цепочки следов: одна вела к школе, другая к парку."
+            },
+            {
+              "id": "ru-11-01-02",
+              "role": "practice",
+              "text": "В нашем доме живёт кот по имени Персик. Каждый вечер в 18:30 он садится у лифта. Как он узнаёт, что хозяйка уже на пути домой? Даже соседи сверяют по нему часы."
+            },
+            {
+              "id": "ru-11-01-03",
+              "role": "practice",
+              "text": "На остановке стояли 3 человека с одинаковыми красными зонтами. Когда подъехал автобус 41, все трое разом сложили зонты и рассмеялись. Водитель тоже улыбнулся."
+            },
+            {
+              "id": "ru-11-01-04",
+              "role": "practice",
+              "text": "В детстве мы с братом прятали записки в старом атласе. Спустя 12 лет я открыл его на странице 68 и увидел знакомый почерк. Там был всего один вопрос: \"Ты уже побывал у моря?\""
+            },
+            {
+              "id": "ru-11-01-05",
+              "role": "check",
+              "text": "В субботу у школы устроили обмен книгами. Я принёс 4 детектива, а домой унёс атлас звёздного неба. Между страницами лежала карта с пометкой: \"Ищи в августе после 23:00\"."
+            },
+            {
+              "id": "ru-11-01-06",
+              "role": "check",
+              "text": "Через 20 минут после старта мы услышали за спиной звонок. Нас догнал почтальон на старом велосипеде. Он обогнал всю группу, помахал нам рукой и свернул к дому № 7 с пачкой газет."
+            }
+          ]
+        },
+        {
+          "id": "ru-11-02",
+          "title": "Длинные абзацы",
+          "new_chars": [],
+          "focus": [
+            "на",
+            "ил",
+            "ер",
+            "ли"
+          ],
+          "exercises": [
+            {
+              "id": "ru-11-02-01",
+              "role": "guided",
+              "text": "Кинотеатр \"Волна\" закрылся на ремонт 2 года назад. Вчера в нём снова зажглись огни. На первый сеанс пришли 146 зрителей, среди них был и бывший киномеханик. Он сел в последний ряд и впервые за много лет увидел весь фильм из зала."
+            },
+            {
+              "id": "ru-11-02-02",
+              "role": "practice",
+              "text": "Раньше путь от школы до дома занимал у меня 25 минут. Вчера я заметил узкую тропинку за стадионом и решил узнать, куда она ведёт. Через 8 минут я оказался у знакомой булочной. Как же я раньше не замечал этот поворот?"
+            },
+            {
+              "id": "ru-11-02-03",
+              "role": "practice",
+              "text": "В 09:40 смотритель открыл ворота, и мы вошли на территорию маяка. До смотровой площадки вели 118 ступеней. На середине пути мы остановились у круглого окна. В бухту как раз входил парусник с яркой надписью \"Север\" на борту."
+            },
+            {
+              "id": "ru-11-02-04",
+              "role": "practice",
+              "text": "Наша команда получила 3 коробки с деталями и ровно 45 минут на сборку моста. Сначала мы спорили о форме опор, потом разделили работу. До конца оставалось 20 секунд, когда Лёша закрепил последнюю планку. Мост выдержал груз в 5 кг!"
+            },
+            {
+              "id": "ru-11-02-05",
+              "role": "check",
+              "text": "В воскресенье мы решили проверить, сколько птиц прилетает к кормушке за 1 час. Сначала я записывал каждую в тетрадь, а сестра делала снимки. К 10:15 в списке было уже 36 птиц. На фотографиях мы узнали одного и того же воробья с белым пятном на крыле."
+            },
+            {
+              "id": "ru-11-02-06",
+              "role": "check",
+              "text": "На чердаке нашлась коробка с надписью \"Лето 1998\". Внутри лежали 24 слайда и сложенная вчетверо карта. Мы одолжили у соседей проектор, повесили на стену простыню и выключили свет. На первом кадре папа учил меня держаться на воде. Мне тогда было 5 лет."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "key": "assessment",
+      "title": "Итоговая проверка",
+      "instruction": "Набирай незнакомые тексты без подсказок и взгляда на клавиши. Выполни два варианта в разные дни.",
+      "min_accuracy_pct": 98,
+      "reference_wpm": 30,
+      "lessons": [
+        {
+          "id": "ru-12-01",
+          "title": "Итоговые варианты",
+          "new_chars": [],
+          "focus": [],
+          "exercises": [
+            {
+              "id": "ru-12-01-01",
+              "role": "exam",
+              "text": "В пятницу, 14 июня, мы открыли во дворе маленькую мастерскую. За первые 2 часа к нам принесли старый будильник, настольную лампу и велосипед с проколотой шиной. Первым делом Саша починил звонок на руле. \"А зачем начинать со звонка?\" Я понял ответ в 12:30, когда хозяин велосипеда проехал по двору, не переставая звонить. Из окон выглянули все соседи. Через 5 минут у нашей двери стояла очередь."
+            },
+            {
+              "id": "ru-12-01-02",
+              "role": "exam",
+              "text": "Утром я получил сообщение от Лены: \"Загляни на почту до 17:00. Тебя ждёт сюрприз!\" В отделении мне выдали узкую коробку длиной около 80 см. Внутри лежал свёрнутый в трубку план нашего района за 1962 год. На месте школы был сад, а вместо широкого проспекта тянулась аллея. Мы решили пройти по старой карте и за 2 часа нашли сразу 3 дома, которые до сих пор стоят на своих местах."
+            },
+            {
+              "id": "ru-12-01-03",
+              "role": "exam",
+              "text": "В кассе спросили, на какой спектакль нам нужны билеты. Я уверенно назвал дату, 23 мая, и попросил 2 места ближе к сцене. Кассир улыбнулась: \"В этот день у нас премьера. Остался только ряд 12\". Мы взяли билеты по 950 рублей и ни разу не пожалели. Во втором акте свет в зале погас, за спиной послышались шаги, и прямо между нашими креслами появился главный герой."
+            },
+            {
+              "id": "ru-12-01-04",
+              "role": "exam",
+              "text": "На часах было 06:45, когда лодка отошла от берега. До острова предстояло пройти 7 км. Капитан протянул мне бинокль и спросил: \"Видишь красную крышу?\" Сначала я различал только узкую полоску леса. Минут через 15 над водой поднялось солнце, и крыша вспыхнула ярким светом. Это была станция, где мой дед провёл зиму 1984 года. В рюкзаке у меня лежал его старый дневник."
+            },
+            {
+              "id": "ru-12-01-05",
+              "role": "exam",
+              "text": "Во вторник в библиотеке подвели итоги обмена семенами. Из 120 пакетов к вечеру осталось всего 18. Чаще всего спрашивали укроп, горох и необычный сорт томатов \"Жёлтый шар\". Мы с Олей взяли по пакетику и договорились вести общий журнал. Если всё получится, в конце августа устроим выставку. Первый снимок уже готов: на нём 2 горшка на подоконнике и любопытный рыжий кот."
+            },
+            {
+              "id": "ru-12-01-06",
+              "role": "exam",
+              "text": "В начале месяца я записал, сколько времени уходит на дорогу в офис. В понедельник поездка заняла 42 минуты, а во вторник почти час. Тогда я решил выйти на 15 минут раньше и пройти часть пути пешком. К пятнице среднее время в пути сократилось до 35 минут. Но больше всего мне понравилась новая привычка: в 08:20 я успевал зайти за свежим хлебом и сказать пару слов знакомому пекарю."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "TypingClub · Typing Jungle Handbook",
+      "url": "https://static.typingclub.com/m/edclubdocs/media/pdf/typing-jungle-handbook.pdf",
+      "topic": "home_row_and_mixed_text"
+    },
+    {
+      "title": "TypingStudy · Русская раскладка",
+      "url": "https://www.typingstudy.com/ru-russian-1/lesson/1",
+      "topic": "keyboard_and_review"
+    },
+    {
+      "title": "Typing.com · Scope and Sequence",
+      "url": "https://teachers.typing.com/shared/images/resources/typingcom-scope-and-sequence.pdf",
+      "topic": "capitals_numbers_and_symbols"
+    },
+    {
+      "title": "Ratatype · How to type correctly",
+      "url": "https://www.ratatype.com/faq/how-to-type-correctly/en/",
+      "topic": "opposite_shift"
+    },
+    {
+      "title": "keybr · README",
+      "url": "https://github.com/aradzie/keybr.com/blob/master/README.md",
+      "topic": "individual_key_statistics"
+    },
+    {
+      "title": "Baddeley & Longman (1978)",
+      "url": "https://doi.org/10.1080/00140137808931764",
+      "topic": "distributed_practice"
+    },
+    {
+      "title": "Dhakal et al. (2018)",
+      "url": "https://userinterfaces.aalto.fi/136Mkeystrokes/resources/chi-18-analysis.pdf",
+      "topic": "pair_timing"
+    },
+    {
+      "title": "Yamaguchi & Logan (2014)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23875575/",
+      "topic": "word_chunking"
+    }
+  ]
+}

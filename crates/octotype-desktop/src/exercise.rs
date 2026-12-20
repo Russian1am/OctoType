@@ -190,6 +190,10 @@ impl Practice {
                     }
                     p.controls.set_sensitive(true);
                     if reset {
+                        p.courses.replace(Default::default());
+                        for dirty in &p.dirty_courses {
+                            dirty.set(false);
+                        }
                         for c in p.coaches.borrow_mut().iter_mut().flatten() {
                             *c = rhythm::Coach::new(c.baseline.clone());
                         }

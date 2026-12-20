@@ -4,6 +4,7 @@ mod dictation;
 mod exercise;
 mod flow;
 mod game;
+mod hero;
 mod meters;
 mod ocean;
 mod onboarding;
@@ -52,6 +53,9 @@ fn latin_and_cyrillic() {
     );
 }
 struct Practice {
+    hero: std::cell::OnceCell<Rc<hero::Hero>>,
+    courses: RefCell<[course::Progress; 2]>,
+    dirty_courses: [Cell<bool>; 2],
     audio: std::cell::OnceCell<Rc<dictation::Audio>>,
     surface: gtk::Overlay,
     stack: gtk::Stack,
@@ -305,6 +309,7 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     let c = &mut config;
     let path = dir("DATA").join("octotype.db");
     let conn = db::open(&path, c.full_sync)?;
+    let courses = [db::course(&conn, 0)?, db::course(&conn, 1)?];
     let coaches = [db::coach(&conn, 0)?, db::coach(&conn, 1)?];
     let mandatory = !bench && coaches.iter().all(Option::is_none);
     let draft = if mandatory { db::draft(&conn)? } else { None };
@@ -482,6 +487,9 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
         keyboard_reveal.clone().upcast(),
     ];
     let p = Rc::new(Practice {
+        hero: Default::default(),
+        courses: RefCell::new(courses),
+        dirty_courses: Default::default(),
         audio: Default::default(),
         surface: shell,
         stack,
@@ -586,6 +594,9 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
                     },
                 );
             }
+            if let Some(h) = p.hero.get().filter(|h| h.visible.get()) {
+                return h.key(k, id, mods);
+            }
             if let Some(audio) = p.audio.get()
                 && p.stack.visible_child_name().as_deref() == Some("audio")
             {
@@ -645,6 +656,10 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
                 );
                 return;
             }
+            if let Some(h) = p.hero.get().filter(|h| h.visible.get()) {
+                h.release(id);
+                return;
+            }
             if let Some(audio) = p.audio.get()
                 && p.stack.visible_child_name().as_deref() == Some("audio")
             {
@@ -679,6 +694,7 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
             let Some(p) = weak.upgrade() else {
                 return glib::ControlFlow::Break;
             };
+            p.flush_courses();
             if p.backpressure.get() && !p.preparing.get() {
                 p.flush(false);
             }
@@ -735,6 +751,7 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
         a.shutdown()
     }
     p.worker.borrow_mut().as_mut().unwrap().begin_shutdown();
+    p.flush_courses();
     if let Some(i) = p.intro.borrow().as_ref() {
         i.checkpoint(&p, true);
     }

@@ -1,5 +1,6 @@
 pub mod adaptive;
 pub mod corpus;
+pub mod course;
 pub mod full;
 pub mod learner;
 pub mod race;

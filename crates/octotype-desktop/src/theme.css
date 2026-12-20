@@ -95,3 +95,19 @@ scrollbar slider:hover {background:@accent@;}
 .audioHint {font:20px monospace;color:@accent@;}
 .hotkey {font:bold 13px monospace;background:@key@;color:@foreground@;border:1px solid @border@;border-bottom-width:2px;border-radius:6px;padding:4px 8px;}
 .transfer {background:@panel@;border:1px solid @border@;border-radius:12px;padding:10px 16px;}
+
+/* Zero-to-Hero */
+.course {padding: 22px 42px 24px;}
+.course flowboxchild {padding:0;}
+.courseTitle {font-size:28px;font-weight:800;letter-spacing:-0.5px;}
+.courseName {font-size:16px;font-weight:700;}
+.courseCopy {font-size:16px;color:@foreground@;}
+button.courseCard {background:@panel@;border-radius:14px;padding:13px 15px;}
+button.courseCard.selected {background:@selection@;border-color:@accent@;}
+button.courseCard:hover,button.courseCard:focus-visible {background:@selection@;border-color:@accent@;}
+.courseIndex {background:@inset@;color:@accent@;font:bold 15px monospace;border-radius:8px;min-width:34px;min-height:31px;}
+.selected .courseIndex, .courseIndex.done {background:@accent@;color:@on_accent@;}
+.course progressbar progress, .course progressbar trough {min-height:4px;border-radius:3px;}
+.courseText {font:26px monospace;background:@panel@;padding:22px;border:1px solid @border@;border-radius:16px;}
+.key.courseKey {min-width:35px;min-height:31px;font-size:15px;transition:background-color 90ms ease,color 90ms ease;}
+.key.anchor {border-bottom-color:@accent@;}

@@ -77,7 +77,7 @@ xdotool windowfocus "$w" type 'start'
 sleep .45
 check_pos
 # Switching modes replaces the lower row. Edit the word count in place.
-click "$w" 395 110
+click "$w" 430 110
 click "$w" 798 183
 click "$w" 810 295
 xdotool key ctrl+a type 8
@@ -94,10 +94,10 @@ target(){
 weak=$(target)
 [[ $(wc -w <<<"$weak") == 8 && "$weak" != *,* ]]
 # The previous Free Practice punctuation and unlimited buffer survive.
-click "$w" 220 110
+click "$w" 260 110
 free=$(target)
 [[ $(wc -w <<<"$free") == 60 && "$free" == *,* ]]
-click "$w" 395 110
+click "$w" 430 110
 xdotool key alt+F4
 wait "$pid"
 ./run.sh &
@@ -109,7 +109,7 @@ weak=$(target)
 [[ $(wc -w <<<"$weak") == 8 && "$weak" != *,* ]]
 grep -m1 '^keyboard =' "$cfg" | grep -q true
 # The exam strip switches between seconds and words without opening F2.
-click "$w" 315 110
+click "$w" 350 110
 click "$w" 250 183
 click "$w" 430 183
 grep -q '^seconds = 30$' "$cfg"

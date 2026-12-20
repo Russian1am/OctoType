@@ -3,6 +3,7 @@ pub use rhythm::{CalibrationWrite, coach, draft};
 mod diagnostics;
 pub use diagnostics::{Report, Sample, report};
 mod runs;
+use octotype_core::course::Progress as CourseProgress;
 use octotype_core::{
     Mode,
     learner::{Model, Skill},
@@ -302,7 +303,7 @@ pub fn reset_statistics(db: &mut Connection) -> Result<()> {
         DELETE FROM daily_statistics;
         DELETE FROM skill_states;
         DELETE FROM transitions;
-        DELETE FROM settings WHERE key='next1';",
+        DELETE FROM settings WHERE key IN ('next1','hero.v1');",
     )?;
     for p in 0..=1 {
         if let Some(c) = coach(&tx, p)? {
@@ -344,7 +345,11 @@ fn run_job<T>(
     }
 }
 
+pub fn course(db: &Connection, profile: u8) -> Result<CourseProgress> {
+    Ok(rhythm::get(db, profile, "hero.v1")?.unwrap_or_default())
+}
 enum Job {
+    Course(u8, Box<CourseProgress>),
     Calibration(Box<CalibrationWrite>, mpsc::Sender<Result<()>>),
     Barrier(mpsc::Sender<()>),
     Save(Box<Batch>),
@@ -393,6 +398,9 @@ impl Worker {
             let mut current = session;
             for job in rx {
                 match job {
+                    Job::Course(profile, state) => run_job(&mut db, &active, |db| {
+                        rhythm::put(db, profile, "hero.v1", &*state)
+                    })?,
                     Job::Calibration(change, reply) => {
                         let result =
                             run_job(&mut db, &active, |db| rhythm::calibration(db, &change));
@@ -435,6 +443,15 @@ impl Worker {
         let (tx, rx) = mpsc::channel();
         let _ = self.tx.try_send(Job::Barrier(tx));
         rx
+    }
+    // A full queue leaves the latest snapshot dirty in the UI for retry.
+    pub fn save_course(&self, profile: u8, state: &CourseProgress) -> bool {
+        let job = Job::Course(profile, Box::new(state.clone()));
+        if self.waiting.is_none() {
+            self.tx.send(job).is_ok()
+        } else {
+            self.tx.try_send(job).is_ok()
+        }
     }
     pub fn calibration(&self, change: CalibrationWrite) -> mpsc::Receiver<Result<()>> {
         let (tx, rx) = mpsc::channel();
