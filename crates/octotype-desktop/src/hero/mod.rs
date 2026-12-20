@@ -4,6 +4,7 @@ use course::{Course, Location, Outcome, Progress, Purpose, Role, Task};
 use gtk::{Align, StackTransitionType as Motion};
 use std::cell::OnceCell;
 use std::collections::{HashMap, HashSet};
+mod celebrate;
 mod drill;
 mod pages;
 use drill::Drill;

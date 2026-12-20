@@ -34,10 +34,12 @@ state(){ sqlite3 "$db" "SELECT json_extract(value,'$1') FROM settings WHERE prof
 open_course
 enter
 enter
+enter # Confirm opening the selected lesson.
 xdotool key x BackSpace
 xdotool type --delay 20 "${lines[0]}"
 sleep .45
 stop_app
+[[ $(sqlite3 "$db" "SELECT coalesce(max(json_extract(value,'$.days')),0) FROM settings WHERE key='streak.v1'") == 0 ]]
 [[ $(state '$.attempts.en-01-01.next') == en-01-01-02 ]]
 open_course
 enter
@@ -49,6 +51,7 @@ done
 xdotool mousemove --window "$win" 120 275 click 1
 sleep .5
 stop_app
+[[ $(sqlite3 "$db" "SELECT coalesce(max(json_extract(value,'$.days')),0) FROM settings WHERE key='streak.v1'") == 1 ]]
 [[ $(state '$.passed[0]') == en-01-01 ]]
 [[ $(sqlite3 "$db" "SELECT count(*) FROM settings WHERE profile=1 AND key='hero.v1'") == 0 ]]
 echo 'Zero-to-Hero lesson, checkpoint, two checks and language isolation passed'

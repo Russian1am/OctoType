@@ -53,7 +53,7 @@ fn join_words<'a>(c: &Config, words: impl Iterator<Item = &'a str>, capacity: us
 }
 
 pub fn punctuate(c: &Config, words: String) -> String {
-    if c.punctuation || c.capitals {
+    if c.digits != adaptive::Digits::Only && (c.punctuation || c.capitals) {
         join_words(c, words.split_whitespace(), words.len())
     } else {
         words
@@ -67,11 +67,19 @@ pub fn create(c: &Config, m: Model, sel: &mut Selector) -> Result<Session> {
         Mode::Exam | Mode::Weak | Mode::Rhythm | Mode::Race => c.words,
         _ => return Err("Legacy exercises can only be resumed".into()),
     };
-    let mut text = punctuate(c, sel.block(&m, now(), words));
-    if mode == Mode::Practice {
-        text.push(' ');
-        text.push_str(&punctuate(c, sel.block(&m, now(), words)));
-    }
+    let mut text = if mode == Mode::Practice {
+        let first = punctuate(c, sel.practice(&m, &[], c.ru, words, c.digits));
+        let second = sel.practice(
+            &m,
+            &first.chars().collect::<Vec<_>>(),
+            c.ru,
+            words,
+            c.digits,
+        );
+        format!("{first} {}", punctuate(c, second))
+    } else {
+        punctuate(c, sel.with_digits(&m, now(), words, c.digits))
+    };
     if mode == Mode::Exam && !c.timed() && !text.ends_with('.') {
         // Even a one-word exam includes a punctuation mark.
         if text.ends_with(',') {

@@ -55,6 +55,7 @@ pub fn header(
     head.set_halign(gtk::Align::Center);
     let logo = gtk::Image::from_icon_name("io.github.Russian1am.OctoType");
     logo.set_pixel_size(39);
+    head.append(&p.badge());
     head.append(&logo);
     head.append(&label("OctoType", "brand"));
     head.append(runs);

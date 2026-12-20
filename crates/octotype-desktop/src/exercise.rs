@@ -22,8 +22,13 @@ impl Practice {
                 let slide = sel.mode == Mode::Practice && s.needs_block();
                 let extend = p.timed() && !s.expired && s.target.len() - s.m.pos < 100;
                 if slide || extend {
-                    let block =
-                        lesson::punctuate(&p.active_config(), sel.block(&s.model, now(), 30));
+                    let cfg = p.active_config();
+                    let words = if slide {
+                        sel.practice(&s.model, &s.target[s.m.pos..], cfg.ru, 30, cfg.digits)
+                    } else {
+                        sel.block(&s.model, now(), 30)
+                    };
+                    let block = lesson::punctuate(&cfg, words);
                     drop(binding);
                     p.area.append_block(&block, slide);
                 } else {
@@ -78,6 +83,10 @@ impl Practice {
                     .m
                     .attempts
                     > 0);
+        if done && !self.bench {
+            self.update_days(streak::Credit::Finish);
+            self.flush_days();
+        }
         if old.mode == Mode::Exam as usize {
             self.flow.exam.set(if done {
                 Exam::Finished
@@ -190,6 +199,9 @@ impl Practice {
                     }
                     p.controls.set_sensitive(true);
                     if reset {
+                        p.days.state.set(Default::default());
+                        p.days.dirty.set(false);
+                        p.update_days(streak::Credit::Tick);
                         p.courses.replace(Default::default());
                         for dirty in &p.dirty_courses {
                             dirty.set(false);

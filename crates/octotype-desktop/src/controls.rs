@@ -97,12 +97,15 @@ impl Practice {
         self.bar.set_visible(
             !self.zen.get() && !matches!(mode, Mode::Practice | Mode::Rhythm | Mode::Race),
         );
-        self.numbers[0]
-            .parent()
-            .unwrap()
-            .set_visible(c.metrics && mode != Mode::Benchmark);
-        self.showing_metrics.set(None);
+        self.sync_metrics();
         self.sync_keyboard();
+    }
+    pub(super) fn sync_metrics(&self) {
+        let c = self.config.borrow();
+        self.numbers[0].parent().unwrap().set_visible(
+            c.metrics && (!self.zen.get() || c.zen_metrics) && self.mode() != Mode::Benchmark,
+        );
+        self.showing_metrics.set(None);
     }
     pub fn sync_keyboard(&self) {
         let enabled = self.config.borrow().keyboard || self.mode() == Mode::Learn;

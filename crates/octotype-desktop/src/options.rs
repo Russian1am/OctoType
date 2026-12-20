@@ -40,6 +40,7 @@ pub fn settings(p: &Rc<Practice>, body: &Panel) {
     let c = p.config.borrow().clone();
     let general = section(body, "General");
     let live = check(&general, "Live statistics", c.metrics);
+    let zen_live = check(&general, "Live statistics in Zen", c.zen_metrics);
     let apply = button("Apply settings");
     apply.add_css_class("primary");
     body.append(&apply);
@@ -105,6 +106,7 @@ pub fn settings(p: &Rc<Practice>, body: &Panel) {
         let Some(p) = weak.upgrade() else { return };
         let mut cfg = p.config.borrow().clone();
         cfg.metrics = live.is_active();
+        cfg.zen_metrics = zen_live.is_active();
         cfg.smooth = smooth.is_active();
         if !font.text().trim().is_empty() {
             cfg.font = font.text().into();

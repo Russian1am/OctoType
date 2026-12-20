@@ -20,9 +20,9 @@ xdotool windowfocus --sync "$w"
 complete_onboarding
 sleep .35
 # Direct controls are in the second row, with the mode selector above.
-click "$w" 400 183
-click "$w" 493 183
-click "$w" 681 183
+click "$w" 358 183
+click "$w" 453 183
+click "$w" 635 183
 grep '^mode = 14' "$cfg"
 grep '^half = true' "$cfg"
 grep '^capitals = true' "$cfg"
@@ -78,14 +78,14 @@ sleep .45
 check_pos
 # Switching modes replaces the lower row. Edit the word count in place.
 click "$w" 430 110
-click "$w" 798 183
-click "$w" 810 295
+click "$w" 832 183
+click "$w" 846 295
 xdotool key ctrl+a type 8
-click "$w" 790 345
+click "$w" 830 345
 xdotool type 'xy'
 sleep .45
 [[ $(sqlite3 "$db" "SELECT json_extract(CAST(state AS TEXT),'$.metrics.pos') FROM resume") == 2 ]]
-click "$w" 520 183
+click "$w" 476 183
 target(){
     xdotool type 'abc'
     sleep .45

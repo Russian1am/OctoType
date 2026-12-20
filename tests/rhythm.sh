@@ -49,7 +49,7 @@ xdotool key Return
 sleep .3
 xdotool key F2
 sleep .4
-xdotool mousemove --window "$w" 156 513 click 1
+xdotool mousemove --window "$w" 156 552 click 1
 sleep .5
 xdotool mousemove --window "$w" 700 195 click 1
 sleep .4

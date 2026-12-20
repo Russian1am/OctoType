@@ -6,6 +6,7 @@ pub mod learner;
 pub mod race;
 pub mod rhythm;
 pub mod segments;
+pub mod streak;
 pub mod typing;
 
 pub const RU: &str = "йцукенгшщзхъфывапролджэячсмитьбюё";

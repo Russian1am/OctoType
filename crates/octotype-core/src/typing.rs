@@ -27,6 +27,8 @@ pub struct Metrics {
     pub retired: usize,
     #[serde(default)]
     pub retired_correct: u32,
+    #[serde(default)]
+    pub credited_through: usize,
     pub elapsed: u64,
     pub printable: u32,
     pub correct: u32,
@@ -317,6 +319,28 @@ impl Session {
         self.start = None;
         self.blur();
     }
+    /// Credit a word at its last correct character, including a corrected
+    /// typo. Backspacing or reloading a checkpoint cannot count it twice.
+    pub fn practice_word(&mut self) -> bool {
+        let end = self.m.pos;
+        let absolute = self.m.retired + end;
+        if end == 0
+            || absolute <= self.m.credited_through
+            || self.target[end - 1] == ' '
+            || self.target.get(end).is_some_and(|&ch| ch != ' ')
+        {
+            return false;
+        }
+        let start = self.target[..end]
+            .iter()
+            .rposition(|&ch| ch == ' ')
+            .map_or(0, |i| i + 1);
+        if self.typed[start..end] != self.target[start..end] {
+            return false;
+        }
+        self.m.credited_through = absolute;
+        true
+    }
     pub fn needs_block(&mut self) -> bool {
         let boundary = *self.boundary.get_or_insert_with(|| {
             self.target
@@ -586,4 +610,25 @@ fn rolling_filter_matches_two_sorts_after_wrap_and_restore() {
         assert_eq!(sorted.unwrap()[..n], ring[..n]);
     }
     assert!(rejected > 1000 && rhythm.n > 5000);
+}
+
+#[test]
+fn practice_credit_survives_backspace_and_resume() {
+    let mut s = Session::new("one two three", false, Default::default());
+    let mut n = 0;
+    for (i, ch) in "one\x08e twa\x08o".chars().enumerate() {
+        s.input(
+            Key {
+                ch: Some(ch),
+                physical: i as u32,
+                us: i as u64,
+                ..Default::default()
+            },
+            0,
+        );
+        n += usize::from(ch != '\x08' && s.practice_word());
+    }
+    assert_eq!(n, 2);
+    let mut s = Session::restore(s.checkpoint(), false, s.model, true);
+    assert!(!s.practice_word());
 }

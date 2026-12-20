@@ -191,7 +191,7 @@ impl Corpus {
             punctuation: b[a + 7] != 0,
         })
     }
-    pub fn matching(&self, g: u32) -> impl Iterator<Item = usize> + '_ {
+    fn postings(&self, g: u32) -> &[[u8; 4]] {
         let b = self.bytes();
         let (mut l, mut r) = (0, self.count);
         let mut data = &b[..0];
@@ -209,8 +209,23 @@ impl Corpus {
                 }
             }
         }
-        data.as_chunks::<4>()
-            .0
+        data.as_chunks::<4>().0
+    }
+    // A window into the sorted inverted index, even for a 25k vocabulary.
+    pub(crate) fn window(
+        &self,
+        g: u32,
+        limit: usize,
+        offset: usize,
+    ) -> impl Iterator<Item = usize> + '_ {
+        let ids = self.postings(g);
+        let len = ids.partition_point(|v| read(v, 0) < limit.min(self.n));
+        let ids = &ids[..len];
+        let (before, after) = ids.split_at(offset % len.max(1));
+        after.iter().chain(before).map(|v| read(v, 0))
+    }
+    pub fn matching(&self, g: u32) -> impl Iterator<Item = usize> + '_ {
+        self.postings(g)
             .iter()
             .map(|v| read(v, 0))
             .filter(|&i| i < self.n)
@@ -268,5 +283,43 @@ fn expanded_vocabularies_are_unique_and_indexed() {
                 .split_whitespace()
                 .all(|w| allowed.contains(w))
         );
+    }
+}
+
+#[test]
+fn free_practice_reduces_the_spread_of_letter_exposures() {
+    use crate::{
+        adaptive::{Digits, Selector},
+        learner::Model,
+    };
+    for (ru, src) in [
+        (true, include_str!("../../../assets/corpus/source/ru.txt")),
+        (false, include_str!("../../../assets/corpus/source/en.txt")),
+    ] {
+        let c = Corpus::parse(Data::Built(compile(src, ru).unwrap()), ru).unwrap();
+        let mut selector = Selector::new(c, 8731);
+        selector.limit = 12000;
+        selector.mode = crate::Mode::Practice;
+        let m = Model::default();
+        let mut sample = |balanced| {
+            let text = if balanced {
+                selector.practice(&m, &[], ru, 300, Digits::Off)
+            } else {
+                selector.block(&m, 42, 300)
+            };
+            assert_eq!(text.split_whitespace().count(), 300);
+            let bins: Vec<_> = alphabet(ru)
+                .chars()
+                .map(|ch| text.matches(ch).count() as f64)
+                .collect();
+            let mean = bins.iter().sum::<f64>() / bins.len() as f64;
+            let variation = (bins.iter().map(|n| (n / mean - 1.).powi(2)).sum::<f64>()
+                / bins.len() as f64)
+                .sqrt();
+            println!("ru={ru} balanced={balanced} variation={variation:.3}");
+            variation
+        };
+        let balanced = sample(true);
+        assert!(balanced < sample(false));
     }
 }

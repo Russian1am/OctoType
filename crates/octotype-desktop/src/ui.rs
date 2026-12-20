@@ -29,7 +29,7 @@ impl Keyboard {
         } else {
             ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
         };
-        for row in rows {
+        for row in std::iter::once("1234567890").chain(rows) {
             let r = Panel::new(Horizontal, 6);
             r.set_halign(gtk::Align::Center);
             for (i, ch) in row.chars().enumerate() {

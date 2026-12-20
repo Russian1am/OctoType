@@ -71,6 +71,9 @@ impl Hero {
         row.append(&back);
         let logo = gtk::Image::from_icon_name("io.github.Russian1am.OctoType");
         logo.set_pixel_size(32);
+        if let Some(p) = self.owner.upgrade() {
+            row.append(&p.badge());
+        }
         row.append(&logo);
         let title = left("Zero-to-Hero", "headline");
         row.append(&title);
@@ -229,11 +232,16 @@ impl Hero {
     pub(super) fn continue_course(self: &Rc<Self>, loc: Location) {
         let c = self.book();
         // Always show the instructions before starting a new level.
-        if loc.1 == 0 && !self.progress(|s| s.in_progress(c.lesson(loc))) {
+        let resume = self.progress(|s| s.in_progress(c.lesson(loc)));
+        if !resume && loc.1 == 0 || self.blocked(loc).is_some() {
             self.level(loc.0);
-        } else {
-            let t = self.progress(|s| s.task(c, loc, 0));
+            return;
+        }
+        let t = self.progress(|s| s.task(c, loc, glib::random_int() as usize));
+        if resume {
             self.start(t);
+        } else {
+            self.confirm_lesson(t);
         }
     }
     pub(super) fn level(self: &Rc<Self>, i: usize) {
@@ -303,38 +311,62 @@ impl Hero {
                     v.append(&left(reason, "tag"))
                 }
             } else {
-                self.connect(&b, move |h| h.start(t));
+                self.connect(&b, move |h| h.confirm_lesson(t));
                 if current {
                     self.action.replace(Some(b.clone()));
                 }
             }
             grid.insert(&b, -1);
         }
-        if next.is_some_and(|x| x.0 < i) {
-            let (a, b) = next.unwrap();
-            let go = self.primary(
-                &format!(
-                    "{}   {:02}.{:02}   →",
-                    self.t("Сначала пройдите урок", "Complete lesson first"),
-                    a + 1,
-                    b + 1
-                ),
-                move |h| h.level(a),
-            );
-            page.append(&go);
-        }
         page.append(&grid);
         self.show(Page::Level(i), &page);
+    }
+    fn confirm_lesson(self: &Rc<Self>, t: Task) {
+        let page = self.frame(false);
+        let panel = Panel::new(Vertical, 18);
+        panel.set_valign(Align::Center);
+        panel.set_vexpand(true);
+        let title = self.t("Перейти к этому уроку?", "Open this lesson?");
+        panel.append(&label(title, "courseTitle"));
+        let lesson = self.book().lesson(t.loc);
+        let name = label(
+            &format!(
+                "{:02}.{:02}   ·   {}",
+                t.loc.0 + 1,
+                t.loc.1 + 1,
+                lesson.title
+            ),
+            "section",
+        );
+        name.set_wrap(true);
+        panel.append(&name);
+        let message = if t.purpose == Purpose::Exam {
+            self.t(
+                "Первая напечатанная буква начнёт попытку на сегодня.",
+                "Your first typed character starts today's attempt.",
+            )
+        } else {
+            self.t(
+                "Прогресс остальных уроков сохранится.",
+                "Your progress in other lessons will be kept.",
+            )
+        };
+        let caption = label(message, "dim");
+        caption.set_wrap(true);
+        panel.append(&caption);
+        let actions = Panel::new(Horizontal, 12);
+        actions.set_halign(Align::Center);
+        let cancel = button(self.t("Отмена", "Cancel"));
+        self.connect(&cancel, |h| h.back());
+        actions.append(&cancel);
+        actions.append(&self.primary(self.t("Перейти", "Open lesson"), move |h| h.start(t)));
+        panel.append(&actions);
+        page.append(&panel);
+        self.show(Page::Summary(t.loc), &page);
     }
     pub(super) fn blocked(&self, loc: Location) -> Option<&'static str> {
         let c = self.book();
         let l = c.lesson(loc);
-        if !self.progress(|s| s.passed(l) || s.next(c) == Some(loc)) {
-            return Some(self.t(
-                "Сначала пройдите предыдущие уроки",
-                "Finish the previous lessons first",
-            ));
-        }
         if self.failures.borrow().get(&l.id).copied().unwrap_or(0) >= 2 {
             return Some(self.t("Продолжите в следующем занятии", "Try again next session"));
         }

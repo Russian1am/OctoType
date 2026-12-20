@@ -1,4 +1,6 @@
+mod balance;
 use crate::{Mode, corpus::Corpus, grams, learner::Model};
+pub use balance::Digits;
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 #[derive(Clone, Copy, Serialize, Deserialize)]

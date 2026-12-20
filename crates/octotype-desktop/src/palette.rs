@@ -334,7 +334,76 @@ fn snapshot_colors(c: &Config) -> crate::config::Colors {
         .map(|((key, _, _, _), v)| ((*key).to_owned(), hex(v)))
         .collect()
 }
+fn choose(cfg: &mut Config, index: usize) {
+    cfg.good.clear();
+    cfg.bad.clear();
+    cfg.active = index.checked_sub(PRESETS.len());
+    if let Some(i) = cfg.active {
+        cfg.colors = cfg.profiles[i].colors.clone();
+        cfg.theme = cfg.profiles[i].theme;
+    } else {
+        cfg.theme = index;
+        cfg.colors.clear();
+    }
+}
+
+// Use the popup list's factory only. Hovering the collapsed dropdown or
+// recycling a row must never mutate the draft or write to disk.
+fn preview_list(
+    owner: &Rc<crate::Practice>,
+    draft: Rc<RefCell<Config>>,
+) -> gtk::SignalListItemFactory {
+    let factory = gtk::SignalListItemFactory::new();
+    let weak = Rc::downgrade(owner);
+    factory.connect_setup(move |_, item| {
+        let text = gtk::Label::new(None);
+        text.set_xalign(0.);
+        text.set_hexpand(true);
+        let motion = gtk::EventControllerMotion::new();
+        let row = item.downgrade();
+        let d = draft.clone();
+        let p = weak.clone();
+        motion.connect_enter(move |_, _, _| {
+            let (Some(row), Some(p)) = (row.upgrade(), p.upgrade()) else {
+                return;
+            };
+            let index = row.position() as usize;
+            let mut cfg = d.borrow().clone();
+            if index < PRESETS.len() + cfg.profiles.len() {
+                choose(&mut cfg, index);
+                apply(&cfg, &p.area, &p.provider);
+            }
+        });
+        let p = weak.clone();
+        let d = draft.clone();
+        let hovered = Rc::new(Cell::new(false));
+        let entered = hovered.clone();
+        motion.connect_enter(move |_, _, _| entered.set(true));
+        let restore = Rc::new(move || {
+            if hovered.replace(false)
+                && let Some(p) = p.upgrade()
+                && p.flow.panel.get() == Some(crate::Drawer::Themes)
+            {
+                apply(&d.borrow(), &p.area, &p.provider);
+            }
+        });
+        let leave = restore.clone();
+        motion.connect_leave(move |_| leave());
+        text.connect_unmap(move |_| restore());
+        text.add_controller(motion);
+        item.set_child(Some(&text));
+    });
+    factory.connect_bind(|_, item| {
+        if let Some(text) = item.child().and_downcast::<gtk::Label>()
+            && let Some(name) = item.item().and_downcast::<gtk::StringObject>()
+        {
+            text.set_text(&name.string());
+        }
+    });
+    factory
+}
 pub fn editor(
+    owner: &Rc<crate::Practice>,
     v: &Panel,
     area: &TypingArea,
     provider: &gtk::CssProvider,
@@ -353,6 +422,7 @@ pub fn editor(
     }
     let presets = gtk::DropDown::new(Some(names.clone()), None::<gtk::Expression>);
     presets.set_selected(c.active.map_or(c.theme, |i| PRESETS.len() + i) as u32);
+    presets.set_list_factory(Some(&preview_list(owner, draft.clone())));
     let name = gtk::Entry::new();
     name.set_max_length(48);
     name.set_placeholder_text(Some(c.t("Имя нового профиля", "New profile name")));
@@ -503,6 +573,9 @@ pub fn editor(
     let d = draft.clone();
     let field = name.clone();
     let del = delete.downgrade();
+    let programmatic = Rc::new(Cell::new(false));
+    let editing = programmatic.clone();
+    let owner = Rc::downgrade(owner);
     presets.connect_selected_notify(move |w| {
         let index = w.selected() as usize;
         let mut cfg = d.borrow_mut();
@@ -512,18 +585,26 @@ pub fn editor(
         if let Some(i) = cfg.active {
             cfg.profiles[i].colors = snapshot_colors(&cfg);
         }
-        cfg.good.clear();
-        cfg.bad.clear();
-        cfg.active = index.checked_sub(PRESETS.len());
-        if let Some(i) = cfg.active {
-            let profile = cfg.profiles[i].clone();
-            cfg.colors = profile.colors;
-            cfg.theme = profile.theme;
-            field.set_text(&profile.name);
-        } else {
-            cfg.theme = index;
-            cfg.colors.clear();
-            field.set_text("");
+        choose(&mut cfg, index);
+        field.set_text(cfg.active.map_or("", |i| cfg.profiles[i].name.as_str()));
+        if !editing.get()
+            && let Some(p) = owner.upgrade()
+        {
+            let mut saved = p.config.borrow_mut();
+            let saved_index = if let Some(i) = cfg.active {
+                saved
+                    .profiles
+                    .iter()
+                    .position(|v| v.name == cfg.profiles[i].name)
+                    .map(|pos| PRESETS.len() + pos)
+            } else {
+                Some(index)
+            };
+            if let Some(idx) = saved_index {
+                choose(&mut saved, idx);
+                drop(saved);
+                p.persist();
+            }
         }
         if let Some(btn) = del.upgrade() {
             btn.set_sensitive(cfg.active.is_some());
@@ -534,6 +615,7 @@ pub fn editor(
     for (button, duplicate) in [(new, false), (copy, true)] {
         let d = draft.clone();
         let list = names.clone();
+        let editing = programmatic.clone();
         let dropdown = presets.clone();
         let field = name.clone();
         button.connect_clicked(move |_| {
@@ -569,7 +651,9 @@ pub fn editor(
             let index = PRESETS.len() + cfg.profiles.len() - 1;
             drop(cfg);
             list.append(&title);
+            editing.set(true);
             dropdown.set_selected(index as u32);
+            editing.set(false);
             field.grab_focus();
             field.select_region(0, -1);
         });
@@ -578,7 +662,9 @@ pub fn editor(
     delete.connect_clicked(move |_| {
         let Some(i) = d.borrow().active else { return };
         let theme = d.borrow().theme;
+        programmatic.set(true);
         presets.set_selected(theme as u32);
+        programmatic.set(false);
         d.borrow_mut().profiles.remove(i);
         names.remove((PRESETS.len() + i) as u32);
     });

@@ -592,6 +592,12 @@ impl Audio {
                 ..Default::default()
             };
             if let Some(bad) = r.input(key) {
+                if r.done()
+                    && let Some(p) = self.owner.upgrade()
+                {
+                    p.update_days(streak::Credit::Finish);
+                    p.flush_days();
+                }
                 if r.done() && !r.review {
                     c.original = r.summary()
                 }

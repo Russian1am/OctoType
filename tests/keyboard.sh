@@ -26,9 +26,9 @@ coverage() {
         python3 -c 'import sys; p=sys.stdin.buffer.read(); print(sum(x>36 for x in p)*100//len(p))'
 }
 for mode in 14 16 17 18; do
-    x=515
-    if [[ $mode == 14 ]]; then x=580; fi
-    if [[ $mode == 18 ]]; then x=495; fi
+    x=475
+    if [[ $mode == 14 ]]; then x=540; fi
+    if [[ $mode == 18 ]]; then x=398; fi
     for view in static line code sentence; do
         printf 'ru=false\nmode=%d\nwords=1\n[display]\nscroll="%s"\n' "$mode" "$view" >"$cfg"
         launch
@@ -55,7 +55,7 @@ for mode in 14 16 17 18; do
 done
 launch
 (( $(coverage) <= hidden + 2 ))
-xdotool mousemove --window "$w" 515 183 click 1
+xdotool mousemove --window "$w" 398 183 click 1
 sleep .35
 stop_app
 launch

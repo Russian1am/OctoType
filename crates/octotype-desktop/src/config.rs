@@ -1,3 +1,4 @@
+use octotype_core::adaptive::Digits;
 use octotype_core::{Mode, adaptive::Weights, full::FullText, race};
 #[derive(Clone, Copy, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -36,11 +37,11 @@ impl Default for DisplayOptions {
     fn default() -> Self {
         Self {
             scroll: Scroll::Static,
-            shape: 0,
-            thickness: 2,
+            shape: 1,
+            thickness: 4,
             opacity: 100,
             blink: false,
-            speed: 5,
+            speed: 1,
             half: false,
             visible: 5,
             pixels: 6,
@@ -56,6 +57,8 @@ pub struct Rules {
     pub words: usize,
     pub seconds: u32,
     pub vocabulary: usize,
+    #[serde(default)]
+    pub digits: Digits,
     pub punctuation: bool,
     #[serde(default)]
     pub capitals: bool,
@@ -67,6 +70,8 @@ pub struct Rules {
 #[derive(Clone, Copy, Serialize, Deserialize)]
 pub struct TrainingSettings {
     pub ru: bool,
+    #[serde(default)]
+    digits: Digits,
     punctuation: bool,
     capitals: bool,
     keyboard: bool,
@@ -97,6 +102,7 @@ pub struct Config {
     pub bad: String,
     pub keyboard: bool,
     pub metrics: bool,
+    pub zen_metrics: bool,
     pub smooth: bool,
     pub full_sync: bool,
     pub raw_days: u32,
@@ -106,6 +112,8 @@ pub struct Config {
     pub words: usize,
     pub seconds: u32,
     pub vocabulary: usize,
+    #[serde(default)]
+    pub digits: Digits,
     pub punctuation: bool,
     #[serde(default)]
     pub capitals: bool,
@@ -134,11 +142,13 @@ impl Default for Config {
             ru: true,
             english: true,
             theme: 5,
-            font: "Monospace 25".into(),
+            font: "Monospace 30".into(),
             good: String::new(),
             bad: String::new(),
             keyboard: false,
             metrics: true,
+            zen_metrics: true,
+            digits: Digits::Off,
             smooth: true,
             full_sync: false,
             raw_days: 30,
@@ -254,6 +264,7 @@ impl Config {
         // exam rules. Later switches replace only the outgoing snapshot.
         let current = TrainingSettings {
             ru: self.ru,
+            digits: self.digits,
             punctuation: self.punctuation,
             capitals: self.capitals,
             keyboard: self.keyboard,
@@ -293,6 +304,7 @@ impl Config {
                 self.vocabulary = exam.vocabulary.clamp(200, 25000);
                 // Keep the current layout. An exam always uses ordinary
                 // visible text with capitals and punctuation, without hints.
+                self.digits = Digits::Off;
                 self.punctuation = true;
                 self.capitals = true;
                 self.keyboard = false;
@@ -303,6 +315,7 @@ impl Config {
         };
         if let Some(t) = training {
             self.ru = t.ru;
+            self.digits = t.digits;
             self.punctuation = t.punctuation;
             self.capitals = t.capitals;
             self.keyboard = t.keyboard;
@@ -325,6 +338,7 @@ impl Config {
             words: self.words,
             seconds: self.seconds,
             vocabulary: self.vocabulary,
+            digits: self.digits,
             punctuation: self.punctuation,
             capitals: self.capitals,
             full: self.full,
@@ -337,6 +351,7 @@ impl Config {
         self.words = r.words.clamp(1, 300);
         self.seconds = r.seconds.min(300);
         self.vocabulary = r.vocabulary.clamp(200, 25000);
+        self.digits = r.digits;
         self.punctuation = r.punctuation;
         self.capitals = r.capitals;
         self.full = r.full;
@@ -465,4 +480,33 @@ fn legacy_exam_preferences_seed_training_before_exam_defaults() {
         c.select_mode(mode);
         assert!(!c.ru && !c.punctuation && !c.capitals && c.keyboard && c.display.half);
     }
+}
+
+#[test]
+fn fresh_defaults_and_independent_digits() {
+    let mut c = Config::default();
+    assert_eq!((c.font.as_str(), c.theme), ("Monospace 30", 5));
+    assert!(c.metrics && c.zen_metrics && c.smooth && !c.display.blink);
+    assert_eq!(
+        (
+            c.display.scroll,
+            c.display.shape,
+            c.display.thickness,
+            c.display.opacity,
+            c.display.speed
+        ),
+        (Scroll::Static, 1, 4, 100, 1)
+    );
+    c.digits = Digits::Only;
+    c.select_mode(Mode::Weak);
+    c.digits = Digits::Mixed;
+    c.select_mode(Mode::Exam);
+    assert_eq!(c.digits, Digits::Off);
+    c.select_mode(Mode::Practice);
+    assert_eq!(c.digits, Digits::Only);
+    c.select_mode(Mode::Weak);
+    assert_eq!(c.digits, Digits::Mixed);
+    let old: Config = toml::from_str("font='Monospace 23'\n[display]\nshape=3").unwrap();
+    assert_eq!(old.font, "Monospace 23");
+    assert_eq!(old.display.shape, 3);
 }

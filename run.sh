@@ -30,6 +30,10 @@ fi
 if [[ "$FORCE_BUILD" -eq 1 || ! -x "$APP_BIN" ]]; then
     printf '%s\n' "Building OctoType..."
 
+    # rustup may have just been installed in a child shell by install-deps.sh.
+    if [[ -x "${CARGO_HOME:-$HOME/.cargo}/bin/rustup" ]]; then
+        export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
+    fi
     if ! command -v cargo >/dev/null 2>&1; then
         printf '%s\n' \
             "Cargo not found. Run ./setup.sh first." >&2

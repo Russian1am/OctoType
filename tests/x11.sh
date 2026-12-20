@@ -50,7 +50,7 @@ xdotool type 'sun'
 sleep .4
 [[ $(checkpoint metrics.pos) == 16 ]]
 # Applying display-only preferences preserves the exercise.
-xdotool mousemove --window "$window" 681 183 click 1
+xdotool mousemove --window "$window" 635 183 click 1
 sleep .4
 grep -q '^half = true' "$tmp/config/octotype/config.toml"
 stop_app

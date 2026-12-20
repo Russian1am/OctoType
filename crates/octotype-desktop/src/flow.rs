@@ -348,6 +348,7 @@ impl Practice {
             Drawer::Themes => {
                 let weak = Rc::downgrade(self);
                 palette::editor(
+                    self,
                     &body,
                     &self.area,
                     &self.provider,

@@ -27,8 +27,8 @@ printf 'ru=false\nwords=1\n' >"$cfg"
 launch
 complete_onboarding
 click 589 110
-click 740 183
-click 755 245
+click 668 183
+click 683 245
 grep -q '^opponent_wpm = 80$' "$cfg"
 stop_app
 # Exercise the previous release's XDG layout. Keep the old copy unchanged.
@@ -43,7 +43,7 @@ cmp "$cfg" "$tmp/config/$old/config.toml"
 xdotool type --delay 35 'declaratioxn'
 sleep .45
 [[ $(sql "SELECT count(*) FROM run_details WHERE json_extract(parameters,'$.race.winner')='Player' AND json_extract(parameters,'$.race.wpm')=80 AND mistakes='[10]'") == 1 ]]
-click 561 46
+click 587 46
 xdotool key Escape
 sleep .25
 xdotool key Return

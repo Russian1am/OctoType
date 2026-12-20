@@ -1,5 +1,6 @@
 mod benchmark;
 mod controls;
+mod days;
 mod dictation;
 mod exercise;
 mod flow;
@@ -53,6 +54,7 @@ fn latin_and_cyrillic() {
     );
 }
 struct Practice {
+    days: days::Days,
     hero: std::cell::OnceCell<Rc<hero::Hero>>,
     courses: RefCell<[course::Progress; 2]>,
     dirty_courses: [Cell<bool>; 2],
@@ -118,13 +120,14 @@ impl Practice {
         for w in self.chrome.iter().filter_map(|w| w.upgrade()) {
             w.set_visible(!self.zen.get())
         }
+        self.sync_metrics();
         if !self.zen.get() {
             self.bar.set_visible(!matches!(
                 self.mode(),
                 Mode::Practice | Mode::Rhythm | Mode::Race
             ));
-            self.refresh();
         }
+        self.refresh();
         self.area.grab_focus();
     }
     fn micros(&self) -> u64 {
@@ -211,6 +214,12 @@ impl Practice {
             },
             self.epoch + (us - self.offset) as i64 / 1_000_000,
         );
+        if changed && mode == Mode::Practice && ch != Some('\x08') && s.practice_word() {
+            self.update_days(streak::Credit::Word);
+            if self.days.state.get().words == 20 {
+                self.flush_days();
+            }
+        }
         if changed && matches!(mode, Mode::Race | Mode::Rhythm) {
             self.game_key(s, ch);
         }
@@ -309,6 +318,8 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     let c = &mut config;
     let path = dir("DATA").join("octotype.db");
     let conn = db::open(&path, c.full_sync)?;
+    let days = days::Days::default();
+    days.state.set(db::streak(&conn)?);
     let courses = [db::course(&conn, 0)?, db::course(&conn, 1)?];
     let coaches = [db::coach(&conn, 0)?, db::coach(&conn, 1)?];
     let mandatory = !bench && coaches.iter().all(Option::is_none);
@@ -479,14 +490,14 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     keyboard_reveal.set_child(Some(&keyboard_slot));
     body.append(&keyboard_reveal);
     body.append(&info);
-    let chrome: [gtk::Widget; 5] = [
+    let chrome: [gtk::Widget; 4] = [
         top.upcast(),
-        strip.upcast(),
         bar.clone().upcast(),
         info.upcast(),
         keyboard_reveal.clone().upcast(),
     ];
     let p = Rc::new(Practice {
+        days,
         hero: Default::default(),
         courses: RefCell::new(courses),
         dirty_courses: Default::default(),
@@ -695,6 +706,8 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
                 return glib::ControlFlow::Break;
             };
             p.flush_courses();
+            p.update_days(streak::Credit::Tick);
+            p.flush_days();
             if p.backpressure.get() && !p.preparing.get() {
                 p.flush(false);
             }
@@ -752,6 +765,7 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     }
     p.worker.borrow_mut().as_mut().unwrap().begin_shutdown();
     p.flush_courses();
+    p.flush_days();
     if let Some(i) = p.intro.borrow().as_ref() {
         i.checkpoint(&p, true);
     }

@@ -3,12 +3,12 @@ pub use rhythm::{CalibrationWrite, coach, draft};
 mod diagnostics;
 pub use diagnostics::{Report, Sample, report};
 mod runs;
-use octotype_core::course::Progress as CourseProgress;
 use octotype_core::{
     Mode,
     learner::{Model, Skill},
     typing::{Event, Metrics, Progress, Session},
 };
+use octotype_core::{course::Progress as CourseProgress, streak::Streak};
 pub use runs::{Details, Parameters, Run, Summary, run, runs, summaries};
 use rusqlite::{Connection, ErrorCode, OptionalExtension, Result, TransactionBehavior, params};
 use std::{
@@ -303,7 +303,7 @@ pub fn reset_statistics(db: &mut Connection) -> Result<()> {
         DELETE FROM daily_statistics;
         DELETE FROM skill_states;
         DELETE FROM transitions;
-        DELETE FROM settings WHERE key IN ('next1','hero.v1');",
+        DELETE FROM settings WHERE key IN ('next1','hero.v1','streak.v1');",
     )?;
     for p in 0..=1 {
         if let Some(c) = coach(&tx, p)? {
@@ -348,7 +348,11 @@ fn run_job<T>(
 pub fn course(db: &Connection, profile: u8) -> Result<CourseProgress> {
     Ok(rhythm::get(db, profile, "hero.v1")?.unwrap_or_default())
 }
+pub fn streak(db: &Connection) -> Result<Streak> {
+    Ok(rhythm::get(db, 0, "streak.v1")?.unwrap_or_default())
+}
 enum Job {
+    Streak(Streak),
     Course(u8, Box<CourseProgress>),
     Calibration(Box<CalibrationWrite>, mpsc::Sender<Result<()>>),
     Barrier(mpsc::Sender<()>),
@@ -398,6 +402,9 @@ impl Worker {
             let mut current = session;
             for job in rx {
                 match job {
+                    Job::Streak(state) => run_job(&mut db, &active, |db| {
+                        rhythm::put(db, 0, "streak.v1", &state)
+                    })?,
                     Job::Course(profile, state) => run_job(&mut db, &active, |db| {
                         rhythm::put(db, profile, "hero.v1", &*state)
                     })?,
@@ -446,7 +453,12 @@ impl Worker {
     }
     // A full queue leaves the latest snapshot dirty in the UI for retry.
     pub fn save_course(&self, profile: u8, state: &CourseProgress) -> bool {
-        let job = Job::Course(profile, Box::new(state.clone()));
+        self.snapshot(Job::Course(profile, Box::new(state.clone())))
+    }
+    pub fn save_streak(&self, state: Streak) -> bool {
+        self.snapshot(Job::Streak(state))
+    }
+    fn snapshot(&self, job: Job) -> bool {
         if self.waiting.is_none() {
             self.tx.send(job).is_ok()
         } else {

@@ -3,9 +3,6 @@ use super::*;
 
 impl Practice {
     pub(super) fn refresh(&self) {
-        if self.zen.get() {
-            return;
-        }
         let session = self.area.imp().session.borrow();
         let s = session.as_ref().unwrap();
         let m = s.m;
@@ -14,7 +11,10 @@ impl Practice {
         let complete = s.complete();
         let position = s.cursor();
         let visible = m.attempts > 0 || mode == Mode::Exam && self.flow.exam.get() == Exam::Running;
-        let meters = c.metrics && mode != Mode::Benchmark && !self.summary.is_visible();
+        let meters = c.metrics
+            && (!self.zen.get() || c.zen_metrics)
+            && mode != Mode::Benchmark
+            && !self.summary.is_visible();
         if self.showing_metrics.replace(Some(visible)) != Some(visible) {
             let opacity = if visible { 1. } else { 0. };
             if meters && let Some(panel) = self.numbers[0].parent() {
@@ -22,6 +22,12 @@ impl Practice {
             }
             self.count.set_opacity(opacity);
             self.bar.set_opacity(opacity);
+        }
+        if self.zen.get() {
+            if meters {
+                self.refresh_meters(m, mode, complete);
+            }
+            return;
         }
         if let Some(keyboard) = &*self.keyboard.borrow() {
             let next = s.target.get(position).copied();

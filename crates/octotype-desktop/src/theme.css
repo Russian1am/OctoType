@@ -111,3 +111,8 @@ button.courseCard:hover,button.courseCard:focus-visible {background:@selection@;
 .courseText {font:26px monospace;background:@panel@;padding:22px;border:1px solid @border@;border-radius:16px;}
 .key.courseKey {min-width:35px;min-height:31px;font-size:15px;transition:background-color 90ms ease,color 90ms ease;}
 .key.anchor {border-bottom-color:@accent@;}
+.dayBadge {color:@muted@;margin-right:6px;}
+.dayBadge.earned {color:#ff994c;}
+.dayBadge.frozen {color:#58b7f4;}
+.dayValue {font:bold 18px Sans;}
+.dayTime {font:bold 14px monospace;margin-right:5px;}

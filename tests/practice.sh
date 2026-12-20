@@ -70,6 +70,7 @@ sleep .45
 [[ $(checkpoint metrics.pos) == 9 ]]
 [[ $(($(checkpoint metrics.elapsed)-before)) -lt 900000 ]]
 stop
+[[ $(sqlite3 "$db" "SELECT coalesce(max(json_extract(value,'$.days')),0) FROM settings WHERE key='streak.v1'") == 1 ]]
 [[ $(sqlite3 "$db" 'SELECT count(*) FROM sessions WHERE done=1') == 0 ]]
 [[ $(sqlite3 "$db" 'SELECT count(*) FROM keystroke_events') == 0 ]]
 [[ $(sqlite3 "$db" 'SELECT count(*) FROM transitions') -gt 0 ]]

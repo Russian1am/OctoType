@@ -423,7 +423,34 @@ impl Hero {
         let l = c.lesson(t.loc);
         let total = self.progress(|s| s.check_total(c, t, line.score));
         let result = self.change(|s| s.finish(c, t, line, blind, today(), prior));
-        let page = self.frame(false);
+        let frame = self.frame(false);
+        let overlay = gtk::Overlay::new();
+        overlay.set_vexpand(true);
+        let page = Panel::new(Vertical, 18);
+        page.set_valign(Align::Center);
+        let success = matches!(
+            result,
+            Outcome::Passed | Outcome::Exam(true) | Outcome::Reviewed(true) | Outcome::Practised
+        );
+        if let Some(p) = self.owner.upgrade() {
+            if result != Outcome::Next {
+                p.update_days(streak::Credit::Finish);
+                p.flush_days();
+            }
+            if success && p.config.borrow().smooth {
+                overlay.set_child(Some(&celebrate::confetti()));
+            }
+        }
+        overlay.add_overlay(&page);
+        overlay.set_measure_overlay(&page, true);
+        frame.append(&overlay);
+        let centered = |text: &str, class: &str| {
+            let item = left(text, class);
+            item.set_justify(gtk::Justification::Center);
+            item.set_xalign(0.5);
+            item.set_max_width_chars(50);
+            item
+        };
         let title = match result {
             Outcome::Passed => self.t("Урок выполнен", "Lesson completed"),
             Outcome::Next => self.t("Задание выполнено", "Exercise complete"),
@@ -437,20 +464,24 @@ impl Hero {
             Outcome::Exam(true) => self.t("Первая попытка зачтена", "First pass recorded"),
             Outcome::Exam(false) => self.t("Серия прервана", "Streak reset"),
         };
-        let header = left(title, "courseTitle");
-        header.set_margin_top(55);
+        let header = centered(title, "courseTitle");
+
         page.append(&header);
-        page.append(&left(&l.title, "dim"));
+        page.append(&centered(&l.title, "dim"));
         let panel = Panel::new(Vertical, 16);
         panel.add_css_class("rank");
-        panel.append(&left(&stats(self, line.score), "number"));
+        panel.set_margin_start(24);
+        panel.set_margin_end(24);
+        panel.set_width_request(380);
+        panel.set_halign(Align::Center);
+        panel.append(&centered(&stats(self, line.score), "number"));
         let pairs = line.difficult_pairs().join("     ");
-        panel.append(&left(
+        panel.append(&centered(
             &format!("{}    {pairs}", self.t("Трудные пары", "Difficult pairs")),
             "courseCopy",
         ));
         if let Some(s) = total {
-            panel.append(&left(
+            panel.append(&centered(
                 &format!(
                     "{}   {:.2}%   ·   {}  {}%",
                     self.t("Обе проверки", "Both checks"),
@@ -463,6 +494,7 @@ impl Hero {
         }
         page.append(&panel);
         let row = Panel::new(Horizontal, 12);
+        row.set_halign(Align::Center);
         let blocked = self.blocked(t.loc);
         if matches!(result, Outcome::Next | Outcome::Retry) && blocked.is_none() {
             let task = self.progress(|s| s.task(c, t.loc, 0));
@@ -482,7 +514,7 @@ impl Hero {
         } else if let Some(reason) = blocked
             && !matches!(t.purpose, Purpose::Weak | Purpose::Review)
         {
-            page.append(&left(reason, "tag"));
+            page.append(&centered(reason, "tag"));
         }
         let back = button(self.t("К урокам", "Lessons"));
         self.connect(&back, |h| h.back());
@@ -491,6 +523,6 @@ impl Hero {
         self.connect(&home, |h| h.home());
         row.append(&home);
         page.append(&row);
-        self.show(Page::Summary(t.loc), &page);
+        self.show(Page::Summary(t.loc), &frame);
     }
 }

@@ -201,6 +201,28 @@ fn training(row: &Panel, p: &Rc<Practice>, c: &Config) {
         row.append(b);
     }
     row.append(&blind_options(p, c));
+    use adaptive::Digits;
+    let (digits, list) = menu(p, "Digits");
+    digits.set_label(match c.digits {
+        Digits::Off => "Digits",
+        Digits::Mixed => "+ Digits",
+        Digits::Only => "Digits only",
+    });
+    if c.digits != Digits::Off {
+        digits.add_css_class("selected");
+    }
+    for (name, value) in [
+        ("Words", Digits::Off),
+        ("Words + digits", Digits::Mixed),
+        ("Digits only", Digits::Only),
+    ] {
+        list.append(&action(p, name, c.digits == value, move |cfg| {
+            cfg.digits = value
+        }));
+    }
+    punct.set_sensitive(c.digits != Digits::Only);
+    caps.set_sensitive(c.digits != Digits::Only);
+    row.append(&digits);
     let count = matches!(p.mode(), Mode::Weak | Mode::Rhythm | Mode::Race)
         .then(|| Number::Words.menu(p, c.words));
     let race_mode = p.mode() == Mode::Race;
@@ -215,7 +237,7 @@ fn training(row: &Panel, p: &Rc<Practice>, c: &Config) {
         row.append(menu);
     }
     toolbar::on_width(p, row, move |width| {
-        let small = width < if race_mode { 1070 } else { 740 };
+        let small = width < if race_mode { 1190 } else { 950 };
         en.set_label(if small { "EN" } else { "English" });
         ru.set_label(if small { "RU" } else { "Russian" });
         punct.set_label(if small { "!?" } else { "Punctuation" });
@@ -285,6 +307,7 @@ pub fn strip(p: &Rc<Practice>, c: &Config) -> Panel {
     }
     separator(&row);
     let dictionary = Number::Dictionary.menu(p, c.vocabulary);
+    dictionary.set_sensitive(c.digits != adaptive::Digits::Only);
     row.append(&dictionary);
     let size = short(c.vocabulary);
     let race = p.mode() == Mode::Race;
