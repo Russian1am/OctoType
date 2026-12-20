@@ -118,6 +118,11 @@ impl Channel {
     fn active(&self) -> bool {
         self.round.as_ref().is_some_and(|r| !r.done())
     }
+    fn can_start_with_enter(&self) -> bool {
+        // The last character submits the clip. A trailing Enter must leave
+        // review results on screen until the user chooses an action.
+        self.round.as_ref().is_none_or(|r| r.done() && !r.review)
+    }
     fn plan(&mut self, opts: Settings, completed: Option<bool>) {
         if let Some(r) = &self.round {
             self.send(r.plan(opts, self.version, completed));
@@ -543,8 +548,10 @@ impl Audio {
                 && (k == gdk::Key::Return || k == gdk::Key::KP_Enter)
                 && self.view.editor.has_focus()
             {
-                drop(c);
-                self.start(false);
+                if c.can_start_with_enter() {
+                    drop(c);
+                    self.start(false);
+                }
                 return Stop;
             }
             return Proceed;
@@ -596,5 +603,54 @@ impl Audio {
         drop(c);
         self.refresh();
         Stop
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn type_clip(round: &mut Round, text: &str) -> bool {
+        round.enabled = true;
+        let mut result = None;
+        for ch in text.chars() {
+            assert!(result.is_none());
+            result = round.input(Key {
+                ch: Some(ch),
+                us: round.session.m.pos as u64 + 1,
+                physical: round.session.m.pos as u32,
+                ..Default::default()
+            });
+        }
+        result.unwrap()
+    }
+
+    #[test]
+    fn review_ends_at_last_missed_clip_and_enter_keeps_results() {
+        let opts = Settings::default();
+        let mut c = Channel::default();
+        assert!(c.can_start_with_enter());
+        let mut original = Round::new(1, round::split("a b c d e f g h i"), false, false);
+        assert!(!type_clip(&mut original, "a b c"));
+        assert!(type_clip(&mut original, "x e f"));
+        assert!(!type_clip(&mut original, "g h i"));
+        let missed = original.mistakes();
+        c.round = Some(original);
+        assert!(c.can_start_with_enter());
+
+        for answer in ["d e f", "x e f"] {
+            c.round = Some(Round::new(2, missed.clone(), false, true));
+            c.plan(opts, None);
+            assert_eq!(c.queued.pop_front().unwrap()["plan"], json!([[1, "d e f"]]));
+            let review = c.round.as_mut().unwrap();
+            let bad = type_clip(review, answer);
+            assert_eq!(review.mistakes().len(), usize::from(answer == "x e f"));
+            c.plan(opts, Some(bad));
+            let end = c.queued.pop_front().unwrap();
+            assert_eq!(end["completed"], 1);
+            assert_eq!(end["plan"], json!([]));
+            assert!(!c.active());
+            assert!(!c.can_start_with_enter());
+        }
     }
 }

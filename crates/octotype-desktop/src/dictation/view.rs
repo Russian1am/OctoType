@@ -531,6 +531,7 @@ impl Audio {
             Phase::Sleeping => "Voice unloaded · Your results are saved for this session",
             Phase::Failed => &c.error,
             Phase::Ready if c.preparing => "Choosing words…",
+            Phase::Ready if finished && review => "Review complete",
             Phase::Ready if finished => "Round complete",
             Phase::Ready if !active => {
                 "Ready · Listen, then type each clip. Spaces between clips are optional."
