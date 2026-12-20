@@ -798,11 +798,10 @@ impl TypingArea {
     }
 }
 
-#[test]
+#[gtk::test]
 #[ignore = "requires GTK with a display, run separately under Xvfb"]
 fn render_profiles_and_carets() {
     use crate::{config::Config, palette};
-    gtk::init().unwrap();
     let area: TypingArea = glib::Object::new();
     let win = gtk::Window::builder()
         .child(&area)

@@ -7,11 +7,97 @@ import sys
 import time
 import threading
 from pathlib import Path
+from typing import NamedTuple
 
 if "Store" not in globals():
     from download import Interrupted, Store, PythonInstall, select_store
 import queue
 from concurrent.futures import ThreadPoolExecutor
+
+
+SAMPLE_RATE = 24000
+HOP = 256  # samples per duration frame in both pinned ONNX models
+WORD_GAP = SAMPLE_RATE * 160 // 1000
+
+
+def stretch(pcm, ratio):
+    """WSOLA: change tempo by overlapping phase-matched windows at the original rate."""
+    if ratio == 1 or not len(pcm):
+        return pcm
+    target = max(1, round(len(pcm) / ratio))
+    # 15 ms overlap, searching up to 10 ms either side of the ideal position.
+    hop = min(SAMPLE_RATE * 15 // 1000, len(pcm) // 2, target // 2)
+    if not hop:
+        return np.resize(pcm, target)
+    search = min(hop, SAMPLE_RATE // 100)
+    src = pcm.astype(np.float32)
+    result = np.empty(target, np.float32)
+    result[:2*hop] = src[:2*hop]
+    fade = np.linspace(0, 1, hop, dtype=np.float32)
+    for pos in range(hop, target-hop, hop):
+        length = min(2*hop, target-pos)
+        center = min(round(pos * ratio), len(src)-length)
+        lo = max(0, center-search)
+        hi = min(len(src)-length, center+search)
+        previous = result[pos:pos+hop]
+        # Normalized correlation prevents matching a louder, unrelated syllable.
+        section = src[lo:hi+hop]
+        energy = np.cumsum(np.r_[0., section * section], dtype=np.float64)
+        scores = np.correlate(section, previous) / np.sqrt(1 + energy[hop:] - energy[:-hop])
+        start = lo + int(scores.argmax()) if scores.max() > 0 else center
+        block = src[start:start+length]
+        previous += (block[:hop] - previous) * fade
+        result[pos+hop:pos+length] = block[hop:]
+    return result.astype(np.int16)
+
+
+class Recording(NamedTuple):
+    pcm: object
+    speed: int
+    speaker: int
+    cuts: tuple
+
+    def render(self, speed):
+        # Always begin with the original samples, including on repeated reviews.
+        # Stretch speech only, keeping the silent intervals at a fixed duration.
+        ratio = speed / self.speed
+        silence = np.zeros(WORD_GAP, np.int16)
+        parts = []
+        start = 0
+        for end in (*self.cuts, len(self.pcm)):
+            word = stretch(self.pcm[start:end], ratio)
+            if parts:
+                parts.append(silence)
+            parts.append(word)
+            start = end
+        return np.concatenate(parts)
+
+
+def word_cuts(samples, symbols, durations):
+    """Use the model's alignment, even when it predicts a zero-frame pause."""
+    cuts = []
+    offset = 0
+    for symbol, frames in zip(symbols, durations, strict=True):
+        size = int(frames) * HOP
+        if symbol == ',':
+            # Choose a quiet 3 ms interval near the predicted boundary. Keep
+            # all samples, fading on either side of the split to avoid clicks.
+            center = offset + size // 2
+            radius = SAMPLE_RATE // 100
+            width = SAMPLE_RATE * 3 // 1000
+            lo = max(center-radius, (cuts[-1] if cuts else 0)+width)
+            hi = min(center+radius, len(samples)-width)
+            if lo > hi:
+                raise ValueError('Invalid word alignment')
+            area = samples[lo-width:hi+width]
+            energy = np.cumsum(np.r_[0., area * area], dtype=np.float64)
+            cut = lo + int(np.argmin(energy[2*width:] - energy[:-2*width]))
+            fade = np.linspace(1., 0., width, dtype=np.float32)
+            samples[cut-width:cut] *= fade
+            samples[cut:cut+width] *= fade[::-1]
+            cuts.append(cut)
+        offset += size
+    return tuple(cuts)
 
 
 class Voice:
@@ -31,18 +117,24 @@ class Voice:
         self.say(self.probe, 0, 100)
 
     def say(self, text, voice, speed):
-        phones = self.frontend(text.strip() + '.')
+        # Commas are speech-only markers. Plain spaces can disappear entirely
+        # in the Russian frontend, notably after single-letter prepositions.
+        words = text.split()
+        phones = self.frontend(', '.join(words) + '.')
         inputs = dict(tokens=np.array([phones.ids], np.int64),
                       stress=np.array([phones.stress], np.int64),
                       voice=np.array([voice], np.int64), speed=np.array([speed/100], np.float32),
                       pitch_shift=np.zeros(1, np.float32), pitch_range=np.ones(1, np.float32))
-        samples = self.session.run(['audio'], inputs)[0].ravel()
+        samples, durations = self.session.run(['audio', 'durations'], inputs)
+        samples = samples.ravel()
         if not (500 < len(samples) <= 768000) or not np.isfinite(samples).all():
             raise ValueError('Invalid audio from voice')
         peak = np.max(np.abs(samples))
         if peak < 0.0001:
             raise ValueError('Silent recording')
-        return (samples * min(32767, 32000/peak)).astype(np.int16)
+        cuts = word_cuts(samples, phones.symbols, durations.ravel())
+        pcm = (samples * min(32767, 32000/peak)).astype(np.int16)
+        return Recording(pcm, speed, voice, cuts)
 
 
 class English(Voice):
@@ -94,7 +186,7 @@ class Player:
         self.sdl = s = ct.CDLL('libSDL2-2.0.so.0')
         s.SDL_GetError.restype = ct.c_char_p
         s.SDL_QueueAudio.argtypes = [ct.c_uint32, ct.c_void_p, ct.c_uint32]
-        spec = Spec(24000, 0x8010, 1, 0, 512)
+        spec = Spec(SAMPLE_RATE, 0x8010, 1, 0, 512)
         if s.SDL_InitSubSystem(16) == 0:
             self.dev = s.SDL_OpenAudioDevice(None, 0, ct.byref(spec), None, 0)
         if not self.dev:
@@ -106,14 +198,10 @@ class Player:
         self.clip = None
         self.level = 0.
 
-    def play(self, pcm, ratio):
+    def play(self, recording, speed):
         self.open()
         self.stop()
-        # A reviewed recording keeps its original voice. The rate control
-        # can still change its playback speed without re-running inference.
-        if ratio != 1:
-            pcm = np.interp(np.arange(0, len(pcm), ratio), np.arange(len(pcm)), pcm).astype(np.int16)
-        self.clip = pcm
+        self.clip = recording.render(speed)
         self.pos = 0
         self.sdl.SDL_PauseAudioDevice(self.dev, int(self.paused))
         self.pump()
@@ -220,23 +308,22 @@ class Pipeline:
         self.tick()
 
     def memory(self):
-        return sum(x[0].nbytes for group in (self.ready, self.errors) for x in group.values())
+        return sum(x.pcm.nbytes for group in (self.ready, self.errors) for x in group.values())
 
     def play(self, index, replay=False):
         cached = self.errors if self.review else self.ready
-        pcm, speed, speaker = cached[index]
-        self.player.play(pcm, self.speed / speed if self.review else 1.)
+        clip = cached[index]
+        self.player.play(clip, self.speed if self.review else clip.speed)
         self.current = index
         self.started = True
         self.emit('playing', index=index, round=self.round, replay=replay,
-                  cache=self.memory(), speaker=speaker, rate=speed)
+                  cache=self.memory(), speaker=clip.speaker, rate=clip.speed)
 
     def tick(self):
         if self.future and self.future.done():
             result, self.future = self.future, None
             if self.request == self.serial and any(i == self.index for i,_ in self.plan):
-                pcm = result.result()
-                self.ready[self.index] = (pcm, self.speed, self.speaker)
+                self.ready[self.index] = result.result()
                 self.emit('generated', index=self.index, round=self.round, version=self.version,
                           ms=int((time.monotonic()-self.begin)*1000), cache=self.memory())
         if self.failed or self.suspended or not self.plan:
@@ -274,12 +361,12 @@ def unload(pipe):
         clips = [(True, key, value) for key, value in pipe.errors.items()]
         if not pipe.review and pipe.current is not None:
             clips.append((False, pipe.current, pipe.ready[pipe.current]))
-        entries = [(bad, key, rate, voice, len(pcm))
-                   for bad, key, (pcm, rate, voice) in clips]
+        entries = [(bad, key, clip.speed, clip.speaker, len(clip.pcm), clip.cuts)
+                   for bad, key, clip in clips]
         meta = [pipe.round, pipe.review, pipe.current, pipe.started, entries]
         f.write(json.dumps(meta).encode() + b'\n')
-        for _, _, (pcm, _, _) in clips:
-            f.write(pcm.tobytes())
+        for _, _, clip in clips:
+            f.write(clip.pcm.tobytes())
         f.seek(0)
         # Reuse the embedded worker and manifest, replacing any previous fd.
         args = sys.orig_argv[:sys.orig_argv.index('-c') + 5]
@@ -288,10 +375,10 @@ def unload(pipe):
 
 def restore(pipe, f):
     pipe.round, pipe.review, pipe.current, pipe.started, entries = json.loads(f.readline())
-    for bad, key, rate, voice, samples in entries:
+    for bad, key, rate, voice, samples, cuts in entries:
         data = np.frombuffer(f.read(2*samples), dtype=np.int16, count=samples)
         cache = pipe.errors if bad else pipe.ready
-        cache[key] = (data, rate, voice)
+        cache[key] = Recording(data, rate, voice, tuple(cuts))
 
 
 def serve(root, manifest, language):

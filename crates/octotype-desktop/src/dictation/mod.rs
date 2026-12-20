@@ -68,6 +68,7 @@ struct Channel {
     phase: Phase,
     installed: bool,
     progress: String,
+    rate_mb: f64,
     download_mb: f64,
     python: Option<String>,
     fraction: f64,
@@ -187,14 +188,9 @@ impl Channel {
                         "Waiting for connection" => "Offline · saved · retrying",
                         other => other,
                     };
-                    self.progress = format!(
-                        "{} · {:.0}% · {:.1}/{:.1} MB · {:.1} MB/s",
-                        state,
-                        self.fraction * 100.,
-                        done / 1e6,
-                        total / 1e6,
-                        rate / 1e6
-                    );
+                    self.progress = state.to_owned();
+                    self.download_mb = total / 1e6;
+                    self.rate_mb = rate / 1e6;
                 }
                 "ready" => {
                     self.installed = true;

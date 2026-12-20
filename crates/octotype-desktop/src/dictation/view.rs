@@ -22,11 +22,7 @@ pub(super) struct View {
     pub editor: gtk::DrawingArea,
     wave: gtk::DrawingArea,
     bar: gtk::ProgressBar,
-    transfer: Panel,
-    progress: gtk::ProgressBar,
-    details: gtk::Label,
-    pause: gtk::Button,
-    cancel: gtk::Button,
+    transfer: DownloadPanel,
     scroll: Cell<f64>,
     target: Cell<f64>,
     amplitude: Cell<f64>,
@@ -45,6 +41,112 @@ fn tool(name: &str, tip: &str) -> gtk::Button {
     b.set_focus_on_click(false);
     b
 }
+struct DownloadPanel {
+    panel: Panel,
+    title: gtk::Label,
+    details: gtk::Label,
+    bar: gtk::ProgressBar,
+    pause: gtk::Button,
+    cancel: gtk::Button,
+}
+impl DownloadPanel {
+    fn new() -> Self {
+        let panel = Panel::new(Vertical, 6);
+        panel.add_css_class("transfer");
+        panel.set_size_request(336, 124);
+        panel.set_halign(Align::End);
+        panel.set_valign(Align::End);
+        panel.set_margin_end(12);
+        panel.set_margin_bottom(12);
+        // Keep the natural requisition independent of the status and digits.
+        let title = label("", "tag");
+        let details = label("", "dim");
+        for text in [&title, &details] {
+            text.set_single_line_mode(true);
+            text.set_xalign(0.);
+            text.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            text.set_max_width_chars(1);
+        }
+        let bar = gtk::ProgressBar::new();
+        let pause = tool("Pause", "Pause or resume the transfer");
+        pause.set_width_request(90);
+        let cancel = tool("Cancel", "Discard partial download");
+        let line = row();
+        line.append(&pause);
+        line.append(&cancel);
+        panel.append(&title);
+        panel.append(&details);
+        panel.append(&bar);
+        panel.append(&line);
+        panel.set_visible(false);
+        Self {
+            panel,
+            title,
+            details,
+            bar,
+            pause,
+            cancel,
+        }
+    }
+    fn update(&self, name: &str, c: &Channel) {
+        let paused = c.phase == Phase::Paused;
+        let visible = paused || c.phase == Phase::Downloading;
+        self.panel.set_visible(visible);
+        if !visible {
+            return;
+        }
+        let fraction = c.fraction.clamp(0., 1.);
+        let state = if paused { "Paused" } else { &c.progress };
+        let title = format!("{name} · {state}");
+        set_changed(&self.title, &title);
+        self.title.set_tooltip_text(Some(&title));
+        let mut line = format!(
+            "{:.0}%   ·   {:.1} / {:.1} MB",
+            fraction * 100.,
+            fraction * c.download_mb,
+            c.download_mb
+        );
+        if !paused {
+            line.push_str(&format!("   ·   {:.1} MB/s", c.rate_mb));
+        }
+        set_changed(&self.details, &line);
+        self.bar.set_fraction(fraction);
+        self.pause
+            .set_label(if paused { "Resume" } else { "Pause" });
+    }
+}
+
+#[gtk::test]
+#[ignore = "requires GTK with a display"]
+fn download_size_does_not_depend_on_progress() {
+    let v = DownloadPanel::new();
+    let mut baseline = None;
+    for (phase, state, fraction) in [
+        (Phase::Downloading, "Preparing", 0.),
+        (Phase::Downloading, "Downloading", 0.999),
+        (
+            Phase::Downloading,
+            "Server cannot resume · restarting this file",
+            0.42,
+        ),
+        (Phase::Paused, "", 0.42),
+        (Phase::Downloading, "Installing", 1.),
+    ] {
+        let c = Channel {
+            phase,
+            progress: state.into(),
+            fraction,
+            download_mb: 68.,
+            rate_mb: 123.4,
+            ..Default::default()
+        };
+        v.update("Python 3.14", &c);
+        let w = v.panel.measure(Horizontal, -1).1;
+        let h = v.panel.measure(Vertical, w).1;
+        assert_eq!(*(baseline.get_or_insert((w, h))), (w, h));
+    }
+}
+
 fn slider(parent: &Panel, title: &str, min: f64, value: u16) -> gtk::Scale {
     let b = gtk::MenuButton::builder().label(title).build();
     b.add_css_class("parameter");
@@ -191,24 +293,8 @@ impl View {
         }
         body.append(&hints);
         p.stack.add_named(&page, Some("audio"));
-        let transfer = Panel::new(Vertical, 6);
-        transfer.add_css_class("transfer");
-        transfer.set_halign(Align::End);
-        transfer.set_valign(Align::End);
-        transfer.set_margin_end(12);
-        transfer.set_margin_bottom(12);
-        let details = label("", "dim");
-        let progress = gtk::ProgressBar::new();
-        let pause = tool("Pause", "Pause or resume the transfer");
-        let cancel = tool("Cancel", "Discard partial download");
-        let line = row();
-        line.append(&pause);
-        line.append(&cancel);
-        transfer.append(&details);
-        transfer.append(&progress);
-        transfer.append(&line);
-        transfer.set_visible(false);
-        p.surface.add_overlay(&transfer);
+        let transfer = DownloadPanel::new();
+        p.surface.add_overlay(&transfer.panel);
         Self {
             chooser: Default::default(),
             language,
@@ -230,10 +316,6 @@ impl View {
             wave,
             bar,
             transfer,
-            progress,
-            details,
-            pause,
-            cancel,
             scroll: Cell::default(),
             target: Cell::default(),
             amplitude: Cell::default(),
@@ -348,14 +430,14 @@ impl Audio {
             dialog.show();
             a.view.chooser.replace(Some(dialog));
         });
-        self.click(&v.pause, |a| {
+        self.click(&v.transfer.pause, |a| {
             if a.channel().borrow().phase == Phase::Paused {
                 a.download(None)
             } else {
                 a.channel().borrow_mut().send(json!({"cmd":"pause"}))
             }
         });
-        self.click(&v.cancel, |a| {
+        self.click(&v.transfer.cancel, |a| {
             a.channel().borrow_mut().send(json!({"cmd":"cancel"}))
         });
         self.paint();
@@ -367,6 +449,7 @@ impl Audio {
         }
         c.phase = Phase::Downloading;
         c.progress = "Preparing".into();
+        c.rate_mb = 0.;
         c.send(json!({"cmd":"download","archive":path}));
         drop(c);
         self.refresh();
@@ -378,26 +461,8 @@ impl Audio {
         let phase = c.phase;
         let name = if opts.ru { "Russian" } else { "English" };
         let bootstrap = c.python.is_some();
-        let transfer = matches!(phase, Phase::Paused | Phase::Downloading);
-        v.transfer.set_visible(transfer);
-        if transfer {
-            let paused = phase == Phase::Paused;
-            let saved = format!(
-                "Paused · {:.1}/{:.1} MB",
-                c.fraction * c.download_mb,
-                c.download_mb
-            );
-            v.pause.set_label(if paused { "Resume" } else { "Pause" });
-            v.progress.set_fraction(c.fraction.clamp(0., 1.));
-            set_changed(
-                &v.details,
-                &format!(
-                    "{} · {}",
-                    if bootstrap { "Python 3.14" } else { name },
-                    if paused { saved.as_str() } else { &c.progress }
-                ),
-            );
-        }
+        v.transfer
+            .update(if bootstrap { "Python 3.14" } else { name }, &c);
         if !self.visible.get() {
             return;
         }
