@@ -34,3 +34,9 @@ pacman -S base-devel gtk4 sqlite pkgconf
 ## Установка в меню Ubuntu
 
 Выполните `./install.sh` из рабочей копии. Скрипту нужен Python 3 для экранирования пути в desktop-файле. Он устанавливает программу и словари в `$XDG_DATA_HOME/octotype/app`, SVG в `icons/hicolor/scalable/apps` и ярлык io.github.Russian1am.OctoType.desktop в `applications` относительно того же каталога данных. По умолчанию используется `~/.local/share`. Права администратора для установки приложения не нужны. Повторный запуск обновляет программу. Пользовательские файлы в `octotype/corpus` имеют приоритет.
+
+## Сборка пакета Debian
+
+В Ubuntu или Debian установите зависимости сборки, включая `dpkg-dev` и `binutils`. Запустите `./package-deb.sh` от обычного пользователя. Скрипт пересобирает оба словаря, проверяет отсутствие RPATH и RUNPATH, получает зависимости через `dpkg-shlibdeps` и создаёт пакет для архитектуры системы. Готовый файл и его SHA-256 находятся в `target/debian/` или `$CARGO_TARGET_DIR/debian/`.
+
+При публикации релиза [GitHub Actions](../.github/workflows/deb.yml) собирает пакет на Ubuntu 24.04, запускает распакованное приложение в Xvfb и прикрепляет пакет, контрольную сумму и интерактивный план к релизу. Тег должен совпадать с версией `octotype-desktop` с префиксом `v`.

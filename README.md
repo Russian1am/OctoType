@@ -18,11 +18,12 @@
   <a href="#серия-дней">Серия дней</a> ·
   <a href="#горячие-клавиши">Клавиши</a> ·
   <a href="#частые-вопросы">FAQ</a> ·
+  <a href="docs/ROADMAP.md"><b>Roadmap</b></a> ·
   <a href="#документация">Документация</a>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/release-0.9.5-9965ef" alt="Версия 0.9.5"></a>
+  <a href="https://github.com/Russian1am/OctoType/releases/tag/v0.9.8"><img src="https://img.shields.io/badge/release-0.9.8-9965ef" alt="Версия 0.9.8"></a>
   <a href="docs/BUILD.md"><img src="https://img.shields.io/badge/Linux-X11%20%2F%20Wayland-6250a6?logo=linux&amp;logoColor=white" alt="Linux, X11 и Wayland"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-GTK4-7653bf?logo=rust&amp;logoColor=white" alt="Rust и GTK4"></a>
   <a href="#zero-to-hero"><img src="https://img.shields.io/badge/RU%20%2B%20EN-160%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2-487d91" alt="160 уроков для двух раскладок"></a>
@@ -71,7 +72,21 @@
 
 ## Быстрый старт
 
-Актуальная версия — **0.9.5**. Ветка [`main`](https://github.com/Russian1am/OctoType/tree/main) содержит последние исправления, включая календарь серии. Для запуска нужны Linux с X11 или Wayland, GTK4 и SQLite 3.38 или новее. Для сборки нужен [Rust Stable](https://rustup.rs/).
+### Готовый пакет для Ubuntu и Debian
+
+[**Скачать OctoType 0.9.8 · .deb · x86-64**](https://github.com/Russian1am/OctoType/releases/download/v0.9.8/octotype_0.9.8_amd64.deb) · [Все файлы релиза](https://github.com/Russian1am/OctoType/releases/tag/v0.9.8)
+
+В каталоге со скачанным файлом выполните
+
+```bash
+sudo apt install ./octotype_0.9.8_amd64.deb
+```
+
+Запустите **OctoType** из меню приложений или командой `octotype`. Пакет включает русские и английские словари. Голоса для диктовки можно загрузить отдельно в режиме Audio.
+
+### Сборка из исходников
+
+Для запуска нужны Linux с X11 или Wayland, GTK4 и SQLite 3.38 или новее. Для сборки нужен [Rust Stable](https://rustup.rs/).
 
 На Ubuntu и Debian скрипт `install-deps.sh` установит системные зависимости через apt, подготовит Rust и соберёт словари. Запустите команды от обычного пользователя. Если Git уже установлен, первую команду можно пропустить.
 
@@ -295,7 +310,7 @@ cargo build --release --locked
 | Проверить установку | [Сборка под Linux](docs/BUILD.md) · [Аудиорежим](docs/AUDIO-0.8.md) |
 | Изучить проект | [Архитектура](docs/ARCHITECTURE.md) · [Схема базы](docs/DATABASE.md) · [Условия использования словарей](assets/corpus/LICENSE.md) |
 | Воспроизвести замеры | [Методика](docs/BENCHMARKS.md) · [Предрелизный аудит](docs/AUDIT-PRE-RELEASE.md) |
-| Узнать, что изменилось | [История версий](CHANGELOG.md) · [Планы](docs/ROADMAP.md) |
+| Узнать, что изменилось | [История версий](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) |
 
 <p align="center">
   <a href="https://github.com/Russian1am/OctoType/issues">Сообщить об ошибке</a> ·
