@@ -71,7 +71,8 @@ impl Release {
         Ok(a)
     }
 }
-pub fn check() -> Result<Option<Offer>> {
+pub fn check(cache: &std::path::Path) -> Result<Option<Offer>> {
+    install::recover(cache);
     eprintln!("Update · checking stable releases for {VERSION}");
     lookup(&Http, VERSION, || {
         let arch = architecture(std::env::consts::ARCH)?;
@@ -129,8 +130,14 @@ pub(super) fn lookup(
     Ok(Some(Offer {
         package,
         url: deb.browser_download_url.clone(),
-        name: r.name.unwrap_or_default().chars().take(100).collect(),
-        published: r.published_at.chars().take(10).collect(),
+        name: r
+            .name
+            .unwrap_or_default()
+            .replace('\0', "")
+            .chars()
+            .take(100)
+            .collect(),
+        published: r.published_at.replace('\0', "").chars().take(10).collect(),
         notes: r
             .body
             .unwrap_or_default()

@@ -800,9 +800,11 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     saved?;
     if p.updates.restart.get() {
         use std::os::unix::process::CommandExt;
-        return Err(std::process::Command::new("/usr/lib/octotype/octotype")
-            .exec()
-            .into());
+        return Err(
+            std::process::Command::new(octotype_desktop::updater::INSTALLED)
+                .exec()
+                .into(),
+        );
     }
     Ok(())
 }

@@ -5,7 +5,7 @@ mod install;
 mod signature;
 
 pub use github::{Offer, check};
-pub use install::{Paths, install};
+pub use install::{INSTALLED, Paths, install};
 pub use signature::verify_release;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 

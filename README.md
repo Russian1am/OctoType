@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Russian1am/OctoType/releases/tag/v0.9.8"><img src="https://img.shields.io/badge/release-0.9.8-9965ef" alt="Версия 0.9.8"></a>
+  <a href="https://github.com/Russian1am/OctoType/releases/tag/v0.9.9"><img src="https://img.shields.io/badge/release-0.9.9-9965ef" alt="Версия 0.9.9"></a>
   <a href="docs/BUILD.md"><img src="https://img.shields.io/badge/Linux-X11%20%2F%20Wayland-6250a6?logo=linux&amp;logoColor=white" alt="Linux, X11 и Wayland"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-GTK4-7653bf?logo=rust&amp;logoColor=white" alt="Rust и GTK4"></a>
   <a href="#zero-to-hero"><img src="https://img.shields.io/badge/RU%20%2B%20EN-160%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2-487d91" alt="160 уроков для двух раскладок"></a>
@@ -74,15 +74,21 @@
 
 ### Готовый пакет для Ubuntu и Debian
 
-[**Скачать OctoType 0.9.8 · .deb · x86-64**](https://github.com/Russian1am/OctoType/releases/download/v0.9.8/octotype_0.9.8_amd64.deb) · [Все файлы релиза](https://github.com/Russian1am/OctoType/releases/tag/v0.9.8)
+[**Скачать OctoType 0.9.9 · .deb · x86-64**](https://github.com/Russian1am/OctoType/releases/download/v0.9.9/octotype_0.9.9_amd64.deb) · [Все файлы релиза](https://github.com/Russian1am/OctoType/releases/tag/v0.9.9)
 
 В каталоге со скачанным файлом выполните
 
 ```bash
-sudo apt install ./octotype_0.9.8_amd64.deb
+sudo apt install ./octotype_0.9.9_amd64.deb
 ```
 
 Запустите **OctoType** из меню приложений или командой `octotype`. Пакет включает русские и английские словари. Голоса для диктовки можно загрузить отдельно в режиме Audio.
+
+### Обновления
+
+С версии **0.9.9** OctoType проверяет GitHub Releases в фоне при запуске. Для ручной проверки откройте **F2 → Check for updates**. Когда появится подходящий подписанный пакет, нажмите **Update** справа вверху. Установка начнётся только после вашего подтверждения. Тренировки доступны и без сети.
+
+При переходе с 0.9.8 установите пакет вручную. [Проверка подписи, установка и восстановление](docs/UPDATES.md).
 
 ### Сборка из исходников
 
@@ -109,8 +115,8 @@ cd OctoType
 
 | Система | Зависимости |
 | --- | --- |
-| Fedora | `sudo dnf install git gcc gtk4-devel sqlite-devel pkgconf-pkg-config` |
-| Arch Linux | `sudo pacman -S git base-devel gtk4 sqlite pkgconf` |
+| Fedora | `sudo dnf install git gcc gtk4-devel sqlite-devel libcurl-devel cmake pkgconf-pkg-config` |
+| Arch Linux | `sudo pacman -S git base-devel gtk4 sqlite curl cmake pkgconf` |
 
 Для Fedora и Arch установите также Rust Stable и выполните `./setup.sh`, затем `./run.sh --build`.
 

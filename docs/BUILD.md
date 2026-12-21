@@ -8,11 +8,11 @@
 
 ```bash
 # Debian или Ubuntu
-apt install build-essential libgtk-4-dev libsqlite3-dev pkg-config
+apt install build-essential libgtk-4-dev libsqlite3-dev libcurl4-openssl-dev cmake pkg-config
 # Fedora
-dnf install gcc gtk4-devel sqlite-devel pkgconf-pkg-config
+dnf install gcc gtk4-devel sqlite-devel libcurl-devel cmake pkgconf-pkg-config
 # Arch
-pacman -S base-devel gtk4 sqlite pkgconf
+pacman -S base-devel gtk4 sqlite curl cmake pkgconf
 ```
 
 Понадобятся шрифт с кириллицей, GTK4 и SQLite с поддержкой WAL, UPSERT, VACUUM INTO и unixepoch() (SQLite ≥3.38). Используйте современный дистрибутив с GTK ≥4.0. Сначала вызовите ./setup.sh, затем ./build.sh и ./run.sh. Для первой сборки нужен доступ к crates.io или заполненный кэш Cargo. Для автономной установки заранее выполните cargo fetch --locked с установленным toolchain.
@@ -39,4 +39,4 @@ pacman -S base-devel gtk4 sqlite pkgconf
 
 В Ubuntu или Debian установите зависимости сборки, включая `dpkg-dev` и `binutils`. Запустите `./package-deb.sh` от обычного пользователя. Скрипт пересобирает оба словаря, проверяет отсутствие RPATH и RUNPATH, получает зависимости через `dpkg-shlibdeps` и создаёт пакет для архитектуры системы. Готовый файл и его SHA-256 находятся в `target/debian/` или `$CARGO_TARGET_DIR/debian/`.
 
-При публикации релиза [GitHub Actions](../.github/workflows/deb.yml) собирает пакет на Ubuntu 24.04, запускает распакованное приложение в Xvfb и прикрепляет пакет, контрольную сумму и интерактивный план к релизу. Тег должен совпадать с версией `octotype-desktop` с префиксом `v`.
+Для официальных пакетов используется [сборка с подписью](UPDATES.md#выпуск). Пакет устанавливает зависимости от системных сертификатов и packagekit-tools. Для сборки приложения из исходников необходимы также заголовочные файлы libcurl, CMake и компилятор C для криптографической библиотеки.

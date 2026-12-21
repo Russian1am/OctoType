@@ -26,6 +26,7 @@ pub struct Updates {
     phase: Cell<Phase>,
     offer: RefCell<Option<Arc<Offer>>>,
     job: RefCell<Option<Arc<Transfer>>>,
+    error: RefCell<String>,
     pub restart: Cell<bool>,
 }
 fn text_label() -> gtk::Label {
@@ -46,6 +47,7 @@ impl Updates {
             phase: Default::default(),
             offer: Default::default(),
             job: Default::default(),
+            error: Default::default(),
             restart: Cell::new(false),
         })
     }
@@ -85,7 +87,8 @@ impl Updates {
         if self.change(Phase::Checking) {
             self.offer.take();
             self.sync_button();
-            let task = gtk::gio::spawn_blocking(updater::check);
+            let paths = self.paths.clone();
+            let task = gtk::gio::spawn_blocking(move || updater::check(&paths.cache));
             let weak = Rc::downgrade(self);
             glib::spawn_future_local(async move {
                 let result = task.await.unwrap_or(Err(Error::Network));
@@ -241,6 +244,9 @@ impl Updates {
             d.detail.set_text(&format!("OctoType {VERSION}"))
         }
         d.progress.set_visible(phase == Downloading);
+        if phase == Downloading {
+            d.progress.set_fraction(0.);
+        }
         d.later.set_label(match phase {
             Downloading => "Cancel",
             Current | Checking | Failed if !ready => "Close",
@@ -257,7 +263,12 @@ impl Updates {
             Failed | Cancelled => "Retry",
             _ => "Download & Install",
         });
+        if phase == Failed && !message.is_empty() {
+            self.error.replace(message.to_owned());
+        }
+        let error = self.error.borrow();
         d.status.set_text(match phase {
+            Failed => &error,
             Checking => "Checking for updates...",
             Available => "Update available. PackageKit may ask you to authenticate.",
             Current => "You are using the latest version.",

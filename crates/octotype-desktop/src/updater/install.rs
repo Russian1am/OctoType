@@ -9,7 +9,7 @@ use std::{
     process::{Command, Stdio},
 };
 
-const INSTALLED: &str = "/usr/lib/octotype/octotype";
+pub const INSTALLED: &str = "/usr/lib/octotype/octotype";
 const PKCON: &str = "/usr/bin/pkcon";
 pub struct Paths {
     pub data: PathBuf,
@@ -41,7 +41,7 @@ pub(super) fn supported(arch: &str) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn workspace(cache: &Path) -> Result<(File, tempfile::TempDir)> {
+fn lock_and_clean(cache: &Path) -> Result<(File, PathBuf)> {
     // One locked, private directory per user. Do not follow a substituted
     // directory or a partial file left behind after an interrupted transfer.
     let root = cache.join("updates");
@@ -69,6 +69,19 @@ pub(super) fn workspace(cache: &Path) -> Result<(File, tempfile::TempDir)> {
             fs::remove_dir_all(entry.path())?;
         }
     }
+    Ok((guard, root))
+}
+
+pub(super) fn recover(cache: &Path) {
+    if cache.join("updates").is_dir()
+        && let Err(e) = lock_and_clean(cache)
+    {
+        eprintln!("Update · cache cleanup skipped: {e}");
+    }
+}
+
+pub(super) fn workspace(cache: &Path) -> Result<(File, tempfile::TempDir)> {
+    let (guard, root) = lock_and_clean(cache)?;
     Ok((
         guard,
         tempfile::Builder::new()
@@ -134,6 +147,9 @@ impl Verified<'_> {
 }
 
 pub fn install(offer: &Offer, paths: &Paths, job: &Transfer, emit: impl Fn(Phase)) -> Result<()> {
+    if github::newer(VERSION, offer.version())?.is_none() {
+        return Err(Error::Incompatible);
+    }
     supported(&offer.package.architecture)?;
     stage(offer, paths, job, &Http, &emit, |verified| {
         verified.validate_deb()?;
