@@ -628,16 +628,23 @@ fn legacy_streak_calendar_keeps_known_days_and_rescues_after_expiry() {
     )
     .unwrap();
     let mut state = streak(&db).unwrap();
-    assert!(state.update(51, true, Tick));
-    assert_eq!(state.deadline(51), Some(52));
+    use octotype_core::streak::Flame;
+    let last = 51 * 86400 - 1;
+    assert!(state.migrate(last + 1, |day| (i64::from(day) + 1) * 86400 - 1));
     assert_eq!(state.credited(50), Some(false));
     assert_eq!(state.credited(49), None);
-    assert!(!state.frozen(51));
-    state.update(52, false, Finish);
+    assert_eq!(state.flame(last + 1), Flame::Burning);
+    rhythm::put(&db, 0, "streak.v1", &state).unwrap();
+    let mut state = streak(&db).unwrap();
+    assert!(!state.migrate(last + 86401, |_| unreachable!()));
+    assert_eq!(
+        state.flame(last + 86401),
+        Flame::Frozen { remaining: 43199 }
+    );
+    state.update(52, last + 86401, Finish);
     assert_eq!(state.days, 8);
-    assert_eq!(state.deadline(52), None);
-    assert!(!state.update(52, false, Finish));
-    state.update(54, true, Tick);
+    assert_eq!(state.flame(last + 86402), Flame::Burning);
+    state.update(54, last + 86401 + 129600, Tick);
     assert_eq!(state.days, 0);
     rhythm::put(&db, 0, "streak.v1", &state).unwrap();
     let reloaded = streak(&db).unwrap();

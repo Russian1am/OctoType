@@ -1,5 +1,5 @@
 use super::*;
-use streak::{Credit, Streak};
+use streak::{Credit, Flame, Streak};
 mod calendar;
 struct Badge {
     timer: glib::WeakRef<gtk::Label>,
@@ -14,23 +14,29 @@ pub(super) struct Days {
     badges: RefCell<Vec<Badge>>,
 }
 impl Days {
-    pub fn new(state: Streak) -> Self {
+    pub fn new(mut state: Streak) -> Self {
+        let zone = glib::TimeZone::local();
+        let migrated = state.migrate(now(), |day| {
+            let midnight = (i64::from(day) + 1) * 86400;
+            let (interval, local) = zone.adjust_time(glib::TimeType::Standard, midnight);
+            local - i64::from(zone.offset(interval)) - 1
+        });
         Self {
             state: RefCell::new(state),
             calendar: RefCell::default(),
-            zone: RefCell::new(glib::TimeZone::local()),
-            dirty: Cell::new(false),
+            zone: RefCell::new(zone),
+            dirty: Cell::new(migrated),
             badges: RefCell::default(),
         }
     }
 
-    fn record(&self, day: i32, noon_passed: bool, event: Credit) -> bool {
+    fn record(&self, day: i32, time: i64, event: Credit) -> bool {
         let mut state = self.state.borrow_mut();
         let before = state.days;
-        if state.update(day, noon_passed, event) {
+        if state.update(day, time, event) {
             self.dirty.set(true);
         }
-        before != state.days
+        before != state.days || (event == Credit::Word && state.words == 20)
     }
 
     // The timer refreshes the cached zone and renders badges. Use the actual
@@ -40,23 +46,11 @@ impl Days {
         let zone = self.zone.borrow();
         let interval = zone.find_interval(glib::TimeType::Universal, time);
         let local = time + i64::from(zone.offset(interval));
-        self.record(
-            local.div_euclid(86400) as i32,
-            local.rem_euclid(86400) >= 43200,
-            Credit::Word,
-        )
+        self.record(local.div_euclid(86400) as i32, time, Credit::Word)
     }
 }
 fn local_day(d: &glib::DateTime) -> i32 {
     (d.to_unix() + d.utc_offset().as_seconds()).div_euclid(86400) as i32
-}
-fn remaining(time: &glib::DateTime, deadline: i32) -> i64 {
-    // Construct local noon on the deadline itself so DST changes are counted.
-    let date = time.add_days(deadline - local_day(time)).unwrap();
-    let noon =
-        glib::DateTime::from_local(date.year(), date.month(), date.day_of_month(), 12, 0, 0.)
-            .unwrap();
-    (noon.to_unix() - time.to_unix()).max(0)
 }
 impl Practice {
     pub fn badge(&self) -> Panel {
@@ -114,38 +108,36 @@ impl Practice {
         let time = glib::DateTime::now_local().unwrap();
         self.days.zone.replace(time.timezone());
         let day = local_day(&time);
-        self.days.record(day, time.hour() >= 12, event);
+        self.days.record(day, time.to_unix(), event);
         let state = self.days.state.borrow();
-        let frozen = state.frozen(day);
-        let deadline = state.deadline(day);
-        let text = if let Some(end) = deadline {
-            let left = remaining(&time, end);
-            format!(
-                "{:02}:{:02}:{:02}",
-                left / 3600,
-                left % 3600 / 60,
-                left % 60
-            )
-        } else {
-            String::new()
-        };
-        let hint = if frozen {
-            "Frozen streak · Finish a round or type 20 words before noon".into()
-        } else if state.earned(day) {
-            "Day streak · Today's goal reached".into()
-        } else if deadline.is_some() {
-            format!(
-                "Time until reset · Finish a round or type 20 words ({}/20) · Final 12 hours frozen",
-                state.words
-            )
-        } else {
-            format!(
-                "Day streak · Finish a round or type 20 words in Free Practice ({}/20)",
-                state.words
-            )
+        let flame = state.flame(time.to_unix());
+        let frozen = matches!(flame, Flame::Frozen { .. });
+        let (text, hint) = match flame {
+            Flame::Frozen { remaining } => (
+                format!(
+                    "{:02}:{:02}:{:02}",
+                    remaining / 3600,
+                    remaining / 60 % 60,
+                    remaining % 60
+                ),
+                format!(
+                    "Frozen streak · Finish a round or type 20 words before the timer ends ({}/20)",
+                    state.words
+                ),
+            ),
+            Flame::Burning if state.earned(day) => {
+                (String::new(), "Day streak · Today's goal reached".into())
+            }
+            Flame::Burning | Flame::Inactive => (
+                String::new(),
+                format!(
+                    "Day streak · Finish a round or type 20 words in Free Practice ({}/20)",
+                    state.words
+                ),
+            ),
         };
         if let Some(calendar) = self.days.calendar.borrow().upgrade() {
-            calendar.refresh(&state, day);
+            calendar.refresh(&state, &time);
         }
         self.days.badges.borrow_mut().retain(|badge| {
             let (Some(t), Some(v), Some(fire)) = (
@@ -156,7 +148,7 @@ impl Practice {
                 return false;
             };
             let Some(row) = v.parent() else { return false };
-            t.set_visible(deadline.is_some());
+            t.set_visible(frozen);
             if fire.has_css_class("ice") != frozen {
                 if frozen {
                     fire.add_css_class("ice");
@@ -170,11 +162,7 @@ impl Practice {
             if row.tooltip_text().as_deref() != Some(&hint) {
                 row.set_tooltip_text(Some(&hint));
             }
-            for (class, on) in [
-                ("frozen", frozen),
-                ("pending", deadline.is_some() && !frozen),
-                ("earned", state.earned(day)),
-            ] {
+            for (class, on) in [("frozen", frozen), ("burning", flame == Flame::Burning)] {
                 if on {
                     row.add_css_class(class)
                 } else {

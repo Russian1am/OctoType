@@ -20,9 +20,11 @@ fn month_start(day: i32, offset: i32) -> glib::DateTime {
 }
 
 impl Calendar {
-    pub(super) fn refresh(&self, state: &Streak, today: i32) {
+    pub(super) fn refresh(&self, state: &Streak, time: &glib::DateTime) {
+        let today = local_day(time);
+        let frozen = matches!(state.flame(time.to_unix()), Flame::Frozen { .. });
         let offset = self.offset.get();
-        let key = Some((today, offset, state.earned(today), state.frozen(today)));
+        let key = Some((today, offset, state.earned(today), frozen));
         if self.shown.replace(key) == key {
             return;
         }
@@ -58,9 +60,9 @@ impl Calendar {
                         "Daily goal reached"
                     }
                 }
-                None if day == today && state.frozen(today) => {
+                None if day == today && frozen => {
                     number.add_css_class("onIce");
-                    "Frozen · Reach today's goal before noon"
+                    "Frozen · Reach today's goal before the countdown ends"
                 }
                 None if day == today => "Today's goal pending",
                 None if day > today => {
@@ -149,14 +151,14 @@ impl Practice {
                     calendar.offset.set(offset);
                     calendar.refresh(
                         &p.days.state.borrow(),
-                        local_day(&glib::DateTime::now_local().unwrap()),
+                        &glib::DateTime::now_local().unwrap(),
                     );
                 }
             });
         }
         calendar.refresh(
             &self.days.state.borrow(),
-            local_day(&glib::DateTime::now_local().unwrap()),
+            &glib::DateTime::now_local().unwrap(),
         );
         body.append(&card);
     }

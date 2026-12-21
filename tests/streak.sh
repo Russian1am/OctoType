@@ -8,16 +8,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 export XDG_CONFIG_HOME=$tmp/config XDG_DATA_HOME=$tmp/data XDG_CACHE_HOME=$tmp/cache XDG_STATE_HOME=$tmp/state
 export GTK_A11Y=none GDK_BACKEND=x11
-# Pick a fixed-offset timezone where the current hour is between 04 and 08.
-hour=$(date -u +%H)
-case $((10#$hour / 4)) in
-    0) export TZ=Etc/GMT-5 ;;
-    1) export TZ=Etc/UTC ;;
-    2) export TZ=Etc/GMT+4 ;;
-    3) export TZ=Etc/GMT+8 ;;
-    4) export TZ=Etc/GMT+12 ;;
-    5) export TZ=Etc/GMT-8 ;;
-esac
+export TZ=Etc/UTC
 mkdir -p "$XDG_CONFIG_HOME/octotype"
 echo 'ru=false' >"$XDG_CONFIG_HOME/octotype/config.toml"
 db=$XDG_DATA_HOME/octotype/octotype.db
@@ -47,8 +38,29 @@ sleep .5
 stop
 target=$(sql "SELECT json_extract(CAST(state AS TEXT),'$.target') FROM resume")
 [[ $target =~ ^[0-9\ ]+$ && $(wc -w <<<"$target") == 60 ]]
-sql "INSERT OR REPLACE INTO settings(profile,key,value) VALUES(0,'streak.v1',
-     json_object('last',CAST(strftime('%s','now','localtime') AS INT)/86400-2,'days',5,'practice_day',null,'words',0))"
+seed(){
+    sql "INSERT OR REPLACE INTO settings(profile,key,value) VALUES(0,'streak.v1',
+         json_object('last',(unixepoch()-$1)/86400,'last_at',unixepoch()-$1,
+                     'days',5,'practice_day',null,'words',0))"
+}
+# The timer must appear only while frozen, including when a deadline
+# passes with the app running. Sample the leading digits left of the flame.
+timer_region(){ import -window "$w" -crop 45x26+268+32 -depth 8 gray:- |
+    python3 -c 'import sys; print(sum(c>80 for c in sys.stdin.buffer.read()))'; }
+seed 86395
+launch
+(( $(timer_region) == 0 ))
+sleep 5.5
+(( $(timer_region) > 20 ))
+stop
+seed 129595
+launch
+(( $(timer_region) > 20 ))
+sleep 5.5
+(( $(timer_region) == 0 ))
+stop
+[[ $(progress) == 0/0 ]]
+seed 100800
 launch
 # Countdown changes even while the statistics drawer is open.
 timer(){ import -window "$w" -crop 90x33+260+28 -depth 8 gray:-; }
