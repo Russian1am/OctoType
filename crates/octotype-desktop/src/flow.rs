@@ -362,6 +362,7 @@ impl Practice {
                 );
             }
             Drawer::Statistics => {
+                self.streak_calendar(&body);
                 let saved = self.worker.borrow().as_ref().unwrap().barrier();
                 statistics::show(&body, self.rules.get().ru, saved);
             }

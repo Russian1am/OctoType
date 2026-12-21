@@ -199,7 +199,7 @@ impl Practice {
                     }
                     p.controls.set_sensitive(true);
                     if reset {
-                        p.days.state.set(Default::default());
+                        p.days.state.replace(Default::default());
                         p.days.dirty.set(false);
                         p.update_days(streak::Credit::Tick);
                         p.courses.replace(Default::default());

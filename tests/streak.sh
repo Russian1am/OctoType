@@ -50,6 +50,26 @@ target=$(sql "SELECT json_extract(CAST(state AS TEXT),'$.target') FROM resume")
 sql "INSERT OR REPLACE INTO settings(profile,key,value) VALUES(0,'streak.v1',
      json_object('last',CAST(strftime('%s','now','localtime') AS INT)/86400-2,'days',5,'practice_day',null,'words',0))"
 launch
+# Countdown changes even while the statistics drawer is open.
+timer(){ import -window "$w" -crop 90x33+260+28 -depth 8 gray:-; }
+month(){ import -window "$w" -crop 540x245+300+391 -depth 8 gray:-; }
+xdotool key F3
+sleep .55
+timer > "$tmp/first"
+month > "$tmp/current"
+sleep 1.6
+timer > "$tmp/second"
+! cmp -s "$tmp/first" "$tmp/second" || exit 1
+xdotool mousemove --window "$w" 100 409 click 1
+sleep .4
+month > "$tmp/prior"
+! cmp -s "$tmp/current" "$tmp/prior" || exit 1
+xdotool mousemove --window "$w" 1027 410 click 1
+sleep .4
+month > "$tmp/returned"
+cmp "$tmp/current" "$tmp/returned"
+xdotool key Escape
+sleep .4
 xdotool type --delay 22 "$(cut -d' ' -f1-19 <<<"$target") "
 stop
 [[ $(progress) == 5/19 ]]
@@ -58,4 +78,5 @@ xdotool type --delay 22 "$(cut -d' ' -f20 <<<"$target")"
 sleep .45
 stop
 [[ $(progress) == 6/20 ]]
-echo 'Digits, 19-word checkpoint and frozen streak recovery passed'
+[[ $(sql "SELECT count(*) FROM settings, json_each(settings.value,'$.calendar') AS d WHERE settings.key='streak.v1' AND d.value=1") == 1 ]]
+echo 'Digits, calendar navigation, countdown and frozen streak recovery passed'

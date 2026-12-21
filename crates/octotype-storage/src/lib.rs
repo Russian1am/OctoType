@@ -616,3 +616,33 @@ pub fn copy_legacy(source: &Path, target: &Path) -> Result<()> {
     let db = Connection::open_with_flags(source, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
     backup(&db, target)
 }
+
+#[test]
+fn legacy_streak_calendar_keeps_known_days_and_rescues_after_expiry() {
+    use octotype_core::streak::Credit::*;
+    let db = Connection::open_in_memory().unwrap();
+    db.execute_batch(include_str!("schema.sql")).unwrap();
+    db.execute(
+        "INSERT INTO settings VALUES(0,'streak.v1',?1)",
+        [r#"{"last":50,"days":7,"practice_day":null,"words":0}"#],
+    )
+    .unwrap();
+    let mut state = streak(&db).unwrap();
+    assert!(state.update(51, true, Tick));
+    assert_eq!(state.deadline(51), Some(52));
+    assert_eq!(state.credited(50), Some(false));
+    assert_eq!(state.credited(49), None);
+    assert!(!state.frozen(51));
+    state.update(52, false, Finish);
+    assert_eq!(state.days, 8);
+    assert_eq!(state.deadline(52), None);
+    assert!(!state.update(52, false, Finish));
+    state.update(54, true, Tick);
+    assert_eq!(state.days, 0);
+    rhythm::put(&db, 0, "streak.v1", &state).unwrap();
+    let reloaded = streak(&db).unwrap();
+    assert_eq!(reloaded.credited(50), Some(false));
+    assert_eq!(reloaded.credited(51), None);
+    assert_eq!(reloaded.credited(52), Some(true));
+    assert_eq!(reloaded.credited(54), None);
+}

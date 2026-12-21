@@ -1,15 +1,19 @@
-//! Two short bursts behind the result. The frame clock stops after the last piece.
+//! Three short bursts behind the result. The frame clock stops after the last piece.
 use super::*;
 
 pub(super) fn confetti() -> gtk::DrawingArea {
     let area = gtk::DrawingArea::new();
     area.set_can_target(false);
-    if !area.settings().is_gtk_enable_animations() {
-        return area;
-    }
-    let start = Instant::now();
+    let animated = area.settings().is_gtk_enable_animations();
+    let start = Rc::new(OnceCell::<Instant>::new());
+    let clock = start.clone();
     area.set_draw_func(move |_, cr, w, h| {
-        let elapsed = start.elapsed().as_secs_f64();
+        // A slow page switch must not consume the effect before the first frame.
+        let elapsed = if animated {
+            clock.get_or_init(Instant::now).elapsed().as_secs_f64()
+        } else {
+            1.15
+        };
         let colors = [
             (0.65, 0.42, 1.),
             (1., 0.66, 0.16),
@@ -17,8 +21,8 @@ pub(super) fn confetti() -> gtk::DrawingArea {
             (0.99, 0.38, 0.57),
             (0.32, 0.67, 1.),
         ];
-        for i in 0..172 {
-            let t = elapsed - 0.18 - (i % 13) as f64 * 0.016 - (i / 86) as f64 * 0.38;
+        for i in 0..258 {
+            let t = elapsed - 0.28 - (i % 13) as f64 * 0.016 - (i / 86) as f64 * 0.7;
             if !(0.0..2.9).contains(&t) {
                 continue;
             }
@@ -40,13 +44,15 @@ pub(super) fn confetti() -> gtk::DrawingArea {
             let _ = cr.restore();
         }
     });
-    area.add_tick_callback(move |w, _| {
-        w.queue_draw();
-        if start.elapsed().as_secs_f64() > 3.8 {
-            glib::ControlFlow::Break
-        } else {
-            glib::ControlFlow::Continue
-        }
-    });
+    if animated {
+        area.add_tick_callback(move |w, _| {
+            w.queue_draw();
+            if start.get().is_some_and(|t| t.elapsed().as_secs_f64() > 4.9) {
+                glib::ControlFlow::Break
+            } else {
+                glib::ControlFlow::Continue
+            }
+        });
+    }
     area
 }

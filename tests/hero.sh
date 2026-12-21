@@ -20,6 +20,7 @@ open_course(){
     xdotool windowfocus --sync "$win"
     complete_onboarding
     sleep .5
+    import -window "$win" -crop 1000x440+55+265 -depth 8 gray:- > "$tmp/initial"
     xdotool mousemove --window "$win" 740 110 click 1
     sleep .52
 }
@@ -32,6 +33,13 @@ stop_app(){
 enter(){ xdotool key Return; sleep .38; }
 state(){ sqlite3 "$db" "SELECT json_extract(value,'$1') FROM settings WHERE profile=0 AND key='hero.v1'"; }
 open_course
+# Compare the actual field after the page transition to its initial position.
+xdotool key Escape
+sleep .65
+import -window "$win" -crop 1000x440+55+265 -depth 8 gray:- > "$tmp/returned"
+cmp "$tmp/initial" "$tmp/returned"
+xdotool mousemove --window "$win" 740 110 click 1
+sleep .52
 enter
 enter
 enter # Confirm opening the selected lesson.
@@ -41,6 +49,8 @@ sleep .45
 stop_app
 [[ $(sqlite3 "$db" "SELECT coalesce(max(json_extract(value,'$.days')),0) FROM settings WHERE key='streak.v1'") == 0 ]]
 [[ $(state '$.attempts.en-01-01.next') == en-01-01-02 ]]
+# Turning off smooth caret movement should not suppress the celebration.
+printf 'ru=false\nsmooth=false\n' > "$tmp/config/octotype/config.toml"
 open_course
 enter
 for i in {1..6}; do
@@ -49,7 +59,10 @@ for i in {1..6}; do
     if (( i < 6 )); then enter; fi
 done
 xdotool mousemove --window "$win" 120 275 click 1
-sleep .5
+sleep .85
+# Teal particles are distinct from the purple text, cards and buttons.
+import -window "$win" -crop 1040x635+42+98 -depth 8 rgb:- |
+    python3 -c 'import sys; p=sys.stdin.buffer.read(); assert sum(r<75 and g>165 and b>150 for r,g,b in zip(p[0::3],p[1::3],p[2::3]))>40'
 stop_app
 [[ $(sqlite3 "$db" "SELECT coalesce(max(json_extract(value,'$.days')),0) FROM settings WHERE key='streak.v1'") == 1 ]]
 [[ $(state '$.passed[0]') == en-01-01 ]]

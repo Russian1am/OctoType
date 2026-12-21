@@ -334,6 +334,7 @@ mod imp {
     use super::*;
     #[derive(Default)]
     pub struct Area {
+        pub surface: glib::WeakRef<gtk::Overlay>,
         pub deck: glib::WeakRef<gtk::Box>,
         pub session: RefCell<Option<Session>>,
         pub(super) cache: RefCell<Option<Geometry>>,
@@ -414,12 +415,14 @@ mod imp {
             };
             let h = (obj.height() as f32 - reserve).max(0.);
             let total = g.layout.pixel_size().1 as f32;
-            let center = obj
-                .root()
-                .and_downcast::<gtk::Window>()
-                .and_then(|win| {
-                    obj.compute_point(&win, &Point::new(0., 0.))
-                        .map(|p| win.height() as f32 / 2. - p.y())
+            // The stack slides the whole practice page. Window coordinates
+            // during that transition would leave a displaced cached snapshot.
+            let center = self
+                .surface
+                .upgrade()
+                .and_then(|surface| {
+                    obj.compute_point(&surface, &Point::new(0., 0.))
+                        .map(|p| surface.height() as f32 / 2. - p.y())
                 })
                 .unwrap_or(h / 2.);
             let step = cur.height() + g.layout.spacing() as f32 / pango::SCALE as f32;

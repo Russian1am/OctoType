@@ -437,7 +437,7 @@ impl Hero {
                 p.update_days(streak::Credit::Finish);
                 p.flush_days();
             }
-            if success && p.config.borrow().smooth {
+            if success {
                 overlay.set_child(Some(&celebrate::confetti()));
             }
         }

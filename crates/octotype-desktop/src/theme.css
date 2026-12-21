@@ -116,3 +116,12 @@ button.courseCard:hover,button.courseCard:focus-visible {background:@selection@;
 .dayBadge.frozen {color:#58b7f4;}
 .dayValue {font:bold 18px Sans;}
 .dayTime {font:bold 14px monospace;margin-right:5px;}
+.dayBadge.pending {color:@accent@;}
+.monthName {font-size:16px;font-weight:bold;}
+.dateCell {border:1px solid transparent;border-radius:8px;min-height:30px;background:@inset@;}
+.dateCell.goalMet {background:@accent@;color:@on_accent@;font-weight:bold;}
+.dateCell.today {border-color:@foreground@;box-shadow:inset 0 0 0 1px @foreground@;}
+.dateCell.future {color:@muted@;background:transparent;}
+.dateCell.rescued {background:#84d5ff;color:#122d48;}
+.dateCell.onIce {background:#155181;color:#f0fbff;}
+.savedKey {color:#58b7f4;}

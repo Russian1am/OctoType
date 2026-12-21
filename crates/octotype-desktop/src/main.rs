@@ -382,6 +382,7 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     body.set_margin_bottom(16);
     let surface = gtk::Overlay::new();
     surface.set_child(Some(&body));
+    area.imp().surface.set(Some(&surface));
     let stack = gtk::Stack::new();
     stack.set_hhomogeneous(false);
     stack.set_vhomogeneous(false);
