@@ -99,6 +99,14 @@ pub fn settings(p: &Rc<Practice>, body: &Panel) {
             b.emit_clicked()
         }
     });
+    let updates = section(
+        body,
+        &format!("OctoType {}", octotype_desktop::updater::VERSION),
+    );
+    let manual = button("Check for updates");
+    let ui = p.updates.clone();
+    manual.connect_clicked(move |_| ui.check(true));
+    updates.append(&manual);
     let data = section(body, "Data & Statistics");
     crate::reset::controls(&data, p);
     let weak = Rc::downgrade(p);

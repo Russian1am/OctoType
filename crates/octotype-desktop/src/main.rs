@@ -54,6 +54,7 @@ fn latin_and_cyrillic() {
     );
 }
 struct Practice {
+    updates: Rc<octotype_desktop::update_ui::Updates>,
     days: days::Days,
     hero: std::cell::OnceCell<Rc<hero::Hero>>,
     courses: RefCell<[course::Progress; 2]>,
@@ -499,6 +500,13 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
         keyboard_reveal.clone().upcast(),
     ];
     let p = Rc::new(Practice {
+        updates: octotype_desktop::update_ui::Updates::new(
+            &win,
+            octotype_desktop::updater::Paths {
+                data: dir("DATA"),
+                cache: dir("CACHE"),
+            },
+        ),
         days,
         hero: Default::default(),
         courses: RefCell::new(courses),
@@ -760,6 +768,10 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     if !mandatory && resumed && p.complete() {
         p.next();
     }
+    if !bench {
+        let updates = p.updates.clone();
+        glib::idle_add_local_once(move || updates.check(false));
+    }
     main.run();
     watch.remove();
     if let Some(a) = p.audio.get() {
@@ -786,6 +798,12 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
     win.destroy();
     gtk::style_context_remove_provider_for_display(&gdk::Display::default().unwrap(), &p.provider);
     saved?;
+    if p.updates.restart.get() {
+        use std::os::unix::process::CommandExt;
+        return Err(std::process::Command::new("/usr/lib/octotype/octotype")
+            .exec()
+            .into());
+    }
     Ok(())
 }
 fn main() -> Result<()> {

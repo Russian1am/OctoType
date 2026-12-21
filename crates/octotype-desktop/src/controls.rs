@@ -81,7 +81,10 @@ impl Practice {
         while let Some(child) = self.controls.first_child() {
             self.controls.remove(&child);
         }
-        self.controls.append(&head);
+        let header = gtk::CenterBox::new();
+        header.set_center_widget(Some(&head));
+        header.set_end_widget(Some(&self.updates.button()));
+        self.controls.append(&header);
         self.controls.append(&deck);
         if matches!(
             self.mode(),

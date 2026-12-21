@@ -41,8 +41,8 @@ Priority: optional
 Maintainer: OctoType <Russian1am@users.noreply.github.com>
 Homepage: https://github.com/Russian1am/OctoType
 Installed-Size: $(du -sk "$pkg/usr" | cut -f1)
-Depends: ${deps#shlibs:Depends=}, libsqlite3-0 (>= 3.38), fonts-dejavu-core
-Recommends: python3, libsdl2-2.0-0, ca-certificates
+Depends: ${deps#shlibs:Depends=}, libsqlite3-0 (>= 3.38), fonts-dejavu-core, ca-certificates, packagekit-tools
+Recommends: python3, libsdl2-2.0-0
 Description: Touch typing trainer for Russian and English
  Practice typing with lessons, races, adaptive exercises and local statistics.
  Optional audio dictation downloads voices on first use.

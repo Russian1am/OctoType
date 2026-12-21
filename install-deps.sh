@@ -7,7 +7,7 @@ case " $ID ${ID_LIKE:-} " in
     *" ubuntu "*|*" debian "*) ;;
     *) echo "This installer supports Debian and Ubuntu." >&2; exit 1 ;;
 esac
-packages=(build-essential pkg-config libgtk-4-dev libsqlite3-dev sqlite3 ca-certificates curl git python3 libsdl2-2.0-0 fonts-dejavu-core)
+packages=(build-essential pkg-config libgtk-4-dev libsqlite3-dev libcurl4-openssl-dev cmake sqlite3 ca-certificates curl git python3 libsdl2-2.0-0 fonts-dejavu-core)
 case ${1:-} in
     --rust-only) ;;
     --tests) packages+=(xvfb xauth xdotool x11-xkb-utils x11-utils imagemagick) ;;

@@ -1,0 +1,49 @@
+name: Signed Debian release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  package:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check release tag and build package
+        run: |
+          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' crates/octotype-desktop/Cargo.toml)
+          test "$GITHUB_REF_NAME" = "v$version"
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libsqlite3-dev libcurl4-openssl-dev cmake dpkg-dev xvfb xauth
+          rustup toolchain install stable --profile minimal
+          ./package-deb.sh
+          cargo build --locked --release -p octotype-desktop --example verify_release
+      - name: Check installed dependencies and first draw in a temporary profile
+        run: |
+          file=target/debian/octotype_${GITHUB_REF_NAME#v}_amd64.deb
+          sudo apt-get install -y "./$file"
+          test "$(dpkg-query -W -f='${Version}' octotype)" = "${GITHUB_REF_NAME#v}"
+          test -x /usr/bin/pkcon
+          cd "$RUNNER_TEMP"
+          HOME=$(mktemp -d) GTK_A11Y=none GSK_RENDERER=cairo xvfb-run -a /usr/bin/octotype --benchmark
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Sign release manifest with GitHub OIDC and verify with the desktop updater
+        run: |
+          cd target/debian
+          version=${GITHUB_REF_NAME#v}
+          file=octotype_${version}_amd64.deb
+          sha256sum -c "$file.sha256"
+          jq -n --arg version "$version" --arg filename "$file" \
+            --arg sha256 "$(cut -d' ' -f1 "$file.sha256")" --argjson size "$(stat -c %s "$file")" \
+            '{version:$version,filename:$filename,architecture:"amd64",size:$size,sha256:$sha256}' > "$file.json"
+          cosign sign-blob --yes --bundle "$file.sigstore.json" "$file.json"
+          ../release/examples/verify_release "$file.json" "$file.sigstore.json" "$file"
+      - name: Attach verified files to the release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" target/debian/*.deb target/debian/*.sha256 target/debian/*.json docs/roadmap.html

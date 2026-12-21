@@ -1,4 +1,3 @@
-BEGIN;
 CREATE TABLE IF NOT EXISTS profiles(id INTEGER PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS sessions(
  id INTEGER PRIMARY KEY, profile INTEGER REFERENCES profiles, mode INTEGER NOT NULL, started INTEGER,
@@ -19,4 +18,3 @@ CREATE TABLE IF NOT EXISTS daily_statistics(
  transfer REAL,transfer_n INTEGER,PRIMARY KEY(profile,day));
 CREATE VIEW IF NOT EXISTS benchmark_results AS SELECT * FROM sessions WHERE mode=11 AND done=1;
 PRAGMA user_version=1;
-COMMIT;

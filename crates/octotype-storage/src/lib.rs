@@ -1,3 +1,5 @@
+mod migration;
+pub use migration::snapshot;
 mod rhythm;
 pub use rhythm::{CalibrationWrite, coach, draft};
 mod diagnostics;
@@ -21,26 +23,11 @@ use std::{
     thread,
 };
 pub fn open(path: &Path, full: bool) -> Result<Connection> {
-    let db = Connection::open(path)?;
+    let mut db = Connection::open(path)?;
     db.busy_timeout(std::time::Duration::from_secs(3))?;
     db.execute_batch("PRAGMA journal_mode=WAL;PRAGMA foreign_keys=ON;PRAGMA cache_size=-2048;PRAGMA wal_autocheckpoint=500;")?;
     db.pragma_update(None, "synchronous", if full { "FULL" } else { "NORMAL" })?;
-    let version = db.pragma_query_value(None, "user_version", |r| r.get::<_, i32>(0))?;
-    match version {
-        0 => {
-            db.execute_batch(include_str!("schema.sql"))?;
-            db.execute_batch(include_str!("resume.sql"))?
-        }
-        1 => db.execute_batch(include_str!("resume.sql"))?,
-        2..=4 => (),
-        _ => return Err(rusqlite::Error::InvalidQuery),
-    }
-    if version < 3 {
-        db.execute_batch(include_str!("runs.sql"))?;
-    }
-    if version < 4 {
-        db.execute_batch(include_str!("diagnostics.sql"))?;
-    }
+    migration::migrate(&mut db, path)?;
     Ok(db)
 }
 pub fn load(db: &Connection, p: u8) -> Result<Model> {
