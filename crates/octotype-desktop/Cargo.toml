@@ -1,6 +1,6 @@
 [package]
 name="octotype-desktop"
-version="0.9.9"
+version="1.0.0"
 repository="https://github.com/Russian1am/OctoType"
 edition="2024"
 

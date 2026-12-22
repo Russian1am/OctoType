@@ -4,22 +4,19 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OctoType — Development Roadmap</title>
 <style>
-:root{color-scheme:dark;--bg:#100d19;--card:#1b1528;--line:#3a2b50;--text:#f2ecfc;--muted:#b4a8c9;--purple:#b99aff;--green:#80e7b5;--yellow:#f6cb80;--gray:#b3b0bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#25163d 0%,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh}.wrap{max-width:900px;margin:auto;padding:54px 24px}a{color:var(--purple)}header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}.eyebrow{font-size:11px;font-weight:750;letter-spacing:3px;color:var(--purple)}h1{font-size:clamp(42px,8vw,68px);letter-spacing:-.06em;line-height:1.04;margin:12px 0;background:linear-gradient(110deg,#fff,#b99aff);background-clip:text;color:transparent}p{margin:8px 0;color:var(--muted)}button,select,input{font:inherit}button,select,input[type=password]{border:1px solid #57416f;border-radius:10px;background:#251b36;color:var(--text);padding:10px 13px}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){background:#39264e}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:2px solid #c8a9ff;outline-offset:3px}.primary{background:#a780f2;color:#150d24;border-color:#a780f2}.primary:hover:not(:disabled){background:#c1a4ff}.summary{margin:28px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.summary-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.percent{font-size:33px;font-weight:750;color:var(--purple);line-height:1}.track{height:9px;border-radius:20px;background:#362746;overflow:hidden;margin:16px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#7954d9,#c8a9ff);border-radius:20px;transition:width .25s}.counts{display:flex;gap:12px 22px;flex-wrap:wrap;color:var(--muted);font-size:13px}.counts b{color:var(--text)}.timeline{list-style:none;padding:0;margin:0;position:relative}.timeline:before{content:'';position:absolute;left:23px;top:24px;bottom:65px;width:2px;background:linear-gradient(#a879ff,#49316c)}li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;margin-bottom:15px;--status:var(--purple)}li[data-status=in-progress]{--status:var(--yellow)}li[data-status=completed]{--status:var(--green)}li[data-status=cancelled]{--status:var(--gray)}.num{z-index:1;width:48px;height:48px;display:grid;place-items:center;background:#25183b;border:1px solid var(--status);border-radius:14px;color:var(--status);font-weight:750;font-size:15px}.card{background:linear-gradient(120deg,#21182f,#171321);border:1px solid var(--line);border-radius:15px;padding:19px 21px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:21px;margin:0;letter-spacing:-.4px}.badge{display:inline-flex;align-items:center;gap:7px;color:var(--status);border:1px solid currentColor;border-radius:30px;padding:4px 11px;font-size:11px;font-weight:750;letter-spacing:.5px;text-transform:uppercase}.badge:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.detail{font-size:13px;color:var(--muted);margin-top:5px}.editor-select{min-width:145px;color:var(--status)}.panel{background:#21182f;border:1px solid #674894;border-radius:15px;padding:18px;margin-bottom:22px}.panel h2{font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.panel label{display:block;color:var(--muted);font-size:13px;margin:14px 0 5px}.panel input{width:100%;max-width:420px}.note{font-size:13px;overflow-wrap:anywhere}.error{color:#ffa9ba}.success{color:var(--green)}footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:26px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:500px){.wrap{padding:30px 14px}li{gap:10px;grid-template-columns:36px minmax(0,1fr)}.num{width:36px;height:36px;border-radius:11px}.timeline:before{left:17px}.card{padding:15px}h2{font-size:18px}.summary{padding:16px}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+:root{color-scheme:dark;--bg:#100d19;--card:#1b1528;--line:#3a2b50;--text:#f2ecfc;--muted:#b4a8c9;--purple:#b99aff;--green:#80e7b5;--yellow:#f6cb80;--gray:#b3b0bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#25163d 0%,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif;min-height:100vh}.wrap{max-width:900px;margin:auto;padding:54px 24px}a{color:var(--purple)}header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}.eyebrow{font-size:11px;font-weight:750;letter-spacing:3px;color:var(--purple)}h1{font-size:clamp(42px,8vw,68px);letter-spacing:-.06em;line-height:1.04;margin:12px 0;background:linear-gradient(110deg,#fff,#b99aff);background-clip:text;color:transparent}p{margin:8px 0;color:var(--muted)}:focus-visible{outline:2px solid #c8a9ff;outline-offset:3px}.summary{margin:28px 0 30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.summary-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.percent{font-size:33px;font-weight:750;color:var(--purple);line-height:1}.track{height:9px;border-radius:20px;background:#362746;overflow:hidden;margin:16px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#7954d9,#c8a9ff);border-radius:20px;transition:width .25s}.counts{display:flex;gap:12px 22px;flex-wrap:wrap;color:var(--muted);font-size:13px}.counts b{color:var(--text)}.timeline{list-style:none;padding:0;margin:0;position:relative}.timeline:before{content:'';position:absolute;left:23px;top:24px;bottom:65px;width:2px;background:linear-gradient(#a879ff,#49316c)}li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;margin-bottom:15px;--status:var(--purple)}li[data-status=in-progress]{--status:var(--yellow)}li[data-status=completed]{--status:var(--green)}li[data-status=cancelled]{--status:var(--gray)}.num{z-index:1;width:48px;height:48px;display:grid;place-items:center;background:#25183b;border:1px solid var(--status);border-radius:14px;color:var(--status);font-weight:750;font-size:15px}.card{background:linear-gradient(120deg,#21182f,#171321);border:1px solid var(--line);border-radius:15px;padding:19px 21px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h2{font-size:21px;margin:0;letter-spacing:-.4px}.badge{display:inline-flex;align-items:center;gap:7px;color:var(--status);border:1px solid currentColor;border-radius:30px;padding:4px 11px;font-size:11px;font-weight:750;letter-spacing:.5px;text-transform:uppercase}.badge:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.detail{font-size:13px;color:var(--muted);margin-top:5px}footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:26px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:500px){.wrap{padding:30px 14px}li{gap:10px;grid-template-columns:36px minmax(0,1fr)}.num{width:36px;height:36px;border-radius:11px}.timeline:before{left:17px}.card{padding:15px}h2{font-size:18px}.summary{padding:16px}}@media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
 <body><main class="wrap">
-<header><div><div class="eyebrow">OCTOTYPE / DEVELOPMENT</div><h1>Roadmap</h1><p>Six milestones. One better typing experience.</p></div><button id="edit" type="button">Edit statuses</button></header>
+<header><div><div class="eyebrow">OCTOTYPE / DEVELOPMENT</div><h1>Roadmap</h1><p>Six milestones. One better typing experience.</p></div></header>
 <section class="summary" aria-label="Roadmap progress"><div class="summary-top"><strong>Overall progress</strong><span class="percent" id="percent">0%</span></div><div class="track" id="progress" role="progressbar" aria-label="Completed milestones" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="counts" id="counts"></div></section>
-<section class="panel" id="panel" hidden><h2>Manual status editor</h2><p class="note">Changes are a local draft until you publish. Only a token with repository write access can update the public roadmap.</p><div class="actions"><button id="download" type="button">Download JSON</button><button id="discard" type="button">Discard draft</button><button id="close" type="button">Close editor</button></div><details id="publishDetails"><summary style="cursor:pointer;margin-top:16px;color:var(--purple)">Publish directly to GitHub</summary><label for="token">Fine-grained GitHub token (OctoType · Contents: Read and write)</label><input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><p class="note">The token is sent only to api.github.com, never saved to browser storage. You can also download the JSON and commit it manually.</p><button class="primary" id="publish" type="button">Publish statuses</button></details><p id="message" class="note" role="status" aria-live="polite"></p></section>
 <ol class="timeline" id="timeline"></ol>
 <footer><span id="sync" role="status">Loading published statuses…</span><a href="https://github.com/Russian1am/OctoType">OctoType on GitHub ↗</a></footer>
-<noscript><p>JavaScript is required to load and edit roadmap statuses.</p></noscript></main>
+<noscript><p>JavaScript is required to display roadmap statuses.</p></noscript></main>
 <script>
 'use strict';
 const REPO='Russian1am/OctoType', BRANCH='main', PATH='docs/roadmap.json';
 const RAW=`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${PATH}`;
-const API=`https://api.github.com/repos/${REPO}/contents/${PATH}`;
-const KEY='octotype-roadmap-draft-v1';
 const tasks=[
  ['code','Code Practice','Dedicated code typing mode','C++ · Java · Python'],
  ['statistics','Statistics','Improved training statistics','Progress · Accuracy · Performance'],
@@ -44,32 +41,62 @@ const snapshot={
   }
 };
 function validate(d){if(!d||d.version!==1||!d.statuses||!tasks.every(t=>Object.hasOwn(labels,d.statuses[t[0]])))throw Error('Invalid roadmap JSON');return {version:1,updatedAt:typeof d.updatedAt==='string'&&Number.isFinite(Date.parse(d.updatedAt))?d.updatedAt:null,statuses:Object.fromEntries(tasks.map(t=>[t[0],d.statuses[t[0]]]))};}
-const same=(a,b)=>tasks.every(t=>a.statuses[t[0]]===b.statuses[t[0]]);
-let published=validate(snapshot),draft=null,base=null,editing=false,busy=false,refreshing=false,confirmed=false,source='defaults';
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved){draft=validate(saved.draft);base=validate(saved.base);}}catch{}
-function save(){try{if(draft)localStorage.setItem(KEY,JSON.stringify({draft,base}));else localStorage.removeItem(KEY);return true;}catch{return false;}}
-function message(text,kind=''){ $('message').textContent=text;$('message').className='note '+kind; }
-for(const [i,t] of tasks.entries()){
- const li=document.createElement('li');li.id='task-'+t[0];li.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}</span><article class="card"><div class="top"><h2>${t[1]}</h2><span class="badge"></span><select class="editor-select" aria-label="Status for ${t[1]}" hidden></select></div><p>${t[2]}</p><div class="detail">${t[3]}</div></article>`;
- const select=li.querySelector('select');for(const [value,label] of Object.entries(labels)){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);}
- select.addEventListener('change',()=>{if(!editing||busy)return;draft.statuses[t[0]]=select.value;draft.updatedAt=new Date().toISOString();const ok=save();render();message(ok?'Draft saved on this device. Publish to update the public roadmap.':'Draft is in memory only. Browser storage is unavailable.');});$('timeline').append(li);
+let published = validate(snapshot);
+let refreshing = false;
+let synced = false;
+
+for (const [i, task] of tasks.entries()) {
+  const li = document.createElement('li');
+  li.id = 'task-' + task[0];
+  li.innerHTML = `<span class="num">${String(i+1).padStart(2,'0')}</span>
+    <article class="card"><div class="top"><h2>${task[1]}</h2><span class="badge"></span></div>
+    <p>${task[2]}</p><div class="detail">${task[3]}</div></article>`;
+  $('timeline').append(li);
 }
-function render(){const data=editing&&draft?draft:published;const counts=Object.fromEntries(Object.keys(labels).map(k=>[k,0]));for(const t of tasks){const s=data.statuses[t[0]],li=$('task-'+t[0]);counts[s]++;li.dataset.status=s;const badge=li.querySelector('.badge'),select=li.querySelector('select');badge.textContent=labels[s];badge.hidden=editing;select.hidden=!editing;select.disabled=busy;select.value=s;}
- const percent=Math.round(counts.completed/tasks.length*100);$('percent').textContent=percent+'%';$('fill').style.width=percent+'%';$('progress').setAttribute('aria-valuenow',percent);$('counts').replaceChildren(...Object.entries(labels).map(([k,l])=>{const span=document.createElement('span');const b=document.createElement('b');b.textContent=counts[k];span.append(b,' '+l);return span;}));$('panel').hidden=!editing;$('edit').hidden=editing;$('edit').textContent=draft?'Resume draft':'Edit statuses';$('publish').disabled=busy;$('discard').disabled=busy;$('close').disabled=busy;$('download').disabled=busy;$('token').disabled=busy;
- const date=published.updatedAt?' · '+new Date(published.updatedAt).toLocaleString():'';$('sync').textContent=editing?'Editing a local draft':source==='github'?'Synced with GitHub'+date:source==='file'?'Local JSON snapshot · GitHub not confirmed'+date:source==='stale'?'GitHub unavailable · last known statuses'+date:'OctoType 0.9.9 · offline snapshot'+date;}
-async function getJSON(url){const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(9000)});if(!res.ok)throw Error('HTTP '+res.status);return validate(await res.json());}
-async function refresh(){if(refreshing||busy)return;refreshing=true;try{const data=await getJSON(RAW+'?t='+Date.now());if(!busy){published=data;source='github';confirmed=true;}}catch{if(!confirmed&&location.protocol!=='file:'){try{published=await getJSON('./roadmap.json');source='file';}catch{}}if(confirmed)source='stale';}finally{refreshing=false;render();if(source==='stale'&&!editing)$('sync').textContent='Offline / GitHub unavailable · showing last known statuses';}}
-$('edit').addEventListener('click',()=>{if(!draft){base=validate(published);draft=validate(published);save();}editing=true;render();message('Select a status for any milestone.');});
-$('close').addEventListener('click',()=>{editing=false;$('token').value='';render();});
-$('discard').addEventListener('click',()=>{if(!confirm('Discard local changes?'))return;draft=validate(published);base=validate(published);save();render();message('Draft reset to the last published statuses.');});
-$('download').addEventListener('click',()=>{const out=validate(draft);out.updatedAt=new Date().toISOString();const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='roadmap.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Commit this file as '+PATH+' on '+BRANCH+' to publish.');});
-function decode(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));}
-function encode(s){return btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join(''));}
-async function api(url,opts){const r=await fetch(url,{...opts,cache:'no-store',signal:AbortSignal.timeout(20000)});if(!r.ok){let detail='';try{detail=(await r.json()).message||'';}catch{}throw Error('GitHub HTTP '+r.status+(detail?': '+detail:''));}return r.json();}
-$('publish').addEventListener('click',async()=>{if(busy||!draft)return;const token=$('token').value.trim();if(!token){message('Enter a GitHub token with Contents write access.','error');return;}busy=true;render();message('Checking the current repository file…');const headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};try{
- const current=await api(API+'?ref='+encodeURIComponent(BRANCH),{headers});const remote=validate(JSON.parse(decode(current.content)));if(!same(base,remote)){published=remote;source='github';confirmed=true;throw Error('The public roadmap changed since this draft was opened. Download your draft if needed, then discard it and edit the latest version.');}
- if(same(draft,remote)){message('No status changes to publish.','success');return;}
- const out=validate(draft);out.updatedAt=new Date().toISOString();await api(API,{method:'PUT',headers,body:JSON.stringify({message:'docs: update OctoType roadmap statuses',content:encode(JSON.stringify(out,null,2)+'\n'),sha:current.sha,branch:BRANCH})});published=out;source='github';confirmed=true;draft=null;base=null;save();editing=false;render();alert('Roadmap statuses published to GitHub.');
- }catch(e){message(e.message,'error');}finally{$('token').value='';busy=false;render();}});
-render();refresh();setInterval(()=>{if(!document.hidden&&!editing)refresh();},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!editing)refresh();});
+
+function render(status) {
+  const counts = Object.fromEntries(Object.keys(labels).map(k => [k, 0]));
+  for (const [id] of tasks) {
+    const value = published.statuses[id];
+    const row = $('task-' + id);
+    row.dataset.status = value;
+    row.querySelector('.badge').textContent = labels[value];
+    counts[value]++;
+  }
+  const percent = Math.round(counts.completed / tasks.length * 100);
+  $('percent').textContent = percent + '%';
+  $('fill').style.width = percent + '%';
+  $('progress').setAttribute('aria-valuenow', percent);
+  $('counts').replaceChildren(...Object.entries(labels).map(([k, label]) => {
+    const span = document.createElement('span');
+    const b = document.createElement('b');
+    b.textContent = counts[k];
+    span.append(b, ' ' + label);
+    return span;
+  }));
+  const date = published.updatedAt ? ' · ' + new Date(published.updatedAt).toLocaleString() : '';
+  $('sync').textContent = status + date;
+}
+
+async function refresh() {
+  if (refreshing || document.hidden) return;
+  refreshing = true;
+  try {
+    const response = await fetch(RAW + '?t=' + Date.now(), {
+      cache: 'no-store', signal: AbortSignal.timeout(9000)
+    });
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    published = validate(await response.json());
+    synced = true;
+    render('Synced with GitHub');
+  } catch {
+    render(synced ? 'Offline · last known statuses' : 'Offline · OctoType 1.0.0');
+  } finally {
+    refreshing = false;
+  }
+}
+render('OctoType 1.0.0');
+refresh();
+setInterval(refresh, 30000);
+document.addEventListener('visibilitychange', refresh);
 </script></body></html>

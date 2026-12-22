@@ -4,7 +4,7 @@
 
 При запуске графического приложения после показа окна OctoType запрашивает последний стабильный релиз через GitHub Releases. По F2 доступны текущая версия и **Check for updates**. Если версия актуальна или автоматическая проверка завершилась ошибкой, окно тренировки остаётся без изменений. При ручной проверке результат виден в отдельном окне. Проверка не отправляет историю, настройки и текст упражнений. GitHub получает обычный HTTPS-запрос с IP-адресом и версией приложения в User-Agent.
 
-**Update** появляется справа вверху для установленного через dpkg пакета OctoType, когда найдена более новая стабильная версия для этой архитектуры и подтверждена подпись её манифеста. В 0.9.9 публикуется пакет amd64. Для aarch64 предусмотрено сопоставление arm64, но отдельного пакета в этом релизе нет. Сборки Cargo, в том числе `./install.sh`, обновляйте из исходников. Запуск из Snap, Flatpak или AppImage не даёт разрешения изменять системный пакет.
+**Update** появляется справа вверху для установленного через dpkg пакета OctoType, когда найдена более новая стабильная версия для этой архитектуры и подтверждена подпись её манифеста. Начиная с 1.0.0 доступны пакеты для amd64 (x86-64) и arm64 (AArch64). Сборки Cargo, в том числе `./install.sh`, обновляйте из исходников. Запуск из Snap, Flatpak или AppImage не даёт разрешения изменять системный пакет.
 
 1. Нажмите **Update**, чтобы прочесть описание. **Later** закроет окно и сохранит предложение.
 2. **Download & Install** начинает загрузку. До её окончания можно выбрать **Cancel**. Временный файл находится в закрытом каталоге `$XDG_CACHE_HOME/octotype/updates`. После прерывания процесса остатки загрузки удаляются при следующей проверке.
@@ -15,17 +15,18 @@
 
 ## Проверка файла вручную
 
-Скачайте из одного выпуска пакет, манифест `.deb.json` и подпись `.deb.sigstore.json`. Для проверки с помощью Cosign 3 и jq выполните команды в каталоге загрузки. Смените версию при проверке другого выпуска.
+Скачайте из одного выпуска пакет, манифест `.deb.json` и подпись `.deb.sigstore.json`. Для проверки с помощью Cosign 3 и jq выполните команды в каталоге загрузки.
 
 ```bash
 set -e
-version=0.9.9
-file="octotype_${version}_amd64.deb"
+version=1.0.0
+arch=$(dpkg --print-architecture)
+file="octotype_${version}_${arch}.deb"
 cosign verify-blob --bundle "$file.sigstore.json" \
   --certificate-identity "https://github.com/Russian1am/OctoType/.github/workflows/release.yml@refs/tags/v$version" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com "$file.json"
-jq -e --arg v "$version" --arg f "$file" \
-  '.version == $v and .architecture == "amd64" and .filename == $f' "$file.json"
+jq -e --arg v "$version" --arg f "$file" --arg a "$arch" \
+  '.version == $v and .architecture == $a and .filename == $f' "$file.json"
 test "$(stat -c %s "$file")" = "$(jq -r .size "$file.json")"
 printf '%s  %s\n' "$(jq -r .sha256 "$file.json")" "$file" | sha256sum --check
 ```
@@ -40,4 +41,4 @@ printf '%s  %s\n' "$(jq -r .sha256 "$file.json")" "$file" | sha256sum --check
 
 ## Выпуск
 
-Сначала создайте черновик GitHub Release для будущего тега. Отправьте тег `v` с версией из Cargo. [Workflow выпуска](../.github/workflows/release.yml) проверит тег, соберёт и установит пакет на временной машине Ubuntu 24.04, запустит приложение в Xvfb, подпишет манифест через GitHub OIDC и проверит файлы тем же кодом, который использует OctoType. Публикуйте черновик после успешных проверок и загрузки всех вложений. [CI](../.github/workflows/ci.yml) отдельно выполняет форматирование, Clippy, тесты Rust, GTK и проверку работы с клавиатурой через X11.
+[GitHub Actions](../.github/workflows/release.yml) собирает пакеты amd64 и arm64 на машинах соответствующей архитектуры с Ubuntu 24.04. Для каждого пакета проверяются архитектура, установка через APT, версия в dpkg и запуск приложения в Xvfb. Манифест подписывается через GitHub OIDC и проверяется тем же кодом, который использует OctoType. [CI](../.github/workflows/ci.yml) отдельно выполняет форматирование, Clippy, тесты Rust, GTK и проверку ввода через X11.

@@ -19,11 +19,12 @@
   <a href="#горячие-клавиши">Клавиши</a> ·
   <a href="#частые-вопросы">FAQ</a> ·
   <a href="docs/ROADMAP.md"><b>Roadmap</b></a> ·
+  <a href="#производительность">Производительность</a> ·
   <a href="#документация">Документация</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Russian1am/OctoType/releases/tag/v0.9.9"><img src="https://img.shields.io/badge/release-0.9.9-9965ef" alt="Версия 0.9.9"></a>
+  <a href="https://github.com/Russian1am/OctoType/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-1.0.0-9965ef" alt="Версия 1.0.0"></a>
   <a href="docs/BUILD.md"><img src="https://img.shields.io/badge/Linux-X11%20%2F%20Wayland-6250a6?logo=linux&amp;logoColor=white" alt="Linux, X11 и Wayland"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-GTK4-7653bf?logo=rust&amp;logoColor=white" alt="Rust и GTK4"></a>
   <a href="#zero-to-hero"><img src="https://img.shields.io/badge/RU%20%2B%20EN-160%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2-487d91" alt="160 уроков для двух раскладок"></a>
@@ -74,12 +75,19 @@
 
 ### Готовый пакет для Ubuntu и Debian
 
-[**Скачать OctoType 0.9.9 · .deb · x86-64**](https://github.com/Russian1am/OctoType/releases/download/v0.9.9/octotype_0.9.9_amd64.deb) · [Все файлы релиза](https://github.com/Russian1am/OctoType/releases/tag/v0.9.9)
+Выберите пакет по выводу команды `dpkg --print-architecture`.
+
+| Архитектура | Скачать OctoType 1.0.0 |
+| --- | --- |
+| `amd64` · x86-64, Intel и AMD | [octotype_1.0.0_amd64.deb](https://github.com/Russian1am/OctoType/releases/download/v1.0.0/octotype_1.0.0_amd64.deb) |
+| `arm64` · AArch64 | [octotype_1.0.0_arm64.deb](https://github.com/Russian1am/OctoType/releases/download/v1.0.0/octotype_1.0.0_arm64.deb) |
+
+Пакеты собраны на Ubuntu 24.04. Если в вашем дистрибутиве нет нужных версий библиотек, используйте [сборку из исходников](#сборка-из-исходников). [Подписи и контрольные суммы](https://github.com/Russian1am/OctoType/releases/tag/v1.0.0) доступны для обеих архитектур.
 
 В каталоге со скачанным файлом выполните
 
 ```bash
-sudo apt install ./octotype_0.9.9_amd64.deb
+sudo apt install "./octotype_1.0.0_$(dpkg --print-architecture).deb"
 ```
 
 Запустите **OctoType** из меню приложений или командой `octotype`. Пакет включает русские и английские словари. Голоса для диктовки можно загрузить отдельно в режиме Audio.
@@ -88,7 +96,7 @@ sudo apt install ./octotype_0.9.9_amd64.deb
 
 С версии **0.9.9** OctoType проверяет GitHub Releases в фоне при запуске. Для ручной проверки откройте **F2 → Check for updates**. Когда появится подходящий подписанный пакет, нажмите **Update** справа вверху. Установка начнётся только после вашего подтверждения. Тренировки доступны и без сети.
 
-При переходе с 0.9.8 установите пакет вручную. [Проверка подписи, установка и восстановление](docs/UPDATES.md).
+Для перехода с версии 0.9.8 или более ранней установите пакет вручную. [Проверка подписи, установка и восстановление](docs/UPDATES.md).
 
 ### Сборка из исходников
 
@@ -253,7 +261,7 @@ cd OctoType
 | `~/.config/octotype/config.toml` | Настройки приложения |
 | `~/.local/share/octotype/octotype.db` | История, статистика, прогресс и события ввода |
 
-База SQLite не зашифрована. По умолчанию приложение хранит события нажатий за 30 дней и удаляет старые записи при закрытии. Чтобы отключить запись новых событий, закройте приложение и задайте `raw_days = 0` в конфигурации.
+База SQLite не зашифрована. По умолчанию приложение хранит события нажатий за 30 дней и удаляет старые события в фоне. При закрытии приложение завершает очистку. История забегов сохраняется. Чтобы отключить запись новых событий, закройте приложение и задайте `raw_days = 0` в конфигурации.
 
 [Резервное копирование и экспорт](docs/DATABASE.md)
 
@@ -287,6 +295,22 @@ cd OctoType
 
 </details>
 
+## Производительность
+
+В версии 1.0.0 ускорены подбор слов в Free Practice и запуск установленных голосов. Старые события ввода удаляются в фоне, чтобы при выходе оставалось меньше работы.
+
+| Что измеряли | Медиана |
+| --- | ---: |
+| От запуска до первого снимка области печати в GTK | 157 мс |
+| Память процесса с учётом доли общих библиотек (PSS) | 36,2 МиБ |
+| Обработчик события клавиатуры | 0,22 мкс |
+| Подбор блока из 14 слов в адаптивном режиме | 0,51 мс |
+| Открытие базы и загрузка профиля при 10 млн событий | 0,60 мс |
+
+Замеры выполнены на Linux x86-64 в сборке release. Для окна использованы 25 запусков в Xvfb с Cairo. Время обработчика не включает ожидание кадра и вывод на монитор. Результаты для ARM64 могут отличаться.
+
+[Методика и исходные данные 1.0.0](docs/PERFORMANCE.md) · [Что изменилось после аудита](docs/PERFORMANCE-0.9.9.md)
+
 ## Разработка
 
 OctoType собран как рабочее пространство Rust. Ядро отделено от интерфейса и базы данных.
@@ -315,7 +339,7 @@ cargo build --release --locked
 | Настроить тренировку | [Руководство пользователя](docs/USER_GUIDE.md) · [Решение проблем](docs/TROUBLESHOOTING.md) |
 | Проверить установку | [Сборка под Linux](docs/BUILD.md) · [Аудиорежим](docs/AUDIO-0.8.md) |
 | Изучить проект | [Архитектура](docs/ARCHITECTURE.md) · [Схема базы](docs/DATABASE.md) · [Условия использования словарей](assets/corpus/LICENSE.md) |
-| Воспроизвести замеры | [Методика](docs/BENCHMARKS.md) · [Предрелизный аудит](docs/AUDIT-PRE-RELEASE.md) |
+| Воспроизвести замеры | [Замеры 1.0.0](docs/PERFORMANCE.md) · [Сравнение до и после оптимизации](docs/PERFORMANCE-0.9.9.md) |
 | Узнать, что изменилось | [История версий](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) |
 
 <p align="center">
