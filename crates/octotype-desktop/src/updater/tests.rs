@@ -135,8 +135,17 @@ fn response(status: u32, body: &str) -> String {
 #[test]
 fn http_errors_retry_bounds_cancel_and_redirect() {
     let get = |response: String| Http.get_test(&server(vec![response]));
-    for status in [403, 429] {
-        assert!(matches!(get(response(status, "")), Err(Error::RateLimit)))
+    assert!(matches!(
+        get(response(403, "Access denied")),
+        Err(Error::Forbidden)
+    ));
+    assert!(matches!(
+        get(response(429, "Too many requests")),
+        Err(Error::RateLimit)
+    ));
+    for header in ["x-ratelimit-remaining: 0", "Retry-After: 30"] {
+        let reply = format!("HTTP/1.1 403 Forbidden\r\n{header}\r\nContent-Length: 0\r\n\r\n");
+        assert!(matches!(get(reply), Err(Error::RateLimit)));
     }
     for status in [404, 500] {
         assert!(matches!(get(response(status,"")),Err(Error::Http(code)) if code==status))
@@ -215,14 +224,59 @@ fn github_release_selection() {
         assert!(read(data.to_string()).unwrap().is_none());
         data[flag] = json!(false);
     }
-    assert!(matches!(read(data.to_string()), Err(Error::Missing)));
+    assert!(matches!(
+        read(data.to_string()),
+        Ok(Some(Update::Manual {
+            reason: Error::Missing,
+            ..
+        }))
+    ));
     for suffix in ["", ".json", ".sigstore.json"] {
         let name = format!("{}{suffix}", offer().package.filename);
         data["assets"].as_array_mut().unwrap().push(json!({"name":name,"browser_download_url":format!("{REPO}/releases/download/v1.2.3/{name}"),"state":"uploaded","size":3}));
     }
-    assert!(matches!(read(data.to_string()), Err(Error::Signature)));
+    assert!(matches!(
+        read(data.to_string()),
+        Ok(Some(Update::Manual {
+            reason: Error::Signature,
+            ..
+        }))
+    ));
+    // A GitHub API success does not imply the asset host is accessible.
+    struct Limited<'a>(&'a serde_json::Value, &'a str);
+    impl Source for Limited<'_> {
+        fn metadata(&self, url: &str, _: u64) -> Result<Vec<u8>> {
+            if url.ends_with("/latest") {
+                return Ok(self.0.to_string().into_bytes());
+            }
+            if url.ends_with(self.1) {
+                return Err(Error::RateLimit);
+            }
+            assert!(url.ends_with(".deb.json"));
+            Ok(manifest().to_string().into_bytes())
+        }
+        fn download(&self, _: &str, _: &mut dyn Write, _: &Transfer, _: u64) -> Result<()> {
+            panic!("a failed check must not download a package")
+        }
+    }
+    for suffix in [".deb.json", ".sigstore.json"] {
+        let result = lookup(&Limited(&data, suffix), "1.0.0", || Ok("amd64")).unwrap();
+        assert!(
+            matches!(result, Some(Update::Manual{version, reason:Error::RateLimit}) if version==Version::new(1,2,3))
+        );
+    }
+    let unsupported = lookup(&Limited(&data, ""), "1.0.0", || Err(Error::Unsupported)).unwrap();
+    assert!(
+        matches!(unsupported,Some(Update::Manual{version,reason:Error::Unsupported}) if version==Version::new(1,2,3))
+    );
     data["assets"][0]["browser_download_url"] = json!("https://github.com/other/bad.deb");
-    assert!(matches!(read(data.to_string()), Err(Error::Invalid)));
+    assert!(matches!(
+        read(data.to_string()),
+        Ok(Some(Update::Manual {
+            reason: Error::Invalid,
+            ..
+        }))
+    ));
 }
 
 #[test]

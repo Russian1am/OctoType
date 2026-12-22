@@ -5,6 +5,7 @@ use super::{
 };
 use semver::Version;
 use serde::Deserialize;
+use std::sync::Arc;
 
 #[derive(Deserialize)]
 struct Release {
@@ -24,6 +25,23 @@ struct Asset {
     digest: Option<String>,
     state: String,
 }
+// Knowing a version is not authorization to install it. Only a verified
+// manifest can produce the Offer required by install().
+#[derive(Debug)]
+pub enum Update {
+    Automatic(Arc<Offer>),
+    Manual { version: Version, reason: Error },
+}
+
+impl Update {
+    pub fn version(&self) -> String {
+        match self {
+            Self::Automatic(offer) => offer.version().to_owned(),
+            Self::Manual { version, .. } => version.to_string(),
+        }
+    }
+}
+
 #[derive(Debug)]
 pub struct Offer {
     pub(super) package: Manifest,
@@ -71,7 +89,7 @@ impl Release {
         Ok(a)
     }
 }
-pub fn check(cache: &std::path::Path) -> Result<Option<Offer>> {
+pub fn check(cache: &std::path::Path) -> Result<Option<Update>> {
     install::recover(cache);
     eprintln!("Update · checking stable releases for {VERSION}");
     lookup(&Http, VERSION, || {
@@ -85,7 +103,7 @@ pub(super) fn lookup(
     source: &impl Source,
     current: &str,
     target: impl FnOnce() -> Result<&'static str>,
-) -> Result<Option<Offer>> {
+) -> Result<Option<Update>> {
     let project = REPO
         .strip_prefix("https://github.com/")
         .ok_or(Error::Invalid)?;
@@ -101,8 +119,23 @@ pub(super) fn lookup(
         return Ok(None);
     };
     eprintln!("Update · stable release {version}");
-    let arch = target()?;
-    let file = filename(&version, arch);
+    let result = target().and_then(|arch| verified_offer(source, r, &version, arch));
+    Ok(Some(match result {
+        Ok(offer) => Update::Automatic(Arc::new(offer)),
+        Err(reason) => {
+            eprintln!("Update · automatic update to {version} unavailable: {reason}");
+            Update::Manual { version, reason }
+        }
+    }))
+}
+
+fn verified_offer(
+    source: &impl Source,
+    r: Release,
+    version: &Version,
+    arch: &str,
+) -> Result<Offer> {
+    let file = filename(version, arch);
     let deb = r.asset(&file, MAX_PACKAGE)?;
     let manifest = r.asset(&format!("{file}.json"), 4096)?;
     let signature = r.asset(&format!("{file}.sigstore.json"), 128 * 1024)?;
@@ -110,7 +143,7 @@ pub(super) fn lookup(
         &source.metadata(&manifest.browser_download_url, 4096)?,
         &source.metadata(&signature.browser_download_url, 128 * 1024)?,
         &r.tag_name,
-        &version,
+        version,
         arch,
     )?;
     if let (Some(a), Some(b)) = (package.size, deb.size)
@@ -127,7 +160,7 @@ pub(super) fn lookup(
         return Err(Error::Checksum);
     }
     eprintln!("Update · compatible package for {arch}");
-    Ok(Some(Offer {
+    Ok(Offer {
         package,
         url: deb.browser_download_url.clone(),
         name: r
@@ -145,5 +178,5 @@ pub(super) fn lookup(
             .chars()
             .take(12000)
             .collect(),
-    }))
+    })
 }

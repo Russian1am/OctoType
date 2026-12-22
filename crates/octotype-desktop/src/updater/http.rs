@@ -68,18 +68,27 @@ impl Http {
             client.progress(true).map_err(network)?;
             client.max_filesize(limit).map_err(network)?;
             let status = Cell::new(0u32);
+            let mut limited = false;
             let mut written = 0u64;
             let mut problem = None;
             let result = {
                 let mut t = client.transfer();
                 t.header_function(|line| {
                     if line.starts_with(b"HTTP/") {
+                        limited = false;
                         status.set(
                             std::str::from_utf8(line)
                                 .ok()
                                 .and_then(|s| s.split_ascii_whitespace().nth(1)?.parse().ok())
                                 .unwrap_or_default(),
                         );
+                    } else if let Some((name, value)) = std::str::from_utf8(line)
+                        .ok()
+                        .and_then(|line| line.split_once(':'))
+                    {
+                        limited |= (name.eq_ignore_ascii_case("x-ratelimit-remaining")
+                            && value.trim() == "0")
+                            || name.eq_ignore_ascii_case("retry-after");
                     }
                     true
                 })
@@ -112,8 +121,16 @@ impl Http {
             if let Some(e) = problem {
                 return Err(e);
             }
-            result.map_err(network)?;
-            match client.response_code().map_err(network)? {
+            // An error page can be larger than the requested manifest.
+            // Report the HTTP error even if libcurl rejected that body.
+            let code = client.response_code().map_err(network)?;
+            match code {
+                429 => return Err(Error::RateLimit),
+                403 if limited => return Err(Error::RateLimit),
+                403 => return Err(Error::Forbidden),
+                _ => result.map_err(network)?,
+            }
+            match code {
                 200 => return Ok(()),
                 301 | 302 | 303 | 307 | 308 => {
                     url = client
@@ -122,7 +139,6 @@ impl Http {
                         .ok_or(Error::Invalid)?
                         .to_owned()
                 }
-                403 | 429 => return Err(Error::RateLimit),
                 code => return Err(Error::Http(code)),
             }
         }

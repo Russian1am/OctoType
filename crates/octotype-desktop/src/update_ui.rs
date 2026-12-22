@@ -1,5 +1,5 @@
 //! GTK adapter. Network, verification, database backup and PackageKit all run off-thread.
-use crate::updater::{self, Error, Offer, Paths, Phase, Transfer, VERSION};
+use crate::updater::{self, Error, Paths, Phase, Transfer, Update, VERSION};
 use gtk::{glib, prelude::*};
 use std::{
     cell::{Cell, OnceCell, RefCell},
@@ -14,6 +14,7 @@ struct Dialog {
     notes: gtk::Label,
     scroll: gtk::ScrolledWindow,
     status: gtk::Label,
+    release: gtk::LinkButton,
     progress: gtk::ProgressBar,
     later: gtk::Button,
     action: gtk::Button,
@@ -24,7 +25,7 @@ pub struct Updates {
     header: glib::WeakRef<gtk::Button>,
     dialog: OnceCell<Dialog>,
     phase: Cell<Phase>,
-    offer: RefCell<Option<Arc<Offer>>>,
+    update: RefCell<Option<Update>>,
     job: RefCell<Option<Arc<Transfer>>>,
     error: RefCell<String>,
     pub restart: Cell<bool>,
@@ -37,6 +38,16 @@ fn text_label() -> gtk::Label {
         .max_width_chars(52)
         .build()
 }
+fn manual_message(reason: &Error) -> String {
+    match reason {
+        Error::Signature | Error::Checksum | Error::Invalid | Error::Size => {
+            format!("Automatic update blocked. {reason} Do not install an unverified package.")
+        }
+        Error::Unsupported => format!("Manual update required. {reason}"),
+        _ => format!("Automatic update unavailable. {reason} Open the release to update manually."),
+    }
+}
+
 impl Updates {
     pub fn new(parent: &gtk::Window, paths: Paths) -> Rc<Self> {
         Rc::new(Self {
@@ -45,7 +56,7 @@ impl Updates {
             header: Default::default(),
             dialog: Default::default(),
             phase: Default::default(),
-            offer: Default::default(),
+            update: Default::default(),
             job: Default::default(),
             error: Default::default(),
             restart: Cell::new(false),
@@ -68,9 +79,9 @@ impl Updates {
     }
     fn sync_button(&self) {
         if let Some(b) = self.header.upgrade() {
-            let offer = self.offer.borrow();
-            b.set_visible(offer.is_some());
-            if let Some(o) = offer.as_ref() {
+            let update = self.update.borrow();
+            b.set_visible(update.is_some());
+            if let Some(o) = update.as_ref() {
                 b.set_tooltip_text(Some(&format!("Version {} is available", o.version())));
             }
         }
@@ -84,9 +95,18 @@ impl Updates {
         true
     }
     pub fn check(self: &Rc<Self>, manual: bool) {
+        // F2 should display the result of the startup check. Only an explicit
+        // retry needs another request once a newer version is known.
+        if self.update.borrow().is_none() && self.phase.get() != Phase::Failed {
+            self.start_check();
+        }
+        if manual {
+            self.present()
+        }
+    }
+    fn start_check(self: &Rc<Self>) {
         if self.change(Phase::Checking) {
-            self.offer.take();
-            self.sync_button();
+            self.render("");
             let paths = self.paths.clone();
             let task = gtk::gio::spawn_blocking(move || updater::check(&paths.cache));
             let weak = Rc::downgrade(self);
@@ -97,17 +117,21 @@ impl Updates {
                 }
             });
         }
-        if manual {
-            self.present()
-        }
     }
-    fn checked(&self, result: Result<Option<Offer>, Error>) {
+    fn checked(&self, result: Result<Option<Update>, Error>) {
         let (phase, msg) = match result {
-            Ok(Some(o)) => {
-                self.offer.replace(Some(Arc::new(o)));
-                (Phase::Available, "Update available.".to_owned())
+            Ok(update) => {
+                let state = match &update {
+                    Some(Update::Automatic(_)) => {
+                        (Phase::Available, "Update available.".to_owned())
+                    }
+                    Some(Update::Manual { reason, .. }) => (Phase::Manual, manual_message(reason)),
+                    None => (Phase::Current, "You are using the latest version.".into()),
+                };
+                self.update.replace(update);
+                state
             }
-            Ok(None) => (Phase::Current, "You are using the latest version.".into()),
+            Err(e) if self.update.borrow().is_some() => (Phase::Manual, manual_message(&e)),
             Err(e) => (Phase::Failed, format!("Unable to check for updates. {e}")),
         };
         eprintln!("Update · {msg}");
@@ -146,6 +170,8 @@ impl Updates {
             .build();
         let progress = gtk::ProgressBar::new();
         let status = text_label();
+        let release = gtk::LinkButton::with_label(updater::REPO, "Open release on GitHub");
+        release.set_halign(gtk::Align::Start);
         let buttons = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         buttons.set_halign(gtk::Align::End);
         let later = gtk::Button::with_label("Later");
@@ -157,6 +183,7 @@ impl Updates {
         panel.append(&scroll);
         panel.append(&progress);
         panel.append(&status);
+        panel.append(&release);
         panel.append(&buttons);
         window.set_child(Some(&panel));
         let weak = Rc::downgrade(self);
@@ -170,7 +197,8 @@ impl Updates {
                             w.close()
                         }
                     }
-                    Phase::Failed if ui.offer.borrow().is_none() => ui.check(true),
+                    Phase::Manual => ui.start_check(),
+                    Phase::Failed if ui.update.borrow().is_none() => ui.start_check(),
                     _ => ui.download(),
                 }
             }
@@ -194,6 +222,7 @@ impl Updates {
             notes,
             scroll,
             status,
+            release,
             progress,
             later,
             action,
@@ -215,19 +244,35 @@ impl Updates {
     }
     fn render(&self, message: &str) {
         use Phase::*;
-        let Some(d) = self.dialog.get() else { return };
         let phase = self.phase.get();
-        let offer = self.offer.borrow();
-        let ready = offer.is_some();
+        // Background checks can finish before the dialog has ever existed.
+        if matches!(phase, Manual | Failed) && !message.is_empty() {
+            self.error.replace(message.to_owned());
+        }
+        let Some(d) = self.dialog.get() else { return };
+        let update = self.update.borrow();
+        let ready = update.is_some();
+        d.release.set_visible(matches!(phase, Manual | Failed));
+        if matches!(phase, Manual | Failed) {
+            // Derive the link from the compiled repository and parsed semver,
+            // never from a release note, asset URL or redirect.
+            let page = update
+                .as_ref()
+                .map_or_else(|| "latest".to_owned(), |u| format!("tag/v{}", u.version()));
+            d.release
+                .set_uri(&format!("{}/releases/{page}", updater::REPO));
+        }
         d.window
             .set_title(Some(if ready && phase != RestartRequired {
                 "Update available"
             } else {
                 "OctoType updates"
             }));
-        d.scroll
-            .set_visible(ready && matches!(phase, Available | Failed | Cancelled));
-        if let Some(o) = offer.as_ref() {
+        d.scroll.set_visible(
+            matches!(&*update, Some(Update::Automatic(_)))
+                && matches!(phase, Available | Failed | Cancelled),
+        );
+        if let Some(Update::Automatic(o)) = update.as_ref() {
             let size = o
                 .size()
                 .map(|n| format!("    ·    {:.2} MiB", n as f64 / 1048576.))
@@ -239,6 +284,10 @@ impl Updates {
             d.notes.set_text(&format!(
                 "What's new\n{}  ·  {}\n\n{}",
                 o.name, o.published, o.notes
+            ));
+        } else if let Some(Update::Manual { version, .. }) = update.as_ref() {
+            d.detail.set_text(&format!(
+                "Current version: {VERSION}\nNew version: {version}"
             ));
         } else {
             d.detail.set_text(&format!("OctoType {VERSION}"))
@@ -256,19 +305,16 @@ impl Updates {
             .set_sensitive(!matches!(phase, Verifying | Installing));
         d.action.set_visible(matches!(
             phase,
-            Available | Cancelled | Failed | RestartRequired
+            Available | Cancelled | Manual | Failed | RestartRequired
         ));
         d.action.set_label(match phase {
             RestartRequired => "Restart",
-            Failed | Cancelled => "Retry",
+            Manual | Failed | Cancelled => "Retry",
             _ => "Download & Install",
         });
-        if phase == Failed && !message.is_empty() {
-            self.error.replace(message.to_owned());
-        }
         let error = self.error.borrow();
         d.status.set_text(match phase {
-            Failed => &error,
+            Manual | Failed => &error,
             Checking => "Checking for updates...",
             Available => "Update available. PackageKit may ask you to authenticate.",
             Current => "You are using the latest version.",
@@ -281,8 +327,9 @@ impl Updates {
         });
     }
     fn download(self: &Rc<Self>) {
-        let Some(offer) = self.offer.borrow().clone() else {
-            return;
+        let offer = match self.update.borrow().as_ref() {
+            Some(Update::Automatic(offer)) => offer.clone(),
+            _ => return,
         };
         if !self.change(Phase::Downloading) {
             return;
@@ -342,7 +389,9 @@ impl Updates {
         if let (Some(d), Some(job)) = (self.dialog.get(), self.job.borrow().as_ref()) {
             let bytes = job.bytes();
             let size = format!("{:.2} MiB", bytes as f64 / 1048576.);
-            if let Some(total) = self.offer.borrow().as_ref().and_then(|o| o.size()) {
+            if let Some(Update::Automatic(offer)) = self.update.borrow().as_ref()
+                && let Some(total) = offer.size()
+            {
                 let fraction = (bytes as f64 / total as f64).min(1.);
                 d.progress.set_fraction(fraction);
                 d.status.set_text(&format!(
@@ -380,7 +429,45 @@ fn update_dialog_and_download_controls() {
         assert!(!button.is_visible() && ui.dialog.get().is_none());
     }
     assert!(ui.change(Phase::Checking));
-    ui.checked(Ok(Some(offer())));
+    ui.checked(Ok(Some(Update::Manual {
+        version: semver::Version::new(1, 2, 3),
+        reason: Error::RateLimit,
+    })));
+    assert!(ui.dialog.get().is_none() && button.is_visible());
+    ui.check(true);
+    let dialog = ui.dialog.get().unwrap();
+    assert_eq!(ui.phase.get(), Phase::Manual);
+    assert_eq!(
+        dialog.release.uri().as_str(),
+        format!("{}/releases/tag/v1.2.3", updater::REPO)
+    );
+    assert!(dialog.release.is_visible() && !dialog.scroll.is_visible());
+    assert!(
+        dialog.status.text().contains("rate limit") && dialog.status.text().contains("manually")
+    );
+    assert!(dialog.detail.text().contains("1.2.3"));
+    assert_eq!(dialog.action.label().as_deref(), Some("Retry"));
+    ui.download();
+    assert!(ui.job.borrow().is_none());
+    assert!(!ui.change(Phase::Downloading));
+    assert!(ui.change(Phase::Checking));
+    ui.checked(Err(Error::Network));
+    assert!(dialog.detail.text().contains("1.2.3") && button.is_visible());
+    assert!(ui.change(Phase::Checking));
+    ui.checked(Ok(None));
+    assert!(!button.is_visible() && !dialog.release.is_visible());
+    assert!(ui.change(Phase::Checking));
+    ui.checked(Err(Error::Forbidden));
+    ui.check(true);
+    assert_eq!(ui.phase.get(), Phase::Failed);
+    assert_eq!(
+        dialog.release.uri().as_str(),
+        format!("{}/releases/latest", updater::REPO)
+    );
+    assert!(dialog.status.text().contains("403") && !dialog.detail.text().contains("1.2.3"));
+    dialog.later.emit_clicked();
+    assert!(ui.change(Phase::Checking));
+    ui.checked(Ok(Some(Update::Automatic(Arc::new(offer())))));
     assert!(button.is_visible());
     assert_eq!(
         button.tooltip_text().as_deref(),
@@ -388,7 +475,7 @@ fn update_dialog_and_download_controls() {
     );
     button.emit_clicked();
     let dialog = ui.dialog.get().unwrap();
-    assert!(dialog.window.is_visible());
+    assert!(dialog.window.is_visible() && !dialog.release.is_visible());
     assert!(dialog.detail.text().contains(VERSION) && dialog.detail.text().contains("1.2.3"));
     assert!(dialog.notes.text().contains("<b>Untrusted</b>"));
     dialog.later.emit_clicked();

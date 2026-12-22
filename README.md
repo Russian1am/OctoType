@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Russian1am/OctoType/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-1.0.0-9965ef" alt="Версия 1.0.0"></a>
+  <a href="https://github.com/Russian1am/OctoType/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/release-1.0.1-9965ef" alt="Версия 1.0.1"></a>
   <a href="docs/BUILD.md"><img src="https://img.shields.io/badge/Linux-X11%20%2F%20Wayland-6250a6?logo=linux&amp;logoColor=white" alt="Linux, X11 и Wayland"></a>
   <a href="Cargo.toml"><img src="https://img.shields.io/badge/Rust-GTK4-7653bf?logo=rust&amp;logoColor=white" alt="Rust и GTK4"></a>
   <a href="#zero-to-hero"><img src="https://img.shields.io/badge/RU%20%2B%20EN-160%20%D1%83%D1%80%D0%BE%D0%BA%D0%BE%D0%B2-487d91" alt="160 уроков для двух раскладок"></a>
@@ -77,26 +77,28 @@
 
 Выберите пакет по выводу команды `dpkg --print-architecture`.
 
-| Архитектура | Скачать OctoType 1.0.0 |
+| Архитектура | Скачать OctoType 1.0.1 |
 | --- | --- |
-| `amd64` · x86-64, Intel и AMD | [octotype_1.0.0_amd64.deb](https://github.com/Russian1am/OctoType/releases/download/v1.0.0/octotype_1.0.0_amd64.deb) |
-| `arm64` · AArch64 | [octotype_1.0.0_arm64.deb](https://github.com/Russian1am/OctoType/releases/download/v1.0.0/octotype_1.0.0_arm64.deb) |
+| `amd64` · x86-64, Intel и AMD | [octotype_1.0.1_amd64.deb](https://github.com/Russian1am/OctoType/releases/download/v1.0.1/octotype_1.0.1_amd64.deb) |
+| `arm64` · AArch64 | [octotype_1.0.1_arm64.deb](https://github.com/Russian1am/OctoType/releases/download/v1.0.1/octotype_1.0.1_arm64.deb) |
 
-Пакеты собраны на Ubuntu 24.04. Если в вашем дистрибутиве нет нужных версий библиотек, используйте [сборку из исходников](#сборка-из-исходников). [Подписи и контрольные суммы](https://github.com/Russian1am/OctoType/releases/tag/v1.0.0) доступны для обеих архитектур.
+Пакеты собраны на Ubuntu 24.04. Если в вашем дистрибутиве нет нужных версий библиотек, используйте [сборку из исходников](#сборка-из-исходников). [Подписи и контрольные суммы](https://github.com/Russian1am/OctoType/releases/tag/v1.0.1) доступны для обеих архитектур.
 
 В каталоге со скачанным файлом выполните
 
 ```bash
-sudo apt install "./octotype_1.0.0_$(dpkg --print-architecture).deb"
+sudo apt install "./octotype_1.0.1_$(dpkg --print-architecture).deb"
 ```
 
 Запустите **OctoType** из меню приложений или командой `octotype`. Пакет включает русские и английские словари. Голоса для диктовки можно загрузить отдельно в режиме Audio.
 
 ### Обновления
 
-С версии **0.9.9** OctoType проверяет GitHub Releases в фоне при запуске. Для ручной проверки откройте **F2 → Check for updates**. Когда появится подходящий подписанный пакет, нажмите **Update** справа вверху. Установка начнётся только после вашего подтверждения. Тренировки доступны и без сети.
+Начиная с 0.9.9 OctoType проверяет GitHub Releases в фоне при запуске. Для ручной проверки откройте **F2 → Check for updates**. Тренировки доступны и без сети.
 
-Для перехода с версии 0.9.8 или более ранней установите пакет вручную. [Проверка подписи, установка и восстановление](docs/UPDATES.md).
+В 1.0.1 кнопка **Update** показывает найденную версию, даже если автоматическая установка недоступна. Выберите **Download & Install** для проверенного пакета или **Open release on GitHub** для ручного обновления. Если приложение сообщает об ошибке подписи или контрольной суммы, не устанавливайте непроверенный файл.
+
+Если в 0.9.9 или 1.0.0 появляется ошибка доступа к GitHub, установите [пакет для своей архитектуры](#готовый-пакет-для-ubuntu-и-debian) вручную. [Проверка подписи, установка и восстановление](docs/UPDATES.md).
 
 ### Сборка из исходников
 

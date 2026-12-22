@@ -90,12 +90,12 @@ async function refresh() {
     synced = true;
     render('Synced with GitHub');
   } catch {
-    render(synced ? 'Offline · last known statuses' : 'Offline · OctoType 1.0.0');
+    render(synced ? 'Offline · last known statuses' : 'Offline · OctoType 1.0.1');
   } finally {
     refreshing = false;
   }
 }
-render('OctoType 1.0.0');
+render('OctoType 1.0.1');
 refresh();
 setInterval(refresh, 30000);
 document.addEventListener('visibilitychange', refresh);

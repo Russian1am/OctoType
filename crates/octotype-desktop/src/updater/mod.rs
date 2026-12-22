@@ -4,13 +4,13 @@ mod http;
 mod install;
 mod signature;
 
-pub use github::{Offer, check};
+pub use github::{Offer, Update, check};
 pub use install::{INSTALLED, Paths, install};
 pub use signature::verify_release;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-const REPO: &str = env!("CARGO_PKG_REPOSITORY");
+pub(crate) const REPO: &str = env!("CARGO_PKG_REPOSITORY");
 const MAX_PACKAGE: u64 = 64 * 1024 * 1024;
 type Result<T> = std::result::Result<T, Error>;
 
@@ -20,8 +20,10 @@ pub enum Error {
     Network,
     #[error("The request timed out.")]
     Timeout,
-    #[error("GitHub refused the request or the rate limit was reached. Please try later.")]
+    #[error("GitHub rate limit reached. Try again later.")]
     RateLimit,
+    #[error("GitHub denied access to the requested file or release (HTTP 403).")]
+    Forbidden,
     #[error("GitHub returned HTTP {0}.")]
     Http(u32),
     #[error("Invalid release data or download address.")]
@@ -73,6 +75,7 @@ pub enum Phase {
     Checking,
     Current,
     Available,
+    Manual,
     Downloading,
     Verifying,
     Installing,
@@ -84,8 +87,8 @@ impl Phase {
     pub fn transition(&mut self, next: Self) -> bool {
         use Phase::*;
         match (*self, next) {
-            (Idle | Current | Failed | Available | Cancelled, Checking)
-            | (Checking, Current | Available | Failed)
+            (Idle | Current | Failed | Available | Manual | Cancelled, Checking)
+            | (Checking, Current | Available | Manual | Failed)
             | (Available | Cancelled | Failed, Downloading)
             | (Downloading, Verifying | Failed | Cancelled)
             | (Verifying, Installing | Failed | Cancelled)
