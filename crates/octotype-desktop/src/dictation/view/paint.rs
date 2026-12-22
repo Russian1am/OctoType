@@ -4,6 +4,57 @@ use gtk::cairo::{Context, FontSlant, FontWeight, LineCap};
 fn color(cr: &Context, c: gdk::RGBA, alpha: f64) {
     cr.set_source_rgba(c.red().into(), c.green().into(), c.blue().into(), alpha);
 }
+// A row stores indices into Session::typed, not copies of its glyphs. A
+// phrase separator is either a line break or a single empty display cell.
+#[derive(Debug, PartialEq)]
+struct Span {
+    row: usize,
+    col: usize,
+    chars: std::ops::Range<usize>,
+}
+fn layout(
+    lengths: impl Iterator<Item = usize>,
+    style: usize,
+    cols: usize,
+    spans: &mut Vec<Span>,
+) -> (usize, usize) {
+    spans.clear();
+    let mut row = 0;
+    let mut col = 0;
+    let mut at = 0;
+    let limit = if style == 1 { usize::MAX } else { cols };
+    for (i, len) in lengths.enumerate() {
+        if i > 0 {
+            if style == 0 {
+                row += 1;
+                col = 0;
+            } else {
+                col += 1;
+            }
+        }
+        let end = at + len;
+        while at < end {
+            if col >= limit {
+                row += 1;
+                col = 0;
+            }
+            let n = (end - at).min(limit - col);
+            spans.push(Span {
+                row,
+                col,
+                chars: at..at + n,
+            });
+            col += n;
+            at += n;
+        }
+    }
+    if col >= limit {
+        row += 1;
+        col = 0;
+    }
+    (row, col)
+}
+
 impl Audio {
     pub(super) fn paint(self: &Rc<Self>) {
         let weak = Rc::downgrade(self);
@@ -40,6 +91,7 @@ impl Audio {
         });
         self.view.wave.add_css_class("tag");
         let weak = Rc::downgrade(self);
+        let spans = RefCell::new(Vec::new());
         self.view.editor.set_draw_func(move |w, cr, width, height| {
             let Some(a) = weak.upgrade() else { return };
             let colors = a.view.colors.borrow();
@@ -72,30 +124,14 @@ impl Audio {
             let step = cr.text_extents("m").map_or(15., |e| e.x_advance());
             let left = if code { 68. } else { 16. };
             let cols = (((width - left - 20.) / step) as usize).max(1);
-            let mut rows = vec![Vec::<(char, bool)>::new()];
             let s = &r.session;
-            for (i, p) in r.phrases[..=r.at].iter().enumerate() {
-                if i > 0 {
-                    if code {
-                        rows.push(vec![])
-                    } else {
-                        rows.last_mut().unwrap().push((' ', true))
-                    }
-                }
-                for j in p.chars.start..p.chars.end.min(s.m.pos) {
-                    if !single && rows.last().unwrap().len() >= cols {
-                        rows.push(vec![])
-                    }
-                    rows.last_mut()
-                        .unwrap()
-                        .push((s.typed[j], s.typed[j] == s.target[j]));
-                }
-            }
-            if !single && rows.last().unwrap().len() >= cols {
-                rows.push(vec![])
-            }
+            let mut spans = spans.borrow_mut();
+            let lengths = r.phrases[..=r.at]
+                .iter()
+                .map(|p| p.chars.end.min(s.m.pos) - p.chars.start);
+            let (last, column) = layout(lengths, style, cols, &mut spans);
             let line = 43.;
-            let caret = rows.last().unwrap().len() as f64 * step;
+            let caret = column as f64 * step;
             let target = if single {
                 (caret - width * 0.62).max(0.)
             } else {
@@ -111,16 +147,18 @@ impl Audio {
                 0.
             };
             let visible = ((height / line) as usize).max(1);
-            let first = rows.len().saturating_sub(visible);
-            for (row, chars) in rows.iter().enumerate().skip(first) {
-                let y = if single {
+            let first = (last + 1).saturating_sub(visible);
+            let baseline = |row: usize| {
+                if single {
                     height / 2. + 9.
                 } else {
                     (row - first) as f64 * line + 30.
-                };
-                let active = row == rows.len() - 1;
-                if code {
-                    if active {
+                }
+            };
+            if code {
+                for row in first..=last {
+                    let y = baseline(row);
+                    if row == last {
                         color(cr, colors[5], 0.07);
                         cr.rectangle(0., y - 29., width, line - 2.);
                         let _ = cr.fill();
@@ -129,11 +167,18 @@ impl Audio {
                     cr.move_to(6., y);
                     let _ = cr.show_text(&format!("{:>2}", row + 1));
                 }
-                for (col, &(ch, good)) in chars.iter().enumerate() {
-                    let x = left + step * col as f64 - offset;
-                    if x < -step || x > width {
-                        continue;
+            }
+            let start_col = ((offset - left) / step - 1.).ceil().max(0.) as usize;
+            for span in spans.iter().filter(|span| span.row >= first) {
+                let y = baseline(span.row);
+                let skip = start_col.saturating_sub(span.col);
+                for (i, j) in span.chars.clone().enumerate().skip(skip) {
+                    let x = left + step * (span.col + i) as f64 - offset;
+                    if x > width {
+                        break;
                     }
+                    let ch = s.typed[j];
+                    let good = ch == s.target[j];
                     color(cr, colors[if good { 9 } else { 10 }], 1.);
                     cr.move_to(x, y);
                     let mut buf = [0; 4];
@@ -143,12 +188,10 @@ impl Audio {
                         ch.encode_utf8(&mut buf)
                     });
                 }
-                if active {
-                    color(cr, colors[11], if w.has_focus() { 1. } else { 0.65 });
-                    cr.rectangle(left + caret - offset, y - 24., 2.5, 31.);
-                    let _ = cr.fill();
-                }
             }
+            color(cr, colors[11], if w.has_focus() { 1. } else { 0.65 });
+            cr.rectangle(left + caret - offset, baseline(last) - 24., 2.5, 31.);
+            let _ = cr.fill();
         });
     }
     pub(in crate::dictation) fn animate(&self) {
@@ -168,6 +211,53 @@ impl Audio {
         if delta.abs() > 0.1 {
             v.scroll.set(v.scroll.get() + delta * 0.32);
             v.editor.queue_draw()
+        }
+    }
+}
+
+#[test]
+fn editor_positions_match_wrapping_and_clip_boundaries() {
+    let mut spans = Vec::new();
+    for style in 0..3 {
+        for cols in 1..13 {
+            for lengths in [[4, 7, 0], [1, 1, 1], [9, 27, 6]] {
+                let cursor = layout(lengths.into_iter(), style, cols, &mut spans);
+                let cells: Vec<_> = spans
+                    .iter()
+                    .flat_map(|span| {
+                        span.chars
+                            .clone()
+                            .enumerate()
+                            .map(|(i, j)| (span.row, span.col + i, j))
+                    })
+                    .collect();
+                let mut expected = Vec::new();
+                let (mut row, mut col) = (0, 0);
+                for (i, len) in lengths.into_iter().enumerate() {
+                    if i > 0 {
+                        if style == 0 {
+                            row += 1;
+                            col = 0;
+                        } else {
+                            col += 1;
+                        }
+                    }
+                    for _ in 0..len {
+                        if style != 1 && col >= cols {
+                            row += 1;
+                            col = 0;
+                        }
+                        expected.push((row, col, expected.len()));
+                        col += 1;
+                    }
+                }
+                if style != 1 && col >= cols {
+                    row += 1;
+                    col = 0;
+                }
+                assert_eq!(cursor, (row, col));
+                assert_eq!(cells, expected);
+            }
         }
     }
 }

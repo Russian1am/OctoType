@@ -22,7 +22,7 @@ impl Practice {
                 let slide = sel.mode == Mode::Practice && s.needs_block();
                 let extend = p.timed() && !s.expired && s.target.len() - s.m.pos < 100;
                 if slide || extend {
-                    let cfg = p.active_config();
+                    let cfg = p.rules.get();
                     let words = if slide {
                         sel.practice(&s.model, &s.target[s.m.pos..], cfg.ru, 30, cfg.digits)
                     } else {

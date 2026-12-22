@@ -2,7 +2,7 @@
 //! Planning never updates learner statistics. Abandoned words cost nothing.
 use super::*;
 use crate::{alphabet, code};
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::LazyLock};
 const NUMBERS: &str = include_str!("../../../../assets/corpus/source/digits.txt");
 
 #[derive(Serialize, Deserialize, Default, Debug, Clone, Copy, PartialEq, Eq)]
@@ -14,10 +14,28 @@ pub enum Digits {
     Only,
 }
 
+// The common small exposure gaps recur thousands of times in one block.
+// Use exactly the same f64 calculation, including for large gaps.
+fn penalty(gap: u64) -> f64 {
+    static TABLE: LazyLock<[f64; 256]> =
+        LazyLock::new(|| std::array::from_fn(|i| (i as f64).ln_1p()));
+    TABLE
+        .get(gap as usize)
+        .copied()
+        .unwrap_or_else(|| (gap as f64).ln_1p())
+}
+
+const CACHE_BITS: u32 = 11;
+fn slot(gram: u32) -> usize {
+    (gram.wrapping_mul(0x9e3779b9) >> (32 - CACHE_BITS)) as usize
+}
+
 struct Counts<'a> {
     model: &'a Model,
     keys: [u64; 256],
     pending: HashMap<u32, u32>,
+    // Only scores for this block. A colliding gram is recomputed on demand.
+    bonuses: Vec<(u32, f64)>,
 }
 impl<'a> Counts<'a> {
     fn new(model: &'a Model, queued: &[char]) -> Self {
@@ -29,10 +47,14 @@ impl<'a> Counts<'a> {
                     .get(&(i as u32))
                     .map_or(0, |s| u64::from(s.n))
             }),
-            pending: HashMap::new(),
+            pending: HashMap::with_capacity(queued.len().saturating_mul(2)),
+            bonuses: Vec::new(),
         };
+        let mut ids = Vec::new();
         for word in queued.split(|ch| ch.is_whitespace()) {
-            counts.add(&word.iter().copied().map(code).collect::<Vec<_>>());
+            ids.clear();
+            ids.extend(word.iter().copied().map(code));
+            counts.add(&ids);
         }
         counts
     }
@@ -42,10 +64,13 @@ impl<'a> Counts<'a> {
                 self.keys[g as usize] += 1;
             } else {
                 *self.pending.entry(g).or_default() += 1;
+                if let Some(entry) = self.bonuses.get_mut(slot(g)) {
+                    entry.0 = 0;
+                }
             }
         }
     }
-    fn score(&self, ids: &[u8], floor: u64) -> f64 {
+    fn score(&mut self, ids: &[u8], floor: u64) -> f64 {
         // Prefer words with several underrepresented letters. Penalize repeated
         // letters within the same candidate and oversampled bigrams/trigrams.
         let mut cost = 0.;
@@ -53,19 +78,32 @@ impl<'a> Counts<'a> {
         for &id in ids {
             let i = id as usize;
             let gap = self.keys[i].saturating_sub(floor) + u64::from(seen[i]);
-            cost += (gap as f64).ln_1p();
+            cost += penalty(gap);
             seen[i] += 1;
         }
-        for g in grams(ids).skip(ids.len()) {
-            let count = self.model.skills().get(&g).map_or(0, |s| s.n) as u64
-                + u64::from(self.pending.get(&g).copied().unwrap_or(0));
-            cost -= 0.5 / (1. + count as f64);
+        if self.bonuses.is_empty() {
+            self.bonuses.resize(1 << CACHE_BITS, (0, 0.));
+        }
+        let pairs = ids
+            .windows(2)
+            .map(|p| u16::from_be_bytes([p[0], p[1]]) as u32);
+        let triples = ids
+            .windows(3)
+            .map(|p| u32::from_be_bytes([0, p[0], p[1], p[2]]));
+        for g in pairs.chain(triples) {
+            let entry = &mut self.bonuses[slot(g)];
+            if entry.0 != g || g == 0 {
+                let count = self.model.skills().get(&g).map_or(0, |s| s.n) as u64
+                    + u64::from(self.pending.get(&g).copied().unwrap_or(0));
+                *entry = (g, 0.5 / (1. + count as f64));
+            }
+            cost -= entry.1;
         }
         cost / ids.len() as f64
     }
-    fn number(&mut self, seed: usize) -> String {
+    fn number(&mut self, seed: usize, word: &mut String) {
         let digits = NUMBERS.trim().as_bytes();
-        let mut word = String::new();
+
         for n in 0..1 + seed % 4 {
             let start = (seed / 4 + n * 3) % digits.len();
             let id = *digits[start..]
@@ -76,7 +114,6 @@ impl<'a> Counts<'a> {
             self.keys[id as usize] += 1;
             word.push(char::from(id));
         }
-        word
     }
 }
 impl Selector {
@@ -89,6 +126,25 @@ impl Selector {
         digits: Digits,
     ) -> String {
         let mut counts = Counts::new(m, queued);
+        let mut words = String::with_capacity(
+            n.min(300)
+                * if digits == Digits::Only {
+                    5
+                } else if ru {
+                    18
+                } else {
+                    10
+                },
+        );
+        if digits == Digits::Only {
+            for pos in 0..n {
+                if pos != 0 {
+                    words.push(' ');
+                }
+                counts.number(self.random(), &mut words);
+            }
+            return words;
+        }
         let letters: Vec<_> = alphabet(ru)
             .chars()
             .map(code)
@@ -99,10 +155,13 @@ impl Selector {
                     .is_some()
             })
             .collect();
-        let mut words = Vec::with_capacity(n);
+
         for pos in 0..n {
-            if digits == Digits::Only || digits == Digits::Mixed && (pos % 4 == 2 || n == 1) {
-                words.push(counts.number(self.random()));
+            if digits == Digits::Mixed && (pos % 4 == 2 || n == 1) {
+                if pos != 0 {
+                    words.push(' ');
+                }
+                counts.number(self.random(), &mut words);
                 continue;
             }
             if letters.is_empty() {
@@ -137,13 +196,16 @@ impl Selector {
             }
             let Some((id, w)) = best else { break };
             counts.add(w.ids);
-            words.push(w.text.to_owned());
+            if pos != 0 {
+                words.push(' ');
+            }
+            words.push_str(w.text);
             if self.recent.len() == 24 {
                 self.recent.pop_front();
             }
             self.recent.push_back((id, w.mask));
         }
-        words.join(" ")
+        words
     }
     pub fn with_digits(&mut self, m: &Model, now: i64, n: usize, digits: Digits) -> String {
         if digits == Digits::Off {
@@ -156,16 +218,18 @@ impl Selector {
             self.block(m, now, n)
         };
         let mut text = words.split_whitespace();
-        (0..n)
-            .map(|i| {
-                if digits == Digits::Only || i % 4 == 2 || n == 1 {
-                    counts.number(self.random())
-                } else {
-                    text.next().unwrap_or_default().to_owned()
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(" ")
+        let mut output = String::with_capacity(words.len().max(n.min(300) * 5));
+        for i in 0..n {
+            if i != 0 {
+                output.push(' ');
+            }
+            if digits == Digits::Only || i % 4 == 2 || n == 1 {
+                counts.number(self.random(), &mut output);
+            } else {
+                output.push_str(text.next().unwrap_or_default());
+            }
+        }
+        output
     }
 }
 
@@ -189,7 +253,7 @@ mod tests {
         let block = s.practice(&m, &[], false, 12, Digits::Off);
         assert!(block.split_whitespace().all(|w| w.contains('a')));
         let queued = vec!['a'; 200];
-        let counts = Counts::new(&m, &queued);
+        let mut counts = Counts::new(&m, &queued);
         assert_eq!(counts.keys[b'a' as usize], 200);
         assert!(counts.score(b"bcd", 100) < counts.score(b"bad", 100));
         assert!(m.skills().get(&u32::from(b'a')).is_none());
@@ -206,9 +270,30 @@ mod tests {
                 },
             );
         }
-        let counts = Counts::new(&m, &[]);
+        let mut counts = Counts::new(&m, &[]);
         assert!(counts.score(b"act", 0) < counts.score(b"cat", 0));
     }
+    #[test]
+    fn cached_scores_follow_reservations_and_collisions() {
+        let m = Model::default();
+        let mut counts = Counts::new(&m, &[]);
+        let mut queued = Vec::new();
+        for w in ["cat", "car", "cat", "star", "cat"] {
+            counts.score(b"cat", 0);
+            counts.add(w.as_bytes());
+            queued.extend(w.chars());
+            queued.push(' ');
+            let mut reference = Counts::new(&m, &queued);
+            assert_eq!(counts.score(b"cat", 0), reference.score(b"cat", 0));
+            let g = u32::from_be_bytes([0, b'c', b'a', b't']);
+            counts.bonuses[slot(g)] = (g + 1, 123.);
+            assert_eq!(counts.score(b"cat", 0), reference.score(b"cat", 0));
+        }
+        for gap in [0, 1, 7, 255, 256, u32::MAX as u64] {
+            assert_eq!(penalty(gap), (gap as f64).ln_1p());
+        }
+    }
+
     #[test]
     fn digits_are_balanced_even_with_small_dictionaries() {
         let mut s = Selector::new(crate::corpus::Corpus::builtin(true), 423);

@@ -95,6 +95,7 @@ struct Practice {
 
     flow: Flow,
     numbers: [gtk::Label; 3],
+    displayed: Cell<Option<[meters::Value; 3]>>,
     hint: gtk::Label,
     keyboard: RefCell<Option<Keyboard>>,
     showing_metrics: Cell<Option<bool>>,
@@ -547,6 +548,7 @@ fn run(mut config: Config, start: Instant, bench: bool) -> Result<()> {
         sel: RefCell::new(Some(sel)),
         flow,
         numbers,
+        displayed: Cell::new(None),
         hint,
         keyboard: RefCell::default(),
         showing_metrics: Cell::new(None),

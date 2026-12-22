@@ -1,4 +1,5 @@
 mod migration;
+mod retention;
 pub use migration::snapshot;
 mod rhythm;
 pub use rhythm::{CalibrationWrite, coach, draft};
@@ -154,19 +155,36 @@ impl Batch {
     }
 }
 pub fn write(db: &mut Connection, current: &mut Option<i64>, b: &Batch) -> Result<()> {
-    // Encode before taking SQLite's writer lock. The batch is already immutable.
-    let progress = b
-        .progress
-        .as_ref()
-        .map(serde_json::to_vec)
-        .transpose()
-        .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-    let diagnostics = diagnostics::aggregate(b);
-    let details = b
-        .details
-        .as_ref()
-        .map(|d| d.encode().map(|json| (&d.target, json)))
-        .transpose()?;
+    write_prepared(db, current, b, &Prepared::new(b)?)
+}
+
+// Retain immutable encodings for the head of the queue only. Busy retries
+// repeat the transaction, not the JSON encoding or diagnostic aggregation.
+struct Prepared {
+    progress: Option<Vec<u8>>,
+    diagnostics: Option<std::collections::HashMap<u32, Sample>>,
+    details: Option<[String; 3]>,
+}
+impl Prepared {
+    fn new(b: &Batch) -> Result<Self> {
+        Ok(Self {
+            progress: b
+                .progress
+                .as_ref()
+                .map(serde_json::to_vec)
+                .transpose()
+                .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?,
+            diagnostics: diagnostics::aggregate(b),
+            details: b.details.as_ref().map(Details::encode).transpose()?,
+        })
+    }
+}
+fn write_prepared(
+    db: &mut Connection,
+    current: &mut Option<i64>,
+    b: &Batch,
+    prepared: &Prepared,
+) -> Result<()> {
     let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let p = b.profile;
     let id = if let Some(i) = *current {
@@ -204,7 +222,7 @@ pub fn write(db: &mut Connection, current: &mut Option<i64>, b: &Batch) -> Resul
         bins.as_flattened(),
         id,
     ])?;
-    if let Some(totals) = diagnostics {
+    if let Some(totals) = &prepared.diagnostics {
         diagnostics::save(&tx, b, totals)?;
     }
     if b.keep_raw && !b.events.is_empty() {
@@ -237,7 +255,7 @@ pub fn write(db: &mut Connection, current: &mut Option<i64>, b: &Batch) -> Resul
             stmt.execute(params![p, g, s.n, s.errors, s.mean, s.var, s.last, s.fixes])?;
         }
     }
-    if let Some(bytes) = progress {
+    if let Some(bytes) = &prepared.progress {
         tx.prepare_cached("INSERT OR REPLACE INTO resume(slot,session,state) VALUES(1,?,?)")?
             .execute(params![id, bytes])?;
     } else {
@@ -247,9 +265,9 @@ pub fn write(db: &mut Connection, current: &mut Option<i64>, b: &Batch) -> Resul
     if let Some(c) = &b.coach {
         rhythm::save(&tx, p, c)?;
     }
-    if let Some((target, [mistakes, parameters, speed])) = details {
+    if let (Some(details), Some([mistakes, parameters, speed])) = (&b.details, &prepared.details) {
         tx.prepare_cached("INSERT INTO run_details VALUES(?,?,?,?,?)")?
-            .execute(params![id, target, mistakes, parameters, speed])?;
+            .execute(params![id, details.target, mistakes, parameters, speed])?;
     }
     if b.finish {
         let transfer = b.done && b.mode == Mode::Transfer;
@@ -277,7 +295,7 @@ params![p,b.started,m.elapsed,m.correct,m.net()*practice as u8 as f64,practice,m
     Ok(())
 }
 pub fn prune(db: &Connection, days: u32) -> Result<usize> {
-    db.execute("DELETE FROM keystroke_events WHERE session IN (SELECT id FROM sessions WHERE started<unixepoch()-?*86400)",[days])
+    db.execute("DELETE FROM keystroke_events WHERE session IN (SELECT id FROM sessions WHERE id>=(SELECT min(session) FROM keystroke_events) AND started<unixepoch()-?*86400)",[days])
 }
 /// Only performance data is erased. Keep user preferences and unseen-passage counters.
 pub fn reset_statistics(db: &mut Connection) -> Result<()> {
@@ -387,7 +405,8 @@ impl Worker {
         let active = Arc::downgrade(&waiting);
         let handle = thread::spawn(move || {
             let mut current = session;
-            for job in rx {
+            let mut sweep = Some(i64::MIN);
+            while let Some(job) = retention::next_job(&rx, &mut db, days, &mut sweep) {
                 match job {
                     Job::Streak(state) => run_job(&mut db, &active, |db| {
                         rhythm::put(db, 0, "streak.v1", &state)
@@ -407,7 +426,12 @@ impl Worker {
                     Job::Barrier(reply) => {
                         let _ = reply.send(());
                     }
-                    Job::Save(b) => run_job(&mut db, &active, |db| write(db, &mut current, &b))?,
+                    Job::Save(b) => {
+                        let prepared = Prepared::new(&b)?;
+                        run_job(&mut db, &active, |db| {
+                            write_prepared(db, &mut current, &b, &prepared)
+                        })?
+                    }
                     Job::Reserve(profile, name, reply) => {
                         let result = run_job(&mut db, &active, |db| reserve(db, profile, name));
                         let _ = reply.send(result);

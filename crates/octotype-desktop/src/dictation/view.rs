@@ -544,9 +544,13 @@ impl Audio {
             Phase::Ready if c.generating => "Type what you heard · Preparing next clip",
             _ => "Type what you heard",
         };
-        set_changed(&v.status, status);
-        v.status.set_tooltip_text(Some(status));
-        let description = if let Some(version) = &c.python {
+        if v.status.text().as_str() != status {
+            v.status.set_text(status);
+            v.status.set_tooltip_text(Some(status));
+        }
+        let description = if !matches!(phase, Phase::Missing | Phase::Paused) {
+            String::new()
+        } else if let Some(version) = &c.python {
             format!(
                 "Python {version} detected  ·  Download {:.1} MB for Audio",
                 c.download_mb
@@ -557,11 +561,7 @@ impl Audio {
                 c.download_mb
             )
         };
-        let mut hint = if matches!(phase, Phase::Missing | Phase::Paused) {
-            description.as_str()
-        } else {
-            ""
-        };
+        let mut hint = description.as_str();
         let mut summary = String::new();
         if let Some(r) = &c.round {
             let m = r.metrics(self.us());

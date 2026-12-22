@@ -13,6 +13,16 @@ use std::{
     cell::{Cell, RefCell},
     time::Instant,
 };
+// The shaped text and typed runs stay still while the caret animates.
+// keys also changes on Backspace and on Rhythm retries at the same position.
+#[derive(PartialEq)]
+struct PaintedRange {
+    keys: u32,
+    start: usize,
+    end: usize,
+    y: f32,
+    height: f32,
+}
 struct Geometry {
     width: i32,
     height: i32,
@@ -25,6 +35,8 @@ struct Geometry {
     // Maximum bottom up to each row and its exclusive character end.
     rows: Vec<(f32, usize)>,
     layers: [Option<gtk::gsk::RenderNode>; 5],
+    typed: Option<(PaintedRange, gtk::gsk::RenderNode)>,
+    size: (i32, i32),
     // At most seven visible lines, plus a clipped line at either edge.
     numbers: Vec<(usize, pango::Layout, i32, i32)>,
 }
@@ -46,36 +58,38 @@ impl Geometry {
         } else {
             0
         };
-        let mut text_chars = Vec::with_capacity(range.len() + prefix);
-        text_chars.extend(past[..prefix].iter().map(|(ch, _)| *ch));
-        text_chars.extend_from_slice(&session.target[range.clone()]);
-        let chars = &text_chars[..];
-        let text: String = if scroll == Scroll::Code {
-            let mut lines = chars.to_vec();
+        let count = range.len() + prefix;
+        let letters = past[..prefix]
+            .iter()
+            .map(|(ch, _)| *ch)
+            .chain(session.target[range.clone()].iter().copied());
+        let mut text = String::with_capacity(count * if session.ru { 2 } else { 1 });
+        if scroll == Scroll::Code {
+            let mut lines: Vec<_> = letters.collect();
             let mut start = 0;
             // Make block boundaries independent of wrapping in the previous block.
-            while start < chars.len() {
+            while start < lines.len() {
                 let end = if obj.imp().continuous.get() {
-                    chars[start..]
+                    lines[start..]
                         .iter()
                         .enumerate()
                         .filter(|(_, c)| **c == ' ')
                         .nth(29)
-                        .map_or(chars.len(), |(i, _)| start + i + 1)
+                        .map_or(lines.len(), |(i, _)| start + i + 1)
                 } else {
-                    chars.len()
+                    lines.len()
                 };
-                for segment in segments(&chars[start..end]) {
-                    if start + segment.end < chars.len() {
+                for segment in segments(&lines[start..end]) {
+                    if start + segment.end < lines.len() {
                         lines[start + segment.end - 1] = '\n';
                     }
                 }
                 start = end;
             }
-            lines.into_iter().collect()
+            text.extend(lines);
         } else {
-            chars.iter().collect()
-        };
+            text.extend(letters);
+        }
         let layout = obj.create_pango_layout(Some(&text));
         layout.set_font_description(Some(&pango::FontDescription::from_string(font)));
         layout.set_wrap(pango::WrapMode::WordChar);
@@ -96,11 +110,12 @@ impl Geometry {
         };
         layout.set_spacing(spacing * pango::SCALE);
         let px = |v: i32| v as f32 / pango::SCALE as f32;
-        let offsets: Vec<_> = text
-            .char_indices()
-            .map(|(i, _)| i as i32)
-            .chain([text.len() as i32])
-            .collect();
+        let mut offsets = Vec::with_capacity(count + 1);
+        offsets.extend(
+            text.char_indices()
+                .map(|(i, _)| i as i32)
+                .chain([text.len() as i32]),
+        );
         // Pango iterates in visual order. For complex clusters or reordered
         // runs retain the logical cursor positions supplied by index_to_pos.
         let mut iter = layout.iter();
@@ -109,7 +124,7 @@ impl Geometry {
                 || ('А'..='я').contains(&c)
                 || matches!(c, 'ё' | 'Ё' | '«' | '»' | '—' | '–' | '…' | '“' | '”' | '’')
         });
-        let mut boxes = Vec::with_capacity(chars.len());
+        let mut boxes = Vec::with_capacity(count);
         for pair in offsets.windows(2) {
             let at = pair[0];
             let b = if !sequential || iter.index() != at {
@@ -159,13 +174,70 @@ impl Geometry {
             prefix,
             range,
             scroll,
+            size: layout.pixel_size(),
             layout,
             boxes,
             offsets,
             rows,
             layers: Default::default(),
+            typed: None,
             numbers: Vec::new(),
         }
+    }
+
+    fn paint_typed(
+        &mut self,
+        destination: &gtk::Snapshot,
+        palette: &[RGBA],
+        s: &Session,
+        past: &[(char, bool)],
+        region: PaintedRange,
+    ) {
+        if let Some((cached, node)) = &self.typed
+            && *cached == region
+        {
+            destination.append_node(node);
+            return;
+        }
+        let snap = gtk::Snapshot::new();
+        let mut i = region.start;
+        let typed = &s.typed[self.range.start..];
+        let target = &s.target[self.range.clone()];
+
+        let prefix = self.prefix;
+        let matched = |i: usize| {
+            if i < prefix {
+                past[i].1
+            } else {
+                typed[i - prefix] == target[i - prefix]
+            }
+        };
+        while i < region.end {
+            let b = self.boxes[i];
+            let ok = matched(i);
+            let mut j = i + 1;
+            while j < region.end && self.boxes[j].y() == b.y() && matched(j) == ok {
+                j += 1
+            }
+            let end = self.boxes[j - 1];
+            let w = end.x() + end.width() - b.x();
+            if b.y() + region.y + b.height() > 0. && b.y() + region.y < region.height {
+                snap.push_clip(&Rect::new(b.x(), b.y(), w, b.height()));
+                self.paint(&snap, palette, if ok { 1 } else { 2 });
+                if !ok {
+                    snap.append_color(
+                        &palette[2],
+                        &Rect::new(b.x(), b.y() + b.height() - 2., w, 2.),
+                    )
+                }
+                snap.pop()
+            }
+            i = j;
+        }
+        self.typed = snap.to_node().map(|node| {
+            destination.append_node(&node);
+            (region, node)
+        });
     }
 
     fn half_blind(
@@ -414,7 +486,7 @@ mod imp {
                 0.
             };
             let h = (obj.height() as f32 - reserve).max(0.);
-            let total = g.layout.pixel_size().1 as f32;
+            let total = g.size.1 as f32;
             // The stack slides the whole practice page. Window coordinates
             // during that transition would leave a displaced cached snapshot.
             let center = self
@@ -462,7 +534,7 @@ mod imp {
                     animate && viewport >= 2. * cur.height(),
                 );
                 if scroll != Scroll::Code {
-                    x += ((width - g.layout.pixel_size().0).max(0) / 2) as f32;
+                    x += ((width - g.size.0).max(0) / 2) as f32;
                 }
             }
             let blur = self.blur.borrow_mut().update(
@@ -532,43 +604,20 @@ mod imp {
             } else {
                 g.paint(snap, &palette, 0);
             }
-            let mut i = if line {
+            let start = if line {
                 g.boxes.partition_point(|b| b.x() + b.width() < view.x())
             } else {
                 g.first_visible(y - top)
             };
-            let typed = &s.typed[g.range.start..];
-            let target = &s.target[g.range.clone()];
-            let past = self.past.borrow();
-            let prefix = g.prefix;
-            let matched = |i: usize| {
-                if i < prefix {
-                    past[i].1
-                } else {
-                    typed[i - prefix] == target[i - prefix]
-                }
-            };
-            while i < typed_end {
-                let b = g.boxes[i];
-                let ok = matched(i);
-                let mut j = i + 1;
-                while j < typed_end && g.boxes[j].y() == b.y() && matched(j) == ok {
-                    j += 1
-                }
-                let end = g.boxes[j - 1];
-                let w = end.x() + end.width() - b.x();
-                if b.y() + y + b.height() > 0. && b.y() + y < h {
-                    snap.push_clip(&Rect::new(b.x(), b.y(), w, b.height()));
-                    g.paint(snap, &palette, if ok { 1 } else { 2 });
-                    if !ok {
-                        snap.append_color(
-                            &palette[2],
-                            &Rect::new(b.x(), b.y() + b.height() - 2., w, 2.),
-                        )
-                    }
-                    snap.pop()
-                }
-                i = j;
+            if start < typed_end {
+                let region = PaintedRange {
+                    keys: s.m.keys,
+                    start,
+                    end: typed_end,
+                    y,
+                    height: h,
+                };
+                g.paint_typed(snap, &palette, s, &self.past.borrow(), region);
             }
             if s.complete() {
                 self.caret.borrow_mut().since = None;
@@ -721,6 +770,7 @@ impl TypingArea {
             imp.colors.replace(colors.to_vec());
             if let Some(g) = cache.as_mut() {
                 g.layers = Default::default();
+                g.typed = None;
             }
         }
         imp.animated.set(animated);
@@ -931,6 +981,42 @@ fn render_profiles_and_carets() {
             assert_eq!((m.pos, m.correct, m.fixes, m.elapsed), (5, 4, 1, 600_000));
         }
     }
+    // A retry repaints the same cell. A frame without input reuses the node.
+    c.display.scroll = Scroll::Static;
+    c.display.half = false;
+    palette::apply(&c, &area, &css);
+    let mut session = Session::new("abc", false, Default::default());
+    session.strict = true;
+    area.set(session);
+    let press = |ch, physical| {
+        let mut state = area.imp().session.borrow_mut();
+        let s = state.as_mut().unwrap();
+        assert!(s.input(
+            octotype_core::typing::Key {
+                physical,
+                ch: Some(ch),
+                ..Default::default()
+            },
+            10
+        ));
+        assert_eq!(s.m.pos, 1);
+    };
+    let frame = || {
+        let snap = gtk::Snapshot::new();
+        area.imp().snapshot(&snap);
+        assert!(snap.to_node().is_some());
+        let cache = area.imp().cache.borrow();
+        cache.as_ref().unwrap().typed.as_ref().unwrap().1.clone()
+    };
+    press('z', 1);
+    let wrong = frame();
+    assert_eq!(wrong.as_ptr(), frame().as_ptr());
+    press('a', 2);
+    let correct = frame();
+    assert_ne!(wrong.as_ptr(), correct.as_ptr());
+    c.theme = 0;
+    palette::apply(&c, &area, &css);
+    assert_ne!(correct.as_ptr(), frame().as_ptr());
     settings.set_gtk_enable_animations(enabled);
     assert_eq!(errors.get(), 0);
     win.destroy();

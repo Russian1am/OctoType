@@ -160,6 +160,15 @@ impl Channel {
             {
                 continue;
             }
+            // The waveform samples the latest level independently. Only a
+            // playback transition changes the toolbar or the status text.
+            if msg["event"] == "level" {
+                self.level = msg["level"].as_f64().unwrap_or_default();
+                let playing = msg["active"] == true;
+                dirty |= self.playing != playing;
+                self.playing = playing;
+                continue;
+            }
             dirty = true;
             match msg["event"].as_str().unwrap_or_default() {
                 "state" => {
@@ -261,10 +270,6 @@ impl Channel {
                             r.session.start_clock(us)
                         }
                     }
-                }
-                "level" => {
-                    self.level = msg["level"].as_f64().unwrap_or_default();
-                    self.playing = msg["active"] == true;
                 }
                 _ => (),
             }
@@ -604,6 +609,9 @@ impl Audio {
                 c.level = 0.;
                 c.playing = false;
                 c.plan(self.opts.get(), Some(bad));
+            } else if up {
+                // Hold/rollover have been recorded. No visible text changed.
+                return Stop;
             }
         }
         drop(c);

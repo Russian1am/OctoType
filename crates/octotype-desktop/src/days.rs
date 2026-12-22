@@ -12,6 +12,7 @@ pub(super) struct Days {
     zone: RefCell<glib::TimeZone>,
     pub dirty: Cell<bool>,
     badges: RefCell<Vec<Badge>>,
+    displayed: Cell<Option<(Flame, u32, u8, bool)>>,
 }
 impl Days {
     pub fn new(mut state: Streak) -> Self {
@@ -27,6 +28,7 @@ impl Days {
             zone: RefCell::new(zone),
             dirty: Cell::new(migrated),
             badges: RefCell::default(),
+            displayed: Cell::new(None),
         }
     }
 
@@ -101,6 +103,7 @@ impl Practice {
             value: value.downgrade(),
             fire: fire.downgrade(),
         });
+        self.days.displayed.set(None);
         self.update_days(Credit::Tick);
         row
     }
@@ -111,6 +114,15 @@ impl Practice {
         self.days.record(day, time.to_unix(), event);
         let state = self.days.state.borrow();
         let flame = state.flame(time.to_unix());
+        if let Some(calendar) = self.days.calendar.borrow().upgrade() {
+            calendar.refresh(&state, &time);
+        }
+        // A frozen flame carries its remaining seconds. Never skip a tick
+        // of the countdown or the local-day update above.
+        let shown = Some((flame, state.days, state.words, state.earned(day)));
+        if self.days.displayed.replace(shown) == shown {
+            return;
+        }
         let frozen = matches!(flame, Flame::Frozen { .. });
         let (text, hint) = match flame {
             Flame::Frozen { remaining } => (
@@ -136,9 +148,6 @@ impl Practice {
                 ),
             ),
         };
-        if let Some(calendar) = self.days.calendar.borrow().upgrade() {
-            calendar.refresh(&state, &time);
-        }
         self.days.badges.borrow_mut().retain(|badge| {
             let (Some(t), Some(v), Some(fire)) = (
                 badge.timer.upgrade(),

@@ -22,7 +22,7 @@ pub(super) fn aggregate(b: &Batch) -> Option<HashMap<u32, Sample>> {
     ) {
         return None;
     }
-    let mut totals = HashMap::<u32, Sample>::new();
+    let mut totals = HashMap::<u32, Sample>::with_capacity(b.events.len().min(128) * 2);
     for e in &b.events {
         let t = e.sample;
         if t.gram == 0 || t.intervals[0] == 0 {
@@ -43,7 +43,7 @@ pub(super) fn aggregate(b: &Batch) -> Option<HashMap<u32, Sample>> {
     Some(totals)
 }
 
-pub(super) fn save(tx: &Connection, b: &Batch, totals: HashMap<u32, Sample>) -> Result<()> {
+pub(super) fn save(tx: &Connection, b: &Batch, totals: &HashMap<u32, Sample>) -> Result<()> {
     if !totals.is_empty() {
         let mut write=tx.prepare_cached("INSERT INTO transitions VALUES(?,?,?,?,?)
         ON CONFLICT(profile,gram) DO UPDATE SET n=n+excluded.n, errors=errors+excluded.errors, us=us+excluded.us")?;

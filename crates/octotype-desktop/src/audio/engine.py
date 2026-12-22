@@ -60,6 +60,9 @@ class Recording(NamedTuple):
     def render(self, speed):
         # Always begin with the original samples, including on repeated reviews.
         # Stretch speech only, keeping the silent intervals at a fixed duration.
+        if speed == self.speed and not self.cuts:
+            # Player.pump copies into a floating point buffer before applying gain.
+            return self.pcm
         ratio = speed / self.speed
         silence = np.zeros(WORD_GAP, np.int16)
         parts = []
@@ -218,12 +221,17 @@ class Player:
             return
         while queued < 1920 and self.pos < len(self.clip):
             x = self.clip[self.pos:self.pos+480].astype(np.float32)
-            x *= np.linspace(self.gain, self.volume, len(x), dtype=np.float32) / 32768
-            self.gain = self.volume
+            if self.gain == self.volume:
+                x *= np.float32(self.volume / 32768)
+            else:
+                x *= np.linspace(self.gain, self.volume, len(x), dtype=np.float32) / 32768
+                self.gain = self.volume
             self.level = min(1., float(np.sqrt(np.mean(x*x))) * 6.)
             # Smooth soft knee above -2 dB. Full-scale output remains bounded.
             hot = np.abs(x) > .8
-            x[hot] = np.sign(x[hot]) * (.8 + .199 * np.tanh((np.abs(x[hot])-.8)/.199))
+            if hot.any():
+                peaks = x[hot]
+                x[hot] = np.sign(peaks) * (.8 + .199 * np.tanh((np.abs(peaks)-.8)/.199))
             data = (x*32767).astype('<i2')
             if self.sdl.SDL_QueueAudio(self.dev, data.ctypes.data, data.nbytes):
                 self.close()
@@ -241,7 +249,8 @@ class Player:
 
 class Pipeline:
     """Only this event loop mutates buffers. One outstanding synthesis at most."""
-    def __init__(self, emit, executor):
+    def __init__(self, emit, executor, wake=None):
+        self.wake = wake
         self.emit, self.executor = emit, executor
         self.voice = None
         self.player = Player()
@@ -339,6 +348,8 @@ class Pipeline:
                     self.index, self.request = i, self.serial
                     self.begin = time.monotonic()
                     self.future = self.executor.submit(self.voice.say, text, self.speaker, self.speed)
+                    if self.wake:
+                        self.future.add_done_callback(self.wake)
                     self.emit('generating', index=i, round=self.round, version=self.version)
                     break
         now = time.monotonic()
@@ -411,7 +422,10 @@ def serve(root, manifest, language):
 
     stop = threading.Event()
     pool = ThreadPoolExecutor(max_workers=1)
-    pipe = Pipeline(emit, pool)
+    def wake(_):
+        events.put(None)  # Only the event loop may consume a completed future.
+
+    pipe = Pipeline(emit, pool, wake)
     threading.Thread(target=read, daemon=True).start()
     job = None
     action = None
@@ -472,11 +486,20 @@ def serve(root, manifest, language):
                 if op == 'delete':
                     break
             try:
-                busy = pipe.plan and not pipe.failed and not pipe.suspended or pipe.future
-                if not pipe.plan and not busy and not job and pipe.voice and time.monotonic()-last_use >= IDLE_SECONDS:
-                    unload(pipe)
-                msg = events.get(timeout=.009 if busy else (.08 if job else 1.))
+                # The SDL device needs short refills only while playing. Work
+                # completion and commands wake us even when there is no timer.
+                pumping = pipe.player.clip is not None and not pipe.player.paused
+                timeout = .009 if (pumping or pipe.last) and not pipe.failed and not pipe.suspended else None
+                if not pipe.plan and not pipe.future and not job and pipe.voice:
+                    remaining = IDLE_SECONDS - (time.monotonic() - last_use)
+                    if remaining <= 0:
+                        unload(pipe)
+                    if timeout is None:
+                        timeout = remaining
+                msg = events.get(timeout=timeout)
             except queue.Empty:
+                msg = None
+            if msg is None:
                 pipe.tick()
                 continue
             cmd = msg['cmd']
@@ -493,6 +516,7 @@ def serve(root, manifest, language):
                     stop.clear()
                     emit('state', state='Loading' if store.live.is_dir() else 'Preparing')
                     job = pool.submit(load, not store.live.is_dir(), msg.get('archive'))
+                    job.add_done_callback(wake)
                 else:
                     state()
             elif cmd == 'suspend':

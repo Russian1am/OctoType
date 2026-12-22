@@ -1,6 +1,6 @@
 use crate::{
     Result,
-    config::{Config, dir},
+    config::{Config, Rules, dir},
     now,
 };
 use octotype_core::{adaptive::Selector, corpus::Corpus, learner::Model, typing::Session, *};
@@ -25,7 +25,7 @@ pub fn selector(c: &Config, m: &Model) -> Selector {
     sel.limit = c.vocabulary;
     sel
 }
-fn join_words<'a>(c: &Config, words: impl Iterator<Item = &'a str>, capacity: usize) -> String {
+fn join_words<'a>(c: &Rules, words: impl Iterator<Item = &'a str>, capacity: usize) -> String {
     let punctuation = c.punctuation;
     let mut text = String::with_capacity(capacity);
     for (i, word) in words.enumerate() {
@@ -52,7 +52,7 @@ fn join_words<'a>(c: &Config, words: impl Iterator<Item = &'a str>, capacity: us
     text
 }
 
-pub fn punctuate(c: &Config, words: String) -> String {
+pub fn punctuate(c: &Rules, words: String) -> String {
     if c.digits != adaptive::Digits::Only && (c.punctuation || c.capitals) {
         join_words(c, words.split_whitespace(), words.len())
     } else {
@@ -68,7 +68,7 @@ pub fn create(c: &Config, m: Model, sel: &mut Selector) -> Result<Session> {
         _ => return Err("Legacy exercises can only be resumed".into()),
     };
     let mut text = if mode == Mode::Practice {
-        let first = punctuate(c, sel.practice(&m, &[], c.ru, words, c.digits));
+        let first = punctuate(&c.rules(), sel.practice(&m, &[], c.ru, words, c.digits));
         let second = sel.practice(
             &m,
             &first.chars().collect::<Vec<_>>(),
@@ -76,9 +76,9 @@ pub fn create(c: &Config, m: Model, sel: &mut Selector) -> Result<Session> {
             words,
             c.digits,
         );
-        format!("{first} {}", punctuate(c, second))
+        format!("{first} {}", punctuate(&c.rules(), second))
     } else {
-        punctuate(c, sel.with_digits(&m, now(), words, c.digits))
+        punctuate(&c.rules(), sel.with_digits(&m, now(), words, c.digits))
     };
     if mode == Mode::Exam && !c.timed() && !text.ends_with('.') {
         // Even a one-word exam includes a punctuation mark.

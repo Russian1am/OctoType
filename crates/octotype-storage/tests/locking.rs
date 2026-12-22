@@ -116,3 +116,34 @@ fn permanent_lock_reports_failure_on_shutdown() {
         other.execute_batch("ROLLBACK").unwrap();
     });
 }
+
+#[test]
+fn idle_cleanup_does_not_wait_for_a_competing_writer() {
+    with_connections(|db, other| {
+        db.execute_batch(
+            "INSERT INTO sessions(id,mode,started) VALUES(1,14,1), (2,14,unixepoch());
+             INSERT INTO keystroke_events(session) VALUES(1),(2);",
+        )
+        .unwrap();
+        other.execute_batch("BEGIN IMMEDIATE").unwrap();
+        let worker = Worker::start(db, 30);
+        // Keep the lock across the initial 500 ms idle window. A cleanup
+        // blocked for SQLite's 3 s busy timeout would stall the barrier.
+        thread::sleep(Duration::from_millis(850));
+        worker
+            .barrier()
+            .recv_timeout(Duration::from_secs(1))
+            .unwrap();
+        assert!(!worker.waiting_for_lock());
+        other.execute_batch("ROLLBACK").unwrap();
+        worker.close().unwrap();
+        let sessions: String = other
+            .query_row(
+                "SELECT group_concat(session) FROM keystroke_events",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(sessions, "2");
+    });
+}

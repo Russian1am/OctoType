@@ -1,6 +1,15 @@
 //! Update the status bar and keyboard after a coalesced input burst.
 use super::*;
 
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Value {
+    Empty,
+    Speed(f64),
+    Percent(f64),
+    Consistency(f32),
+    Time(u64),
+}
+
 impl Practice {
     pub(super) fn refresh(&self) {
         let session = self.area.imp().session.borrow();
@@ -79,8 +88,9 @@ impl Practice {
         set_changed(&self.hint, msg);
     }
     fn refresh_meters(&self, m: typing::Metrics, mode: Mode, complete: bool) {
+        use Value::*;
         let values = if m.attempts == 0 && mode != Mode::Exam {
-            ["—".into(), "—".into(), "0:00".into()]
+            [Empty, Empty, Time(0)]
         } else {
             let sec = if self.timed() {
                 u64::from(self.rules.get().seconds).saturating_sub(m.elapsed / 1000000)
@@ -92,38 +102,46 @@ impl Practice {
                     || mode == Mode::Accuracy && !complete
                     || mode == Mode::Speed && !m.safe()
                 {
-                    "—".into()
+                    Empty
                 } else {
-                    format!("{:.0}", m.net())
+                    Speed(m.net().round_ties_even())
                 },
                 if m.attempts == 0 {
-                    "—".into()
+                    Empty
                 } else if mode == Mode::Race {
-                    format!(
-                        "{:.1}%",
+                    Percent(
                         self.race
                             .borrow()
                             .as_ref()
-                            .map_or(0., |r| 100. * r.accuracy())
+                            .map_or(0., |r| 100. * r.accuracy()),
                     )
                 } else if mode == Mode::Rhythm {
-                    format!(
-                        "{:.1}%",
+                    Percent(
                         self.game
                             .borrow()
                             .as_ref()
-                            .map_or(0., |g| 100. * g.accuracy())
+                            .map_or(0., |g| 100. * g.accuracy()),
                     )
                 } else if mode == Mode::Smooth {
-                    format!("{:.0}%", 100. * m.consistency)
+                    Consistency(100. * m.consistency)
                 } else {
-                    format!("{:.1}%", 100. * m.accuracy())
+                    Percent(100. * m.accuracy())
                 },
-                format!("{}:{:02}", sec / 60, sec % 60),
+                Time(sec),
             ]
         };
-        for (l, v) in self.numbers.iter().zip(values) {
-            set_changed(l, &v)
+        let previous = self.displayed.replace(Some(values));
+        for (i, label) in self.numbers.iter().enumerate() {
+            if previous.is_some_and(|old| old[i] == values[i]) {
+                continue;
+            }
+            match values[i] {
+                Empty => label.set_text("—"),
+                Speed(n) => label.set_text(&format!("{n:.0}")),
+                Percent(n) => set_changed(label, &format!("{n:.1}%")),
+                Consistency(n) => set_changed(label, &format!("{n:.0}%")),
+                Time(sec) => label.set_text(&format!("{}:{:02}", sec / 60, sec % 60)),
+            }
         }
     }
 }

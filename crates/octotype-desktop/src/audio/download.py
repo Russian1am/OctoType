@@ -133,6 +133,33 @@ class Transfer:
             delay = min(60, delay * 2)
 
 
+def wheel_hashes(archive):
+    """Read PEP 427 digests only from the already verified wheel, never from lib/."""
+    import csv
+    records = [name for name in archive.namelist() if name.endswith('.dist-info/RECORD')]
+    if len(records) != 1:
+        return {}
+    result = {}
+    for name, digest, size in csv.reader(archive.read(records[0]).decode('utf-8').splitlines()):
+        if digest.startswith('sha256=') and name != records[0]:
+            result[name] = digest[7:]
+    return result
+
+
+def matches_member(archive, name, installed, expected):
+    # The pinned wheel authenticates RECORD. Avoid inflating large shared
+    # objects again. Compare unhashed files (including RECORD itself) directly.
+    if expected:
+        import base64
+        digest = hashlib.file_digest(installed, 'sha256').digest()
+        return base64.urlsafe_b64encode(digest).rstrip(b'=').decode('ascii') == expected
+    with archive.open(name) as original:
+        while chunk := original.read(131072):
+            if installed.read(len(chunk)) != chunk:
+                return False
+    return not installed.read(1)
+
+
 class Store:
     def __init__(self, root, manifest, language):
         self.language = language
@@ -208,6 +235,7 @@ class Store:
             shutil.rmtree(libs)
         for k in self.wheels:
             with zipfile.ZipFile(folder / k) as z:
+                hashes = wheel_hashes(z) if checking and k.endswith('.whl') else {}
                 for name in z.namelist():
                     if stop.is_set():
                         raise Interrupted()
@@ -224,11 +252,9 @@ class Store:
                         expected.add(out)
                         if out.is_symlink() or not out.is_file():
                             raise ValueError('Missing runtime file · remove and reinstall')
-                        with z.open(name) as src, out.open('rb') as installed:
-                            while chunk := src.read(131072):
-                                if installed.read(len(chunk)) != chunk:
-                                    raise ValueError('Damaged runtime · remove and reinstall')
-                            if installed.read(1):
+                        with out.open('rb') as installed:
+                            if (os.fstat(installed.fileno()).st_size != z.getinfo(name).file_size
+                                    or not matches_member(z, name, installed, hashes.get(name))):
                                 raise ValueError('Damaged runtime · remove and reinstall')
                         continue
                     out.parent.mkdir(parents=True, exist_ok=True)
